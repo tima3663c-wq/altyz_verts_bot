@@ -1,85 +1,189 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Altyz Verts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Апгрейд Валюты</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
-  body { background: #12141a; color: #fff; padding-bottom: 70px; }
-  .top { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 12px 16px; }
-  .balance { background: #1e2230; padding: 8px 14px; border-radius: 20px; font-weight: bold; }
-  .plus { background: #2ecc71; color: #000; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; cursor: pointer; }
-  .tab-content { display: none; padding: 16px; }
-  .tab-content.active { display: block; }
-  .card { background: #1e2230; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
-  .title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
-  .sub { color: #8a8f9e; font-size: 14px; }
-  .btn { background: #4a7cff; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 16px; font-weight: bold; width: 100%; cursor: pointer; margin-top: 10px; }
-  .wheel { width: 220px; height: 220px; border-radius: 50%; margin: 20px auto; background: conic-gradient(#2ecc71 0deg 180deg, #e74c3c 180deg 360deg); display: flex; align-items: center; justify-content: center; font-weight: bold; }
-  .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #1e2230; border-top: 1px solid #2a2f3e; }
-  .nav button { flex: 1; background: none; border: none; color: #8a8f9e; padding: 12px 0; font-size: 13px; cursor: pointer; }
-  .nav button.active { color: #4a7cff; font-weight: bold; }
-  .case-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #2a2f3e; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0b0d13;color:#fff;padding-bottom:80px;overflow-x:hidden}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#12151f;border-bottom:1px solid #1e2333}
+.user{font-weight:bold}
+.controls{display:flex;gap:8px;align-items:center}
+.balance{background:#1e2333;padding:6px 12px;border-radius:10px;font-weight:bold}
+.plus,.withdraw{background:#2e7dff;border:none;color:#fff;border-radius:10px;padding:6px 12px;font-weight:bold}
+.tab-content{display:none;padding:16px}
+.tab-content.active{display:block}
+.card{background:#12151f;border:1px solid #1e2333;border-radius:16px;padding:16px;margin-bottom:12px}
+.title{font-size:18px;font-weight:bold;margin-bottom:10px}
+.sub{color:#8a90a6;font-size:13px}
+.btn{background:#2e7dff;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px;font-size:16px}
+.wheel-wrap{display:flex;justify-content:center;margin:20px 0}
+.wheel{width:220px;height:220px;border-radius:50%;background:conic-gradient(#2ecc71 0 180deg,#e74c3c 180deg 360deg);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;transition:transform 3s cubic-bezier(.2,.8,.2,1);position:relative}
+.wheel::after{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-top:18px solid #fff}
+.case-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#0b0d13;border-radius:12px;margin-bottom:8px}
+.case-btn{background:#2e7dff;border:none;color:#fff;padding:8px 14px;border-radius:10px;font-weight:bold}
+.crash-box{text-align:center;padding:20px 0}
+.crash-mult{font-size:48px;font-weight:bold;color:#2ecc71}
+.running .crash-mult{color:#f1c40f}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12151f;border-top:1px solid #1e2333}
+.nav button{flex:1;background:none;border:none;color:#8a90a6;padding:12px 0;font-size:12px}
+.nav button.active{color:#2e7dff;font-weight:bold}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:100}
+.modal.open{display:flex}
+.modal-content{background:#12151f;border-radius:16px;padding:16px;width:90%;max-width:400px}
+.modal-row{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#0b0d13;border-radius:12px;margin-bottom:8px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #1e2333;background:#0b0d13;color:#fff;margin-bottom:8px}
+.reflink{background:#0b0d13;padding:10px;border-radius:10px;word-break:break-all;font-size:12px;color:#2e7dff}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="balance" id="balance">1 000 000 вертов</div>
-  <div class="plus" onclick="alert('Пополнение скоро')">+</div>
-</div>
-<div id="tab-profile" class="tab-content active">
-  <div class="card">
-    <div class="title">Профиль</div>
-    <div class="sub">Ник: <span id="username">...</span></div>
-    <div class="sub">ID: <span id="userid">...</span></div>
-    <div class="sub" style="margin-top:10px">Всего занёс: 0 вертов</div>
-    <div class="sub">Всего вывел: 0 вертов</div>
-  </div>
-  <div class="card">
-    <div class="title">Промокод</div>
-    <input type="text" placeholder="Введи промокод" style="width:100%;padding:10px;border-radius:8px;border:none;background:#12141a;color:#fff;margin-top:8px">
-    <button class="btn" onclick="alert('Скоро')">Активировать</button>
+<div class="header">
+  <div class="user">👤 <span id="username">...</span></div>
+  <div class="controls">
+    <div class="balance" id="balance">0</div>
+    <button class="plus" onclick="openDeposit()">+</button>
+    <button class="withdraw" onclick="openWithdraw()">Вывод</button>
   </div>
 </div>
-<div id="tab-upgrade" class="tab-content">
+
+<div id="tab-upgrade" class="tab-content active">
   <div class="card">
-    <div class="title">Апгрейд / Колесо</div>
-    <div class="wheel">50 / 50</div>
-    <input type="number" placeholder="Ставка (верты)" style="width:100%;padding:10px;border-radius:8px;border:none;background:#12141a;color:#fff;margin-top:8px">
-    <button class="btn" onclick="alert('Колесо скоро')">Крутить</button>
+    <div class="title">Апгрейд</div>
+    <div class="wheel-wrap"><div class="wheel" id="wheel">50 / 50</div></div>
+    <input type="number" id="bet" placeholder="Ставка" value="1000000">
+    <div class="sub">Шанс: 50% | Выигрыш: x2 (шанс урезан)</div>
+    <button class="btn" onclick="spinWheel()">Крутить</button>
   </div>
 </div>
+
 <div id="tab-cases" class="tab-content">
   <div class="card">
     <div class="title">Кейсы</div>
-    <div class="case-item"><span>Бомжара</span><span>5 000 000</span></div>
-    <div class="case-item"><span>Средний</span><span>50 000 000</span></div>
-    <div class="case-item"><span>Богатый</span><span>75 000 000</span></div>
-    <button class="btn" onclick="alert('Кейс скоро')">Открыть кейс</button>
+    <div class="case-item"><span>📦 Кейс Новичка</span><button class="case-btn" onclick="openCase(1000000,12000000,'5 000 000')">Открыть</button></div>
+    <div class="case-item"><span>💼 Кейс Блатной</span><button class="case-btn" onclick="openCase(7000000,45000000,'20 000 000')">Открыть</button></div>
+    <div class="case-item"><span>👑 Кейс Миллиардера</span><button class="case-btn" onclick="openCase(30000000,250000000,'75 000 000')">Открыть</button></div>
   </div>
 </div>
-<div class="nav">
-  <button class="active" onclick="showTab('profile', this)">Профиль</button>
-  <button onclick="showTab('upgrade', this)">Апгрейд</button>
-  <button onclick="showTab('cases', this)">Кейсы</button>
+
+<div id="tab-crash" class="tab-content">
+  <div class="card">
+    <div class="title">Краш</div>
+    <div class="crash-box"><div class="crash-mult" id="crashMult">x1.00</div></div>
+    <input type="number" id="crashBet" placeholder="Ставка" value="1000000">
+    <button class="btn" id="crashBtn" onclick="toggleCrash()">🚀 Старт</button>
+  </div>
 </div>
+
+<div id="tab-friends" class="tab-content">
+  <div class="card">
+    <div class="title">Друзья</div>
+    <div class="sub">Зови друзей — получай 10%</div>
+    <div class="reflink" id="reflink">...</div>
+    <button class="btn" onclick="copyRef()">Скопировать</button>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="active" onclick="showTab('upgrade',this)">🎯 Апгрейд</button>
+  <button onclick="showTab('cases',this)">📦 Кейсы</button>
+  <button onclick="showTab('crash',this)">🚀 Краш</button>
+  <button onclick="showTab('friends',this)">🤝 Друзья</button>
+</div>
+
+<div class="modal" id="depositModal">
+  <div class="modal-content">
+    <div class="title">⚡ Пополнение</div>
+    <div class="modal-row"><span>50 000 000</span><b>10 ⭐</b></div>
+    <div class="modal-row"><span>125 000 000</span><b>25 ⭐</b></div>
+    <div class="modal-row"><span>250 000 000</span><b>50 ⭐</b></div>
+    <div class="modal-row"><span>500 000 000</span><b>100 ⭐</b></div>
+    <button class="btn" onclick="closeModal('depositModal')">Закрыть</button>
+  </div>
+</div>
+
+<div class="modal" id="withdrawModal">
+  <div class="modal-content">
+    <div class="title">Вывод в Roblox</div>
+    <div class="sub">Минимум: 30 000 000</div>
+    <input type="text" placeholder="Ваш ник в Roblox">
+    <input type="number" placeholder="Сумма (от 30000000)">
+    <button class="btn" onclick="closeModal('withdrawModal')">Вывести</button>
+    <button class="btn" style="background:#333" onclick="closeModal('withdrawModal')">Закрыть</button>
+  </div>
+</div>
+
 <script>
-  const tg = window.Telegram.WebApp;
-  tg.ready();
-  tg.expand();
-  const user = tg.initDataUnsafe?.user;
-  if (user) {
-    document.getElementById('username').textContent = user.username || 'без ника';
-    document.getElementById('userid').textContent = user.id;
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+const user = tg.initDataUnsafe?.user || {username:'qwerty', id:8025505203};
+document.getElementById('username').textContent = user.username || 'qwerty';
+let balance = parseInt(localStorage.getItem('balance') || '1000000');
+const setBalance = (v)=>{balance=v;localStorage.setItem('balance',v);document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');};
+setBalance(balance);
+const ref = 'https://t.me/altyz_verts_bot?start='+user.id;
+document.getElementById('reflink').textContent = ref;
+
+function showTab(name, btn){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function spinWheel(){
+  const bet = parseInt(document.getElementById('bet').value)||0;
+  if(bet<1 || bet>balance){alert('Недостаточно вертов');return;}
+  setBalance(balance-bet);
+  const win = Math.random()<0.15;
+  const angle = win?0:180;
+  document.getElementById('wheel').style.transform=`rotate(${720+angle}deg)`;
+  setTimeout(()=>{
+    if(win){setBalance(balance+bet*2);alert('Победа! +'+bet*2);}
+    else{alert('Проигрыш');}
+    document.getElementById('wheel').style.transform='rotate(0deg)';
+  },3000);
+}
+function openCase(min,max,winStr){
+  const bet = min;
+  if(bet>balance){alert('Недостаточно вертов');return;}
+  setBalance(balance-bet);
+  const win = Math.random()<0.2;
+  const prize = win?parseInt(winStr.replace(/\D/g,'')):0;
+  setTimeout(()=>{
+    if(win){setBalance(balance+prize);alert('Победа! +'+prize.toLocaleString('ru-RU'));}
+    else{alert('Пустой кейс');}
+  },600);
+}
+let crashRunning=false, crashMult=1;
+function toggleCrash(){
+  const bet = parseInt(document.getElementById('crashBet').value)||0;
+  if(!crashRunning){
+    if(bet<1 || bet>balance){alert('Недостаточно вертов');return;}
+    setBalance(balance-bet);
+    crashRunning=true; crashMult=1;
+    document.getElementById('crashBtn').textContent='Забрать';
+    document.getElementById('tab-crash').classList.add('running');
+    const iv=setInterval(()=>{
+      crashMult*=1.05;
+      document.getElementById('crashMult').textContent='x'+crashMult.toFixed(2);
+      if(Math.random()<0.12){clearInterval(iv);crashRunning=false;document.getElementById('crashBtn').textContent='🚀 Старт';document.getElementById('tab-crash').classList.remove('running');alert('Краш! Проигрыш');document.getElementById('crashMult').textContent='x1.00';}
+    },200);
+    window._crashIv=iv;
+  } else {
+    clearInterval(window._crashIv);
+    crashRunning=false;
+    document.getElementById('crashBtn').textContent='🚀 Старт';
+    document.getElementById('tab-crash').classList.remove('running');
+    const w=bet*crashMult;
+    setBalance(balance+Math.round(w));
+    alert('Забрал x'+crashMult.toFixed(2)+' → +'+Math.round(w).toLocaleString('ru-RU'));
   }
-  function showTab(name, btn) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
+}
+function openDeposit(){document.getElementById('depositModal').classList.add('open');}
+function openWithdraw(){document.getElementById('withdrawModal').classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function copyRef(){navigator.clipboard.writeText(ref);alert('Ссылка скопирована');}
 </script>
 </body>
 </html>
