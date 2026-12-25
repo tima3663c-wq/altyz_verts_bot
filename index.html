@@ -119,7 +119,7 @@ const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 const user = tg.initDataUnsafe?.user || {username:'qwerty', id:8025505203};
 document.getElementById('username').textContent = user.username || 'qwerty';
-let balance = parseInt(localStorage.getItem('balance') || '1000000');
+let balance = parseInt(localStorage.getItem('balance') || '1000000'); if (balance === 0) balance = 1000000;
 const setBalance = (v)=>{balance=v;localStorage.setItem('balance',v);document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');};
 setBalance(balance);
 const ref = 'https://t.me/altyz_verts_bot?start='+user.id;
