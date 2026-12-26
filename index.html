@@ -277,7 +277,6 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
     </div>
   </div>
 
-  <!-- АДМИН (виден только админам) -->
   <div id="tab-admin" class="tab-content">
     <div class="sec-title">🛠 Админ-панель</div>
     <div class="snow-card card">
@@ -323,20 +322,34 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
 
 <script>
 const API="https://D1zarr.pythonanywhere.com";
-const tg=window.Telegram.WebApp;tg.ready();tg.expand();
-const user=tg.initDataUnsafe?.user||{username:'qwerty',id:8025505203};
+const tg=window.Telegram.WebApp;
+tg.ready(); tg.expand();
 const initData=tg.initData||'';
 let balance=0, isAdmin=false;
 
-async function api(path, body){
-  const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,...body})});
-  return await r.json();
+async function api(path, body={}){
+  try{
+    const r=await fetch(API+path,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({initData,...body})
+    });
+    return await r.json();
+  }catch(e){
+    console.error('API error',e);
+    return {error:'network'};
+  }
 }
 
 async function loadMe(){
   const d=await api('/me',{});
-  if(d.error){alert('Ошибка авторизации: '+d.error);return;}
-  balance=d.balance; isAdmin=d.is_admin;
+  if(d.error){
+    console.warn('Ошибка авторизации:', d.error);
+    document.getElementById('balance').textContent='—';
+    return;
+  }
+  balance=d.balance||0;
+  isAdmin=!!d.is_admin;
   document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');
   document.getElementById('pbalance').textContent=balance.toLocaleString('ru-RU');
   document.getElementById('pname').textContent=d.username||'user';
@@ -355,7 +368,15 @@ function addAdminTab(){
   nav.appendChild(b);
 }
 
-function showTab(n,b){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');}
+function showTab(n,b){
+  document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+  document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));
+  const tab=document.getElementById('tab-'+n);
+  if(tab) tab.classList.add('active');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+  if(b) b.classList.add('active');
+}
+
 function openDeposit(){document.getElementById('depositModal').classList.add('open');}
 function openWithdraw(){document.getElementById('withdrawModal').classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
@@ -388,7 +409,7 @@ async function loadAdmin(){
   el.innerHTML=d.requests.map(r=>`
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)">
       <div>
-        <b>${r.type==='deposit'?'📥 Пополнение':'📤 Вывод'}</b> — ${r.amount.toLocaleString('ru-RU')} 🪙
+        <b>${r.type==='deposit'?'📥 Пополнение':'📤 Вывод'}</b> — ${Number(r.amount).toLocaleString('ru-RU')} 🪙
         <div style="font-size:10px;color:#b8c2ff">@${r.username||'user'} · ник: ${r.nick}</div>
       </div>
       <div style="display:flex;gap:6px">
@@ -398,31 +419,32 @@ async function loadAdmin(){
     </div>`).join('');
 }
 
-async function approveReq(id){const d=await api('/admin/approve',{id});if(d.ok){alert('Подтверждено');loadAdmin();}else alert(d.error);}
-async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){alert('Отклонено');loadAdmin();}else alert(d.error);}
+async function approveReq(id){const d=await api('/admin/approve',{id});if(d.ok){alert('Подтверждено');loadAdmin();}else alert(d.error||'Ошибка');}
+async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){alert('Отклонено');loadAdmin();}else alert(d.error||'Ошибка');}
 
-async function claimTask(r){alert('Награда '+r.toLocaleString('ru-RU')+' — скоро с сервером');}
+async function claimTask(r){alert('Награда '+Number(r).toLocaleString('ru-RU')+' — скоро с сервером');}
 function claimBonus(){alert('Бонус — скоро с сервером');}
 function genNumber(){alert('Генератор номеров — скоро с сервером');}
 function openCase(p,min,max,name){alert('Кейс '+name+' — скоро с сервером');}
-const dbg=document.createElement('div');
-dbg.style.cssText='position:fixed;top:60px;left:10px;right:10px;background:#000;color:#0f0;font-size:11px;padding:8px;z-index:9999;word-break:break-all;border-radius:8px';
-const ta=document.createElement('textarea');
-ta.value=tg.initData||'';
-ta.style.cssText='position:fixed;top:60px;left:10px;right:10px;height:120px;z-index:9999;font-size:9px;background:#000;color:#0f0;border:1px solid #0f0;padding:6px;border-radius:8px';
-document.body.appendChild(ta);
-loadMe().then(()=>{
-  const d=document.createElement('div');
-  d.style.cssText='position:fixed;top:60px;left:10px;right:10px;background:#000;color:#0f0;font-size:11px;padding:8px;z-index:9999;word-break:break-all;border-radius:8px';
-  d.textContent='initData len: '+(tg.initData||'').length+' | user: '+JSON.stringify(tg.initDataUnsafe?.user?.id);
-  document.body.appendChild(d);
-});
 
-const c=document.getElementById('snow'),x=c.getContext('2d');let fl=[];
-function rs(){c.width=innerWidth;c.height=innerHeight;fl=Array.from({length:35},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.8,s:Math.random()*0.6+0.25}));}
+loadMe();
+
+const c=document.getElementById('snow'),x=c.getContext('2d');
+let fl=[];
+function rs(){
+  c.width=innerWidth;c.height=innerHeight;
+  fl=Array.from({length:35},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.8,s:Math.random()*0.6+0.25}));
+}
 rs();addEventListener('resize',rs);
 let last=0;
-function loop(t){if(t-last<33){requestAnimationFrame(loop);return;}last=t;x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.8)';fl.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill();f.y+=f.s;if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width;}});requestAnimationFrame(loop);}
+function loop(t){
+  if(t-last<33){requestAnimationFrame(loop);return;}
+  last=t;
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='rgba(255,255,255,.8)';
+  fl.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill();f.y+=f.s;if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width;}});
+  requestAnimationFrame(loop);
+}
 requestAnimationFrame(loop);
 </script>
 </body>
