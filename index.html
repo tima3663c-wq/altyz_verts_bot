@@ -102,12 +102,6 @@ body{background:radial-gradient(circle at 20% 0%,#3a4fd0 0%,#1b2475 30%,#0b1138 
 .promo{display:flex;gap:8px;margin-top:10px}
 .promo input{flex:1;padding:13px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff}
 .promo button{background:linear-gradient(135deg,#ffd34d,#ff7b00);border:none;border-radius:13px;padding:0 18px;font-weight:900;color:#3a1e00}
-.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.market-card{padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:200px}
-.market-icon{font-size:54px;margin:8px 0;filter:drop-shadow(0 6px 12px rgba(125,249,255,.55))}
-.market-name{font-size:14px;font-weight:900}
-.market-desc{font-size:10px;color:#b8c2ff;margin:3px 0 8px}
-.market-price{font-size:13px;font-weight:900;color:#ffd34d;margin-bottom:8px}
 .market-btn{background:linear-gradient(135deg,#7df9ff,#4a7cff);color:#001533;border:none;padding:10px;border-radius:12px;font-weight:900;font-size:12px;width:100%}
 .earn-banner{background:linear-gradient(135deg,#2b1b80,#7b1fa2 55%,#1e2d8f);border-radius:24px;padding:20px;text-align:center;margin-bottom:14px;border:2px solid rgba(255,211,77,.55);box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .earn-banner h2{font-size:27px;font-weight:900;background:linear-gradient(90deg,#fff,#7df9ff,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -311,11 +305,7 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
   <div class="modal-content">
     <div class="title">💸 Вывод в Roblox</div>
     <div class="sub">Минимум: 30 000 000 · Лимит: 100 000 000 в день</div>
-    <select id="withMethod">
-      <option value="roblox">На Roblox-ник</option>
-      <option value="card">На карту</option>
-    </select>
-    <input type="text" id="withNick" placeholder="Ник в Roblox / номер карты">
+    <input type="text" id="withNick" placeholder="Ник в Roblox">
     <input type="number" id="withAmount" placeholder="Сумма (от 30000000)">
     <button class="btn" onclick="doWithdraw()">Вывести</button>
     <button class="btn" style="background:#333" onclick="closeModal('withdrawModal')">Закрыть</button>
@@ -339,40 +329,74 @@ function closeModal(id){document.getElementById(id).classList.remove('open');}
 function openCase(price,minWin,maxWin,caseName){
   if(balance<price){alert('Недостаточно Вертов!');return;}
   setBalance(balance-price);
+
+  const r=Math.random();
+  let win;
+  if(r<0.60) win=minWin+Math.floor(Math.random()*(maxWin*0.3-minWin));
+  else if(r<0.90) win=Math.floor(maxWin*0.3+Math.random()*(maxWin*0.6-maxWin*0.3));
+  else if(r<0.98) win=Math.floor(maxWin*0.6+Math.random()*(maxWin*0.9-maxWin*0.6));
+  else win=Math.floor(maxWin*0.9+Math.random()*(maxWin-maxWin*0.9));
+
   const modal=document.createElement('div');
-  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px';
-  const strip=document.createElement('div');
-  strip.style.cssText='display:flex;gap:8px;overflow:hidden;width:100%;max-width:460px;height:120px;align-items:center;background:linear-gradient(180deg,#1a2260,#0c1240);border-radius:18px;border:1px solid rgba(125,249,255,.4);position:relative';
-  const emojis=Array(30).fill('🎁');
-  strip.innerHTML=emojis.map(e=>`<div style="flex:0 0 90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(160deg,#2c3798,#111744);border:1px solid rgba(255,255,255,.2);margin-left:6px">${e}</div>`).join('');
-  const pointer=document.createElement('div');
-  pointer.style.cssText='position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:28px;color:#ffd34d;filter:drop-shadow(0 0 8px #ffd34d)';
-  pointer.textContent='▼';
-  strip.appendChild(pointer);
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;opacity:0;transition:opacity .25s';
   const title=document.createElement('div');
-  title.style.cssText='font-size:20px;font-weight:900;color:#ffd34d';
+  title.style.cssText='font-size:20px;font-weight:900;color:#ffd34d;text-shadow:0 0 12px rgba(255,211,77,.7)';
   title.textContent='Открываем: '+(caseName||'Кейс');
-  modal.appendChild(title);modal.appendChild(strip);
+
+  const stripWrap=document.createElement('div');
+  stripWrap.style.cssText='position:relative;overflow:hidden;width:100%;max-width:460px;height:120px;background:linear-gradient(180deg,#1a2260,#0c1240);border-radius:18px;border:1px solid rgba(125,249,255,.4)';
+
+  const strip=document.createElement('div');
+  strip.style.cssText='display:flex;gap:8px;align-items:center;position:absolute;left:0;top:0;height:100%;will-change:transform';
+  const items=Array.from({length:40},()=>{
+    const val=minWin+Math.floor(Math.random()*(maxWin-minWin+1));
+    return val.toLocaleString('ru-RU')+' 🪙';
+  });
+  strip.innerHTML=items.map(v=>`<div style="flex:0 0 90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;text-align:center;padding:4px;background:linear-gradient(160deg,#2c3798,#111744);border:1px solid rgba(255,255,255,.2);margin-left:6px;color:#fff">${v}</div>`).join('');
+
+  const pointer=document.createElement('div');
+  pointer.style.cssText='position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:28px;color:#ffd34d;filter:drop-shadow(0 0 8px #ffd34d);z-index:5';
+  pointer.textContent='▼';
+
+  stripWrap.appendChild(strip);
+  stripWrap.appendChild(pointer);
+  modal.appendChild(title);
+  modal.appendChild(stripWrap);
   document.body.appendChild(modal);
-  const win=Math.floor(Math.random()*(maxWin-minWin+1))+minWin;
-  const stopPos=2000+Math.random()*500;
-  let pos=0;
-  const startTime=Date.now();
-  function anim(){
-    const t=Date.now()-startTime;
-    if(t<2500){
-      pos=stopPos*(t/2500)*(2-(t/2500));
-      strip.style.transform='translateX(-'+pos+'px)';
-      requestAnimationFrame(anim);
-    } else {
+  requestAnimationFrame(()=>modal.style.opacity='1');
+
+  const itemWidth=96;
+  const stopIndex=28;
+  const stopPos=stopIndex*itemWidth;
+  const duration=2800;
+  const start=performance.now();
+
+  function anim(now){
+    const t=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-t,3);
+    const pos=stopPos*ease;
+    strip.style.transform='translateX(-'+pos+'px)';
+    if(t<1){requestAnimationFrame(anim);}
+    else{
+      stripWrap.style.transition='transform .4s';
+      stripWrap.style.transform='scale(1.05)';
       setTimeout(()=>{
-        modal.remove();
-        setBalance(balance+win);
-        alert('🎉 Выигрыш: '+win.toLocaleString('ru-RU')+' Вертов!');
-      },400);
+        const winEl=document.createElement('div');
+        winEl.style.cssText='font-size:28px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ffd34d,#ff7b00);padding:12px 24px;border-radius:18px;box-shadow:0 0 30px rgba(255,211,77,.9);text-align:center';
+        winEl.innerHTML='🎉 Выигрыш<br><span style="font-size:34px">+'+win.toLocaleString('ru-RU')+' 🪙</span>';
+        modal.appendChild(winEl);
+        modal.style.transition='opacity .5s';
+        setTimeout(()=>{
+          modal.style.opacity='0';
+          setTimeout(()=>{
+            modal.remove();
+            setBalance(balance+win);
+          },500);
+        },800);
+      },300);
     }
   }
-  anim();
+  requestAnimationFrame(anim);
 }
 
 function claimTask(r){setBalance(balance+r);alert('🎁 Награда: +'+r.toLocaleString('ru-RU')+' Вертов!');}
@@ -447,7 +471,7 @@ function buyNumber(i){
 renderNumbers();
 
 function doDeposit(){const m=document.getElementById('depMethod').value;const nick=document.getElementById('depNick').value;const amt=parseInt(document.getElementById('depAmount').value||0);if(!nick||amt<1000000){alert('Укажи ник и сумму от 1 000 000');return;}if(m==='roblox'){alert('Заявка отправлена! Переведи '+amt.toLocaleString('ru-RU')+' на ник кента в Roblox.');}else{alert('Оплата Stars скоро!');}closeModal('depositModal');}
-function doWithdraw(){const m=document.getElementById('withMethod').value;const nick=document.getElementById('withNick').value;const amt=parseInt(document.getElementById('withAmount').value||0);if(amt<30000000){alert('Минимум 30 000 000');return;}if(amt>balance){alert('Недостаточно Вертов');return;}if(amt>100000000){alert('Лимит вывода 100 000 000 в день');return;}if(!nick){alert('Укажи ник/карту');return;}setBalance(balance-amt);alert('✅ Заявка на вывод '+amt.toLocaleString('ru-RU')+' ('+(m==='roblox'?'Roblox':'Карта')+') отправлена!');closeModal('withdrawModal');}
+function doWithdraw(){const nick=document.getElementById('withNick').value;const amt=parseInt(document.getElementById('withAmount').value||0);if(amt<30000000){alert('Минимум 30 000 000');return;}if(amt>balance){alert('Недостаточно Вертов');return;}if(amt>100000000){alert('Лимит вывода 100 000 000 в день');return;}if(!nick){alert('Укажи ник Roblox');return;}setBalance(balance-amt);alert('✅ Заявка на вывод '+amt.toLocaleString('ru-RU')+' на Roblox-ник '+nick+' отправлена!');closeModal('withdrawModal');}
 
 const c=document.getElementById('snow'),x=c.getContext('2d');let fl=[];
 function rs(){c.width=innerWidth;c.height=innerHeight;fl=Array.from({length:35},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.8,s:Math.random()*0.6+0.25}));}
