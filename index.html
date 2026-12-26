@@ -142,7 +142,7 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
   <div class="header">
     <div class="logo">🎅 GENERATOR_DENEG</div>
     <div class="controls">
-      <div class="balance">🪙 <span id="balance">1 000 000</span></div>
+      <div class="balance">🪙 <span id="balance">...</span></div>
       <button class="plus" onclick="openDeposit()">+</button>
       <div class="avatar" onclick="showTab('profile', document.querySelectorAll('.nav button')[5])"><div class="avatar-inner">👤</div></div>
     </div>
@@ -245,7 +245,7 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
         <div class="day">7<span class="coin">🎅</span><span class="num">1</span></div>
       </div>
       <div class="timer">⏳ Следующий бонус через 08:28:49</div>
-      <button class="btn bonus-btn" onclick="setBalance(balance+1000000);alert('🎁 Бонус получен: +1 000 000 Вертов!')">Забрать бонус дня</button>
+      <button class="btn bonus-btn" onclick="claimBonus()">Забрать бонус дня</button>
     </div>
     <div class="snow-card card">
       <div class="title">🎟️ Промокод</div>
@@ -257,14 +257,14 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
   <div id="tab-profile" class="tab-content">
     <div class="profile-hero">
       <div class="profile-avatar"><div class="profile-avatar-inner">👤</div></div>
-      <div class="profile-name" id="pname">D1zarr|#Greshnik</div>
-      <div class="profile-id" id="pid">@D1zarr · ID 8816821045</div>
+      <div class="profile-name" id="pname">...</div>
+      <div class="profile-id" id="pid">...</div>
       <div class="profile-badge">🏆 Новичок</div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="pbalance">1 000 000</b><span>Верты</span></div>
-      <div class="stat"><b>62</b><span>Игр</span></div>
-      <div class="stat"><b>76,62</b><span>Выиграно</span></div>
+      <div class="stat"><b id="pbalance">...</b><span>Верты</span></div>
+      <div class="stat"><b id="pdep">0</b><span>Внесено</span></div>
+      <div class="stat"><b id="pwith">0</b><span>Выведено</span></div>
     </div>
     <div class="profile-actions">
       <button class="btn" style="background:linear-gradient(135deg,#ffd34d,#ff7b00);color:#3a1e00" onclick="openDeposit()">+ Пополнить</button>
@@ -274,6 +274,15 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
       <div class="title">🏆 Статус: Новичок</div>
       <div class="progress"><div class="progress-fill"></div></div>
       <div class="sub">Ещё 500 ₽ до статуса «Свой»</div>
+    </div>
+  </div>
+
+  <!-- АДМИН (виден только админам) -->
+  <div id="tab-admin" class="tab-content">
+    <div class="sec-title">🛠 Админ-панель</div>
+    <div class="snow-card card">
+      <div class="title">📥 Заявки</div>
+      <div id="adminRequests" class="sub">Загрузка...</div>
     </div>
   </div>
 </div>
@@ -313,165 +322,91 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
 </div>
 
 <script>
+const API="https://D1zarr.pythonanywhere.com";
 const tg=window.Telegram.WebApp;tg.ready();tg.expand();
 const user=tg.initDataUnsafe?.user||{username:'qwerty',id:8025505203};
-document.getElementById('pname').textContent=user.username||'user';
-document.getElementById('pid').textContent='@'+(user.username||'user')+' · ID '+user.id;
-let balance=parseInt(localStorage.getItem('balance')||'1000000');
-if(balance===0)balance=1000000;
-const setBalance=v=>{balance=v;localStorage.setItem('balance',v);document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');document.getElementById('pbalance').textContent=balance.toLocaleString('ru-RU');};
-setBalance(balance);
+const initData=tg.initData||'';
+let balance=0, isAdmin=false;
+
+async function api(path, body){
+  const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,...body})});
+  return await r.json();
+}
+
+async function loadMe(){
+  const d=await api('/me',{});
+  if(d.error){alert('Ошибка авторизации: '+d.error);return;}
+  balance=d.balance; isAdmin=d.is_admin;
+  document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');
+  document.getElementById('pbalance').textContent=balance.toLocaleString('ru-RU');
+  document.getElementById('pname').textContent=d.username||'user';
+  document.getElementById('pid').textContent='@'+(d.username||'user')+' · ID '+d.id;
+  document.getElementById('pdep').textContent=(d.deposited||0).toLocaleString('ru-RU');
+  document.getElementById('pwith').textContent=(d.withdrawn||0).toLocaleString('ru-RU');
+  if(isAdmin) addAdminTab();
+}
+
+function addAdminTab(){
+  if(document.querySelector('.nav button[onclick*="admin"]')) return;
+  const nav=document.querySelector('.nav');
+  const b=document.createElement('button');
+  b.innerHTML='<div class="nav-ico">🛠</div><span>Админ</span>';
+  b.onclick=()=>{showTab('admin',b);loadAdmin();};
+  nav.appendChild(b);
+}
+
 function showTab(n,b){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');}
 function openDeposit(){document.getElementById('depositModal').classList.add('open');}
 function openWithdraw(){document.getElementById('withdrawModal').classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 
-function openCase(price,minWin,maxWin,caseName){
-  if(balance<price){alert('Недостаточно Вертов!');return;}
-  setBalance(balance-price);
-
-  const r=Math.random();
-  let win;
-  if(r<0.60) win=minWin+Math.floor(Math.random()*(maxWin*0.3-minWin));
-  else if(r<0.90) win=Math.floor(maxWin*0.3+Math.random()*(maxWin*0.6-maxWin*0.3));
-  else if(r<0.98) win=Math.floor(maxWin*0.6+Math.random()*(maxWin*0.9-maxWin*0.6));
-  else win=Math.floor(maxWin*0.9+Math.random()*(maxWin-maxWin*0.9));
-
-  const modal=document.createElement('div');
-  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;opacity:0;transition:opacity .25s';
-  const title=document.createElement('div');
-  title.style.cssText='font-size:20px;font-weight:900;color:#ffd34d;text-shadow:0 0 12px rgba(255,211,77,.7)';
-  title.textContent='Открываем: '+(caseName||'Кейс');
-
-  const stripWrap=document.createElement('div');
-  stripWrap.style.cssText='position:relative;overflow:hidden;width:100%;max-width:460px;height:120px;background:linear-gradient(180deg,#1a2260,#0c1240);border-radius:18px;border:1px solid rgba(125,249,255,.4)';
-
-  const strip=document.createElement('div');
-  strip.style.cssText='display:flex;gap:8px;align-items:center;position:absolute;left:0;top:0;height:100%;will-change:transform';
-  const items=Array.from({length:40},()=>{
-    const val=minWin+Math.floor(Math.random()*(maxWin-minWin+1));
-    return val.toLocaleString('ru-RU')+' 🪙';
-  });
-  strip.innerHTML=items.map(v=>`<div style="flex:0 0 90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;text-align:center;padding:4px;background:linear-gradient(160deg,#2c3798,#111744);border:1px solid rgba(255,255,255,.2);margin-left:6px;color:#fff">${v}</div>`).join('');
-
-  const pointer=document.createElement('div');
-  pointer.style.cssText='position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:28px;color:#ffd34d;filter:drop-shadow(0 0 8px #ffd34d);z-index:5';
-  pointer.textContent='▼';
-
-  stripWrap.appendChild(strip);
-  stripWrap.appendChild(pointer);
-  modal.appendChild(title);
-  modal.appendChild(stripWrap);
-  document.body.appendChild(modal);
-  requestAnimationFrame(()=>modal.style.opacity='1');
-
-  const itemWidth=96;
-  const stopIndex=28;
-  const stopPos=stopIndex*itemWidth;
-  const duration=2800;
-  const start=performance.now();
-
-  function anim(now){
-    const t=Math.min((now-start)/duration,1);
-    const ease=1-Math.pow(1-t,3);
-    const pos=stopPos*ease;
-    strip.style.transform='translateX(-'+pos+'px)';
-    if(t<1){requestAnimationFrame(anim);}
-    else{
-      stripWrap.style.transition='transform .4s';
-      stripWrap.style.transform='scale(1.05)';
-      setTimeout(()=>{
-        const winEl=document.createElement('div');
-        winEl.style.cssText='font-size:28px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ffd34d,#ff7b00);padding:12px 24px;border-radius:18px;box-shadow:0 0 30px rgba(255,211,77,.9);text-align:center';
-        winEl.innerHTML='🎉 Выигрыш<br><span style="font-size:34px">+'+win.toLocaleString('ru-RU')+' 🪙</span>';
-        modal.appendChild(winEl);
-        modal.style.transition='opacity .5s';
-        setTimeout(()=>{
-          modal.style.opacity='0';
-          setTimeout(()=>{
-            modal.remove();
-            setBalance(balance+win);
-          },500);
-        },800);
-      },300);
-    }
-  }
-  requestAnimationFrame(anim);
+async function doDeposit(){
+  const m=document.getElementById('depMethod').value;
+  const nick=document.getElementById('depNick').value;
+  const amt=parseInt(document.getElementById('depAmount').value||0);
+  if(!nick||amt<1000000){alert('Укажи ник и сумму от 1 000 000');return;}
+  const d=await api('/deposit',{amount:amt,nick});
+  if(d.ok){alert('Заявка отправлена!');closeModal('depositModal');}
+  else alert(d.error||'Ошибка');
 }
 
-function claimTask(r){setBalance(balance+r);alert('🎁 Награда: +'+r.toLocaleString('ru-RU')+' Вертов!');}
-
-let myNumbers=JSON.parse(localStorage.getItem('myNumbers')||'[]');
-let marketNumbers=JSON.parse(localStorage.getItem('marketNumbers')||'[]');
-
-function renderNumbers(){
-  const el=document.getElementById('myNumbers');
-  if(!myNumbers.length){el.textContent='Пока нет номеров. Сгенерируй в кейсах!';renderMarket();return;}
-  el.innerHTML=myNumbers.map((n,i)=>`
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-      <div><b style="font-size:15px">${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity||'Обычный'} · ${n.price.toLocaleString('ru-RU')} 🪙</div></div>
-      <button class="market-btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="listNumber(${i})">Продать</button>
-    </div>`).join('');
-  renderMarket();
+async function doWithdraw(){
+  const nick=document.getElementById('withNick').value;
+  const amt=parseInt(document.getElementById('withAmount').value||0);
+  if(amt<30000000){alert('Минимум 30 000 000');return;}
+  if(amt>balance){alert('Недостаточно Вертов');return;}
+  if(!nick){alert('Укажи ник Roblox');return;}
+  const d=await api('/withdraw',{amount:amt,nick});
+  if(d.ok){alert('Заявка на вывод отправлена!');closeModal('withdrawModal');loadMe();}
+  else alert(d.error||'Ошибка');
 }
 
-function renderMarket(){
-  const el=document.getElementById('marketNumbers');
-  if(!marketNumbers.length){el.textContent='Пока никто не выставил номера.';return;}
-  el.innerHTML=marketNumbers.map((n,i)=>`
+async function loadAdmin(){
+  const d=await api('/admin/requests',{});
+  const el=document.getElementById('adminRequests');
+  if(!d.requests||!d.requests.length){el.textContent='Заявок нет';return;}
+  el.innerHTML=d.requests.map(r=>`
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-      <div><b style="font-size:15px">${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity||'Обычный'} · Продавец: ${n.seller||'игрок'}</div></div>
-      <div style="text-align:right">
-        <div style="color:#ffd34d;font-weight:900;font-size:13px">${n.price.toLocaleString('ru-RU')} 🪙</div>
-        <button class="market-btn" style="width:auto;padding:6px 10px;font-size:11px;margin-top:4px" onclick="buyNumber(${i})">Купить</button>
+      <div>
+        <b>${r.type==='deposit'?'📥 Пополнение':'📤 Вывод'}</b> — ${r.amount.toLocaleString('ru-RU')} 🪙
+        <div style="font-size:10px;color:#b8c2ff">@${r.username||'user'} · ник: ${r.nick}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="market-btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#2ecc71,#0f9b6c)" onclick="approveReq(${r.id})">✓</button>
+        <button class="market-btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#ff4d4d,#b71c1c)" onclick="rejectReq(${r.id})">✕</button>
       </div>
     </div>`).join('');
 }
 
-function genNumber(){
-  if(balance<1000000){alert('Недостаточно Вертов! Генерация стоит 1 000 000');return;}
-  setBalance(balance-1000000);
-  const L=['А','В','Е','К','М','Н','О','Р','С','Т','У','Х'];
-  const l=()=>L[Math.floor(Math.random()*L.length)];
-  const n=Math.floor(100+Math.random()*900);
-  const r=[77,97,99,177,199][Math.floor(Math.random()*5)];
-  const p=l()+n+l()+l()+' '+r;
-  document.getElementById('plate').textContent=p;
-  let rarity='Обычный', price=1000000+Math.floor(Math.random()*2000000);
-  if(p.includes('777')){rarity='Легендарный';price=75000000+Math.floor(Math.random()*50000000);}
-  else if(p.split(' ')[0].length>=5){rarity='Эпический';price=20000000+Math.floor(Math.random()*20000000);}
-  else if(p.split(' ')[0].length>=4){rarity='Редкий';price=5000000+Math.floor(Math.random()*10000000);}
-  myNumbers.push({num:p,price:price,rarity:rarity});
-  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
-  renderNumbers();
-  alert('🚗 Сгенерирован номер: '+p+'\nРедкость: '+rarity+'\nЦена: '+price.toLocaleString('ru-RU')+' 🪙');
-}
+async function approveReq(id){const d=await api('/admin/approve',{id});if(d.ok){alert('Подтверждено');loadAdmin();}else alert(d.error);}
+async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){alert('Отклонено');loadAdmin();}else alert(d.error);}
 
-function listNumber(i){
-  const num=myNumbers.splice(i,1)[0];
-  marketNumbers.push({num:num.num,price:num.price,seller:user.username||'игрок',rarity:num.rarity});
-  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
-  localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));
-  renderNumbers();
-  alert('✅ Номер выставлен на продажу за '+num.price.toLocaleString('ru-RU')+' 🪙');
-}
+async function claimTask(r){alert('Награда '+r.toLocaleString('ru-RU')+' — скоро с сервером');}
+function claimBonus(){alert('Бонус — скоро с сервером');}
+function genNumber(){alert('Генератор номеров — скоро с сервером');}
+function openCase(p,min,max,name){alert('Кейс '+name+' — скоро с сервером');}
 
-function buyNumber(i){
-  const item=marketNumbers[i];
-  if(balance<item.price){alert('Недостаточно Вертов!');return;}
-  setBalance(balance-item.price);
-  marketNumbers.splice(i,1);
-  myNumbers.push({num:item.num,price:item.price,rarity:item.rarity});
-  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
-  localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));
-  renderNumbers();
-  alert('🛒 Куплен номер: '+item.num);
-}
-
-renderNumbers();
-
-function doDeposit(){const m=document.getElementById('depMethod').value;const nick=document.getElementById('depNick').value;const amt=parseInt(document.getElementById('depAmount').value||0);if(!nick||amt<1000000){alert('Укажи ник и сумму от 1 000 000');return;}if(m==='roblox'){alert('Заявка отправлена! Переведи '+amt.toLocaleString('ru-RU')+' на ник кента в Roblox.');}else{alert('Оплата Stars скоро!');}closeModal('depositModal');}
-function doWithdraw(){const nick=document.getElementById('withNick').value;const amt=parseInt(document.getElementById('withAmount').value||0);if(amt<30000000){alert('Минимум 30 000 000');return;}if(amt>balance){alert('Недостаточно Вертов');return;}if(amt>100000000){alert('Лимит вывода 100 000 000 в день');return;}if(!nick){alert('Укажи ник Roblox');return;}setBalance(balance-amt);alert('✅ Заявка на вывод '+amt.toLocaleString('ru-RU')+' на Roblox-ник '+nick+' отправлена!');closeModal('withdrawModal');}
+loadMe();
 
 const c=document.getElementById('snow'),x=c.getContext('2d');let fl=[];
 function rs(){c.width=innerWidth;c.height=innerHeight;fl=Array.from({length:35},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.8,s:Math.random()*0.6+0.25}));}
