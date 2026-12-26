@@ -407,8 +407,7 @@ function genNumber(){alert('Генератор номеров — скоро с 
 function openCase(p,min,max,name){alert('Кейс '+name+' — скоро с сервером');}
 const dbg=document.createElement('div');
 dbg.style.cssText='position:fixed;top:60px;left:10px;right:10px;background:#000;color:#0f0;font-size:11px;padding:8px;z-index:9999;word-break:break-all;border-radius:8px';
-dbg.textContent='INIT:'+(tg.initData||'').slice(0,250);dbg.style.fontSize='9px';
-document.body.appendChild(dbg);
+dbg.textContent='INIT:'+(tg.initData||'').slice(0,250);document.body.appendChild(dbg);
 loadMe().then(()=>{
   const d=document.createElement('div');
   d.style.cssText='position:fixed;top:60px;left:10px;right:10px;background:#000;color:#0f0;font-size:11px;padding:8px;z-index:9999;word-break:break-all;border-radius:8px';
