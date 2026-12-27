@@ -124,7 +124,27 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
 
   <div id="tab-admin" class="tab-content">
     <div class="sec-title">🛠 Админ-панель</div>
-    <div class="snow-card card"><div class="title">📥 Заявки</div><div id="adminRequests" class="sub">Загрузка...</div></div>
+    <div class="snow-card card"><div class="title">📥 Заявки</div><div id="adminRequests" class="sub">Загрузка...</div></div><div class="snow-card card">
+  <div class="title">🎁 Выдать Верты</div>
+  <input id="giveId" placeholder="ID пользователя">
+  <input id="giveAmt" type="number" placeholder="Сумма">
+  <button class="btn" onclick="adminGive()">Выдать</button>
+</div>
+<div class="snow-card card">
+  <div class="title">🎟 Создать промокод</div>
+  <input id="promoCode" placeholder="Код (латиница)">
+  <input id="promoAmt" type="number" placeholder="Сумма">
+  <input id="promoUses" type="number" placeholder="Кол-во активаций">
+  <button class="btn" onclick="adminPromo()">Создать</button>
+</div>
+<div class="snow-card card">
+  <div class="title">📦 Создать кейс</div>
+  <input id="caseName" placeholder="Название">
+  <input id="casePrice" type="number" placeholder="Цена">
+  <input id="caseMin" type="number" placeholder="Мин выигрыш">
+  <input id="caseMax" type="number" placeholder="Макс выигрыш">
+  <button class="btn" onclick="adminCreateCase()">Создать</button>
+</div>
   </div>
 </div>
 
