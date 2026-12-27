@@ -197,7 +197,6 @@ async function loadMe(){
   document.getElementById('pwith').textContent=(d.withdrawn||0).toLocaleString('ru-RU');
   if(isAdmin) addAdminTab();
 }
-
 function addAdminTab(){
   if(document.querySelector('.nav button[onclick*="admin"]')) return;
   const nav=document.querySelector('.nav');
@@ -206,12 +205,10 @@ function addAdminTab(){
   b.onclick=()=>{showTab('admin',b);loadAdmin();};
   nav.appendChild(b);
 }
-
 function showTab(n,b){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');}
 function openDeposit(){document.getElementById('depositModal').classList.add('open');}
 function openWithdraw(){document.getElementById('withdrawModal').classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
-
 async function doDeposit(){
   const nick=document.getElementById('depNick').value;
   const amt=parseInt(document.getElementById('depAmount').value||0);
@@ -219,7 +216,6 @@ async function doDeposit(){
   const d=await api('/deposit',{amount:amt,nick});
   if(d.ok){alert('Заявка отправлена!');closeModal('depositModal');}else alert(d.error||'Ошибка');
 }
-
 async function doWithdraw(){
   const nick=document.getElementById('withNick').value;
   const amt=parseInt(document.getElementById('withAmount').value||0);
@@ -229,14 +225,12 @@ async function doWithdraw(){
   const d=await api('/withdraw',{amount:amt,nick});
   if(d.ok){alert('Заявка на вывод отправлена!');closeModal('withdrawModal');loadMe();}else alert(d.error||'Ошибка');
 }
-
 async function loadAdmin(){
   const d=await api('/admin/requests',{});
   const el=document.getElementById('adminRequests');
   if(!d.requests||!d.requests.length){el.textContent='Заявок нет';return;}
   el.innerHTML=d.requests.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${r.type==='deposit'?'📥 Пополнение':'📤 Вывод'}</b> — ${r.amount.toLocaleString('ru-RU')} 🪙<div style="font-size:10px;color:#b8c2ff">@${r.username||'user'} · ник: ${r.nick}</div></div><div style="display:flex;gap:6px"><button class="btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#2ecc71,#0f9b6c)" onclick="approveReq(${r.id})">✓</button><button class="btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#ff4d4d,#b71c1c)" onclick="rejectReq(${r.id})">✕</button></div></div>`).join('');
 }
-
 async function approveReq(id){const d=await api('/admin/approve',{id});if(d.ok){alert('Подтверждено');loadAdmin();}else alert(d.error);}
 async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){alert('Отклонено');loadAdmin();}else alert(d.error);}
 
