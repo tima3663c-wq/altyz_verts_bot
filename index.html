@@ -8,21 +8,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Montserrat',-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;letter-spacing:.2px}
-body{background:#0b0f1e;color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
-body.main{padding-bottom:160px}
+body{background:radial-gradient(circle at 20% 0%,#3a4fd0 0%,#1b2475 30%,#0b1138 65%,#04071a 100%);color:#fff;min-height:100vh;padding-bottom:160px;overflow-x:hidden;position:relative}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:0 14px}
 .header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 8px;min-height:56px}
 .logo{font-size:16px;font-weight:900;white-space:nowrap;background:linear-gradient(90deg,#7df9ff,#fff,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .controls{display:flex;align-items:center;gap:6px}
-.balance{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05));padding:6px 10px;border-radius:20px;font-weight:900;font-size:12px;border:1px solid rgba(255,211,77,.6);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.balance{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.05));padding:6px 10px;border-radius:20px;font-weight:900;font-size:12px;border:1px solid rgba(255,211,77,.6);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plus{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ffe066,#ff7b00);border:none;color:#3a1e00;font-size:20px;font-weight:900;cursor:pointer}
 .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7df9ff,#a78bfa,#ff6ec7);padding:2px;cursor:pointer}
 .avatar-inner{width:100%;height:100%;border-radius:50%;background:#121845;display:flex;align-items:center;justify-content:center}
 .tab-content{display:none;padding:8px 0}
 .tab-content.active{display:block}
 .sec-title{font-size:20px;font-weight:900;margin:8px 0 14px;background:linear-gradient(90deg,#fff,#ffd34d,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.snow-card{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1a2060,#0e1240);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.snow-card{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#313aa0 0%,#1a2060 55%,#0e1240 100%);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .game-card{min-height:140px;display:flex;flex-direction:column;cursor:pointer;border-radius:22px;padding:12px;transition:transform .18s}
 .game-card:active{transform:scale(.95)}
@@ -59,6 +58,8 @@ body.main{padding-bottom:160px}
 .modal.open{display:flex}
 .modal-content{background:linear-gradient(180deg,#1a2260,#0c1240);border-radius:26px 26px 0 0;padding:20px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto}
 input,select{width:100%;padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;margin-bottom:9px}
+
+/* ПОЛНОЭКРАННЫЕ ИГРЫ */
 .fullscreen{position:fixed;inset:0;background:#0b0f1e;z-index:300;display:none;flex-direction:column;overflow:hidden}
 .fullscreen.open{display:flex}
 .fs-ui{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:14px}
@@ -89,12 +90,13 @@ input,select{width:100%;padding:12px;border-radius:13px;border:1px solid rgba(25
 .plinko-bucket{min-width:28px;padding:6px 4px;border-radius:8px;background:linear-gradient(180deg,#8a5bff,#4a2fbf);font-size:10px;font-weight:900;text-align:center}
 .float-win{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);font-size:30px;font-weight:900;color:#ffe066;text-shadow:0 0 18px #ffb300;z-index:999;pointer-events:none;animation:floatWin 1s ease forwards}
 @keyframes floatWin{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}30%{opacity:1;transform:translate(-50%,-70%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
-.risk-row{display:flex;gap:8px;margin:6px 0 2px}
-.risk-btn{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px;font-weight:800;font-size:12px;color:#fff;text-align:center}
-.risk-btn.sel{border-color:#ffd34d;box-shadow:0 0 12px rgba(255,211,77,.4)}
+.case-strip{height:84px;overflow:hidden;position:relative;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);margin-bottom:12px}
+.case-strip-inner{display:flex;gap:8px;position:absolute;left:0;top:8px;padding:0 10px;transition:transform 2s cubic-bezier(.2,.8,.2,1)}
+.case-item{width:60px;height:68px;border-radius:12px;background:linear-gradient(180deg,#2c3798,#111744);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.case-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffd34d;box-shadow:0 0 10px #ffd34d;transform:translateX(-50%)}
 </style>
 </head>
-<body class="main">
+<body>
 <canvas id="snow"></canvas>
 <div class="wrap">
   <div class="header">
@@ -200,22 +202,39 @@ async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){al
 async function claimTask(r){anim(event?.target);const d=await api('/task',{reward:r});if(d.ok){setBalance(d.balance);floatWin('+'+d.reward.toLocaleString('ru-RU'));alert('🎉 +'+d.reward.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
 async function claimBonus(){anim(event?.target);const d=await api('/bonus',{});if(d.ok){setBalance(d.balance);floatWin('+'+d.reward.toLocaleString('ru-RU'));alert('🎁 +'+d.reward.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
 async function genNumber(){anim(event?.target);const d=await api('/gen_number',{});if(d.ok){const plate=document.getElementById('plate');plate.textContent=d.plate;anim(plate);setBalance(d.balance);floatWin('🚗 '+d.plate);alert('🚗 '+d.plate);}else alert(d.error||'Ошибка');}
-async function openCase(p,min,max,name){anim(event?.target);const d=await api('/case',{price:p,min:min,max:max});if(d.ok){setBalance(d.balance);floatWin('+'+d.win.toLocaleString('ru-RU'));alert('🎉 '+name+': +'+d.win.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
+
+async function openCase(p,min,max,name){
+  anim(event?.target);
+  const d=await api('/case',{price:p,min:min,max:max});
+  if(!d.ok){alert(d.error||'Ошибка');return;}
+  setBalance(d.balance);
+  fs.classList.add('open');
+  fs.innerHTML=`<div class="fs-ui">${fsHeader(name)}<div class="fs-body"><div class="case-strip"><div class="case-strip-inner" id="strip"></div><div class="case-line"></div></div><div class="fs-mult" id="caseRes">...</div></div></div>`;
+  const icons=['🪙','💎','👑','🚗','🎁','⭐','🍒','🔔'];
+  const strip=document.getElementById('strip');
+  for(let i=0;i<20;i++){const it=document.createElement('div');it.className='case-item';it.textContent=icons[Math.floor(Math.random()*icons.length)];strip.appendChild(it);}
+  setTimeout(()=>{strip.style.transform='translateX(-'+(14*70)+'px)';},50);
+  setTimeout(()=>{
+    const res=document.getElementById('caseRes');
+    res.textContent='🎉 +'+d.win.toLocaleString('ru-RU')+' 🪙';
+    anim(res); floatWin('+'+d.win.toLocaleString('ru-RU'));
+  },2100);
+}
+
 async function adminGive(){const uid=parseInt(document.getElementById('giveId').value||0);const amt=parseInt(document.getElementById('giveAmt').value||0);if(!uid||amt<=0){alert('Укажи ID и сумму');return;}const d=await api('/admin/give',{user_id:uid,amount:amt});if(d.ok)alert('Выдано');else alert(d.error);}
 async function adminPromo(){const code=document.getElementById('promoCode').value;const amt=parseInt(document.getElementById('promoAmt').value||0);const uses=parseInt(document.getElementById('promoUses').value||0);if(!code||amt<=0||uses<=0){alert('Заполни поля');return;}const d=await api('/admin/promo',{code,amount:amt,uses});if(d.ok)alert('Промокод создан');else alert(d.error);}
 async function adminCreateCase(){const name=document.getElementById('caseName').value;const price=parseInt(document.getElementById('casePrice').value||0);const min=parseInt(document.getElementById('caseMin').value||0);const max=parseInt(document.getElementById('caseMax').value||0);if(!name||price<=0||min<=0||max<=min){alert('Заполни поля');return;}const d=await api('/admin/create_case',{name,price,min,max});if(d.ok)alert('Кейс создан');else alert(d.error);}
 async function activatePromo(){const input=document.querySelector('.promo input');const code=input?input.value.trim():'';if(!code){alert('Введи код');return;}const d=await api('/promo',{code});if(d.ok){setBalance(balance+d.amount);floatWin('+'+d.amount.toLocaleString('ru-RU'));alert('+'+d.amount.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
 
-/* ===== ПОЛНОЭКРАННЫЕ ИГРЫ ===== */
+/* ИГРЫ */
 const fs=document.getElementById('fsGame');
-let rafGlobal=null;
-function closeFull(){fs.classList.remove('open');fs.innerHTML='';if(rafGlobal){cancelAnimationFrame(rafGlobal);rafGlobal=null;}}
+let stateGame='idle', bet=10;
+function closeFull(){fs.classList.remove('open');fs.innerHTML='';}
 function fsHeader(title){
   return `<div class="fs-top"><button class="fs-back" onclick="closeFull()">← Назад</button><div class="fs-title">${title}</div><div style="width:70px"></div></div>
   <div class="fs-bal"><span class="dot"></span><span id="fsBal">${balance.toLocaleString('ru-RU')}</span></div>`;
 }
-let bet=10;
-function fsBet(min, label, onStart){
+function fsBet(min,label,onStart){
   return `<div class="fs-footer">
     <div class="fs-input"><span>🪙</span><span class="fs-val" id="betVal">${bet}</span>
       <div style="display:flex;gap:6px"><button onclick="changeBet(${min},-${min})">−</button><button onclick="changeBet(${min},${min})">+</button><button onclick="maxBet()">МАКС</button></div>
@@ -225,12 +244,7 @@ function fsBet(min, label, onStart){
 }
 function changeBet(min,d){if(stateGame!=='idle')return;bet=Math.max(min,bet+d);const e=document.getElementById('betVal');if(e)e.textContent=bet;}
 function maxBet(){if(stateGame!=='idle')return;bet=Math.max(10,Math.floor(balance));const e=document.getElementById('betVal');if(e)e.textContent=bet;}
-let stateGame='idle';
-async function finishGame(name){
-  const d=await api('/game',{name});
-  if(d.ok){setBalance(d.balance);floatWin('+'+d.win.toLocaleString('ru-RU'));return d;}
-  alert(d.error||'Ошибка');return null;
-}
+async function finishGame(name){const d=await api('/game',{name});if(d.ok){setBalance(d.balance);floatWin('+'+d.win.toLocaleString('ru-RU'));return d;}alert(d.error||'Ошибка');return null;}
 
 function openFull(type){
   fs.classList.add('open'); stateGame='idle';
@@ -241,35 +255,32 @@ function openFull(type){
   else if(type==='drones') fsDrones();
 }
 
-/* РАКЕТКА */
 function fsRocket(){
-  fs.innerHTML=fsHeader('🚀 Ракетка')+`<div class="fs-body"><div class="fs-mult" id="fsMult">x1.00</div><div class="rocket-area"><div class="rocket-obj" id="fsRocket">🚀</div></div></div>`+fsBet(10,'Сделать ставку','rocketStart()');
+  fs.innerHTML=`<div class="fs-ui">${fsHeader('🚀 Ракетка')}<div class="fs-body"><div class="fs-mult" id="fsMult">x1.00</div><div class="rocket-area"><div class="rocket-obj" id="fsRocketIcon">🚀</div></div></div>${fsBet(10,'Сделать ставку','rocketStart()')}</div>`;
 }
 async function rocketStart(){
   if(stateGame!=='idle')return;
   stateGame='flying';
-  const r=document.getElementById('fsRocket'),m=document.getElementById('fsMult');
+  const r=document.getElementById('fsRocketIcon'),m=document.getElementById('fsMult');
   if(!r||!m){stateGame='idle';return;}
   r.style.bottom='0px';m.textContent='x1.00';
-  let mult=1;
   const d=await finishGame('Ракетка');
   if(!d){stateGame='idle';return;}
+  let mult=1;
   const start=performance.now();
-  rafGlobal=requestAnimationFrame(function frame(t){
+  function frame(t){
     const dt=Math.min(50,t-start)/1000;
     mult=Math.min(10,1+dt*1.6);
     r.style.bottom=Math.min(190,parseFloat(r.style.bottom||0)+8)+'px';
     m.textContent='x'+mult.toFixed(2);
-    if(mult<10) rafGlobal=requestAnimationFrame(frame);
-    else stateGame='idle';
-  });
-  const btn=document.getElementById('fsAction');
-  if(btn) btn.textContent='Забрать выигрыш';
+    if(mult<10) requestAnimationFrame(frame); else stateGame='idle';
+  }
+  requestAnimationFrame(frame);
+  const btn=document.getElementById('fsAction'); if(btn) btn.textContent='Забрать выигрыш';
 }
 
-/* СЛОТЫ */
 function fsSlots(){
-  fs.innerHTML=fsHeader('🎰 Слоты')+`<div class="fs-body"><div class="fs-mult" id="slotMult">🍒 🍋 🔔</div></div>`+fsBet(10,'Крутить','slotsStart()');
+  fs.innerHTML=`<div class="fs-ui">${fsHeader('🎰 Слоты')}<div class="fs-body"><div class="fs-mult" id="slotMult">🍒 🍋 🔔</div></div>${fsBet(10,'Крутить','slotsStart()')}</div>`;
 }
 async function slotsStart(){
   if(stateGame!=='idle')return;
@@ -284,7 +295,6 @@ async function slotsStart(){
   },100);
 }
 
-/* ПЛИНКО */
 function fsPlinko(){
   let rows='';
   for(let i=1;i<=10;i++){
@@ -294,7 +304,7 @@ function fsPlinko(){
   }
   let buckets='';
   [11.6,6.91,3.77,1.87,0.89,0.53,0.48,0.53,0.89,1.87,3.77,6.91,11.6].forEach(v=>buckets+=`<div class="plinko-bucket">${v}</div>`);
-  fs.innerHTML=fsHeader('🎯 Плинко')+`<div class="fs-body"><div class="plinko-field">${rows}<div class="plinko-buckets">${buckets}</div></div></div>`+fsBet(10,'Бросить шарик','plinkoStart()');
+  fs.innerHTML=`<div class="fs-ui">${fsHeader('🎯 Плинко')}<div class="fs-body"><div class="plinko-field">${rows}<div class="plinko-buckets">${buckets}</div></div></div>${fsBet(10,'Бросить шарик','plinkoStart()')}</div>`;
 }
 async function plinkoStart(){
   if(stateGame!=='idle')return;
@@ -304,9 +314,8 @@ async function plinkoStart(){
   setTimeout(()=>{stateGame='idle';fsPlinko();},1000);
 }
 
-/* ШАХТА */
 function fsMine(title){
-  fs.innerHTML=fsHeader(title)+`<div class="fs-body"><div class="fs-grid" id="fsGrid"></div></div>`+fsBet(10,'Начать игру','mineStart()');
+  fs.innerHTML=`<div class="fs-ui">${fsHeader(title)}<div class="fs-body"><div class="fs-grid" id="fsGrid"></div></div>${fsBet(10,'Начать игру','mineStart()')}</div>`;
   const grid=document.getElementById('fsGrid');
   for(let i=0;i<25;i++){
     const c=document.createElement('div');
@@ -319,24 +328,20 @@ async function mineStart(){
   if(stateGame!=='idle')return;
   stateGame='digging';
   const d=await finishGame('Шахта');
-  if(d) setTimeout(()=>{stateGame='idle';},500);
-  else stateGame='idle';
+  if(d) setTimeout(()=>{stateGame='idle';},500); else stateGame='idle';
 }
 
-/* ДРОНЫ */
 function fsDrones(){
-  fs.innerHTML=fsHeader('🏎️ Гонки дронов')+`<div class="fs-body"><div class="fs-mult" id="droneRace">🚁 ... 🚁</div></div>`+fsBet(10,'Старт','dronesStart()');
+  fs.innerHTML=`<div class="fs-ui">${fsHeader('🏎️ Гонки дронов')}<div class="fs-body"><div class="fs-mult" id="droneRace">🚁 ... 🚁</div></div>${fsBet(10,'Старт','dronesStart()')}</div>`;
 }
 async function dronesStart(){
   if(stateGame!=='idle')return;
   stateGame='racing';
   const m=document.getElementById('droneRace');m.textContent='🚁💨 💨🚁';
   const d=await finishGame('Гонки дронов');
-  if(d) setTimeout(()=>{stateGame='idle';fsDrones();},1000);
-  else stateGame='idle';
+  if(d) setTimeout(()=>{stateGame='idle';fsDrones();},1000); else stateGame='idle';
 }
 
-/* СНЕГ */
 loadMe();
 const c=document.getElementById('snow'),x=c.getContext('2d');let fl=[];
 function rs(){c.width=innerWidth;c.height=innerHeight;fl=Array.from({length:35},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.8,s:Math.random()*0.6+0.25}));}
