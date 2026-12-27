@@ -142,7 +142,7 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
   <div class="header">
     <div class="logo">🎅 GENERATOR_DENEG</div>
     <div class="controls">
-      <div class="balance">🪙 <span id="balance">...</span></div>
+      <div class="balance">🪙 <span id="balance">1 000 000</span></div>
       <button class="plus" onclick="openDeposit()">+</button>
       <div class="avatar" onclick="showTab('profile', document.querySelectorAll('.nav button')[5])"><div class="avatar-inner">👤</div></div>
     </div>
@@ -245,7 +245,7 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
         <div class="day">7<span class="coin">🎅</span><span class="num">1</span></div>
       </div>
       <div class="timer">⏳ Следующий бонус через 08:28:49</div>
-      <button class="btn bonus-btn" onclick="claimBonus()">Забрать бонус дня</button>
+      <button class="btn bonus-btn" onclick="setBalance(balance+1000000);alert('🎁 Бонус получен: +1 000 000 Вертов!')">Забрать бонус дня</button>
     </div>
     <div class="snow-card card">
       <div class="title">🎟️ Промокод</div>
@@ -257,14 +257,14 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
   <div id="tab-profile" class="tab-content">
     <div class="profile-hero">
       <div class="profile-avatar"><div class="profile-avatar-inner">👤</div></div>
-      <div class="profile-name" id="pname">...</div>
-      <div class="profile-id" id="pid">...</div>
+      <div class="profile-name" id="pname">D1zarr|#Greshnik</div>
+      <div class="profile-id" id="pid">@D1zarr · ID 8025505203</div>
       <div class="profile-badge">🏆 Новичок</div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="pbalance">...</b><span>Верты</span></div>
-      <div class="stat"><b id="pdep">0</b><span>Внесено</span></div>
-      <div class="stat"><b id="pwith">0</b><span>Выведено</span></div>
+      <div class="stat"><b id="pbalance">1 000 000</b><span>Верты</span></div>
+      <div class="stat"><b>62</b><span>Игр</span></div>
+      <div class="stat"><b>76,62</b><span>Выиграно</span></div>
     </div>
     <div class="profile-actions">
       <button class="btn" style="background:linear-gradient(135deg,#ffd34d,#ff7b00);color:#3a1e00" onclick="openDeposit()">+ Пополнить</button>
@@ -274,14 +274,6 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
       <div class="title">🏆 Статус: Новичок</div>
       <div class="progress"><div class="progress-fill"></div></div>
       <div class="sub">Ещё 500 ₽ до статуса «Свой»</div>
-    </div>
-  </div>
-
-  <div id="tab-admin" class="tab-content">
-    <div class="sec-title">🛠 Админ-панель</div>
-    <div class="snow-card card">
-      <div class="title">📥 Заявки</div>
-      <div id="adminRequests" class="sub">Загрузка...</div>
     </div>
   </div>
 </div>
@@ -321,90 +313,23 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
 </div>
 
 <script>
-const API="https://D1zarr.pythonanywhere.com";
 const tg=window.Telegram.WebApp;tg.ready();tg.expand();
 const user=tg.initDataUnsafe?.user||{username:'qwerty',id:8025505203};
-let balance=0, isAdmin=false;
-
-async function api(path, body){
-  const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,...body})});
-  return await r.json();
-}
-
-async function loadMe(){
-  const d=await api('/me',{});
-  if(d.error){alert('Ошибка авторизации: '+d.error);return;}
-  balance=d.balance; isAdmin=d.is_admin;
-  document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');
-  document.getElementById('pbalance').textContent=balance.toLocaleString('ru-RU');
-  document.getElementById('pname').textContent=d.username||'user';
-  document.getElementById('pid').textContent='@'+(d.username||'user')+' · ID '+d.id;
-  document.getElementById('pdep').textContent=(d.deposited||0).toLocaleString('ru-RU');
-  document.getElementById('pwith').textContent=(d.withdrawn||0).toLocaleString('ru-RU');
-  if(isAdmin) addAdminTab();
-}
-
-function addAdminTab(){
-  if(document.querySelector('.nav button[onclick*="admin"]')) return;
-  const nav=document.querySelector('.nav');
-  const b=document.createElement('button');
-  b.innerHTML='<div class="nav-ico">🛠</div><span>Админ</span>';
-  b.onclick=()=>{showTab('admin',b);loadAdmin();};
-  nav.appendChild(b);
-}
-
+document.getElementById('pname').textContent=user.username||'user';
+document.getElementById('pid').textContent='@'+(user.username||'user')+' · ID '+user.id;
+let balance=parseInt(localStorage.getItem('balance')||'1000000');
+if(balance===0)balance=1000000;
+const setBalance=v=>{balance=v;localStorage.setItem('balance',v);document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');document.getElementById('pbalance').textContent=balance.toLocaleString('ru-RU');};
+setBalance(balance);
 function showTab(n,b){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');}
 function openDeposit(){document.getElementById('depositModal').classList.add('open');}
 function openWithdraw(){document.getElementById('withdrawModal').classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
-
-async function doDeposit(){
-  const m=document.getElementById('depMethod').value;
-  const nick=document.getElementById('depNick').value;
-  const amt=parseInt(document.getElementById('depAmount').value||0);
-  if(!nick||amt<1000000){alert('Укажи ник и сумму от 1 000 000');return;}
-  const d=await api('/deposit',{amount:amt,nick});
-  if(d.ok){alert('Заявка отправлена!');closeModal('depositModal');}
-  else alert(d.error||'Ошибка');
-}
-
-async function doWithdraw(){
-  const nick=document.getElementById('withNick').value;
-  const amt=parseInt(document.getElementById('withAmount').value||0);
-  if(amt<30000000){alert('Минимум 30 000 000');return;}
-  if(amt>balance){alert('Недостаточно Вертов');return;}
-  if(!nick){alert('Укажи ник Roblox');return;}
-  const d=await api('/withdraw',{amount:amt,nick});
-  if(d.ok){alert('Заявка на вывод отправлена!');closeModal('withdrawModal');loadMe();}
-  else alert(d.error||'Ошибка');
-}
-
-async function loadAdmin(){
-  const d=await api('/admin/requests',{});
-  const el=document.getElementById('adminRequests');
-  if(!d.requests||!d.requests.length){el.textContent='Заявок нет';return;}
-  el.innerHTML=d.requests.map(r=>`
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-      <div>
-        <b>${r.type==='deposit'?'📥 Пополнение':'📤 Вывод'}</b> — ${r.amount.toLocaleString('ru-RU')} 🪙
-        <div style="font-size:10px;color:#b8c2ff">@${r.username||'user'} · ник: ${r.nick}</div>
-      </div>
-      <div style="display:flex;gap:6px">
-        <button class="market-btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#2ecc71,#0f9b6c)" onclick="approveReq(${r.id})">✓</button>
-        <button class="market-btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#ff4d4d,#b71c1c)" onclick="rejectReq(${r.id})">✕</button>
-      </div>
-    </div>`).join('');
-}
-
-async function approveReq(id){const d=await api('/admin/approve',{id});if(d.ok){alert('Подтверждено');loadAdmin();}else alert(d.error);}
-async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){alert('Отклонено');loadAdmin();}else alert(d.error);}
-
-async function claimTask(r){alert('Награда '+r.toLocaleString('ru-RU')+' — скоро с сервером');}
-function claimBonus(){alert('Бонус — скоро с сервером');}
-function genNumber(){alert('Генератор номеров — скоро с сервером');}
-function openCase(p,min,max,name){alert('Кейс '+name+' — скоро с сервером');}
-
-loadMe();
+function openCase(p,min,max,name){if(balance<p){alert('Недостаточно Вертов!');return;}setBalance(balance-p);const w=Math.floor(Math.random()*(max-min+1))+min;setTimeout(()=>{setBalance(balance+w);alert('🎉 Выигрыш: '+w.toLocaleString('ru-RU')+' Вертов!');},400);}
+function claimTask(r){setBalance(balance+r);alert('🎁 Награда: +'+r.toLocaleString('ru-RU')+' Вертов!');}
+function genNumber(){if(balance<1000000){alert('Недостаточно Вертов! Генерация стоит 1 000 000');return;}setBalance(balance-1000000);const L=['А','В','Е','К','М','Н','О','Р','С','Т','У','Х'];const l=()=>L[Math.floor(Math.random()*L.length)];const n=Math.floor(100+Math.random()*900);const r=[77,97,99,177,199][Math.floor(Math.random()*5)];const p=l()+n+l()+l()+' '+r;document.getElementById('plate').textContent=p;alert('🚗 Сгенерирован номер: '+p);}
+function doDeposit(){const m=document.getElementById('depMethod').value;const nick=document.getElementById('depNick').value;const amt=parseInt(document.getElementById('depAmount').value||0);if(!nick||amt<1000000){alert('Укажи ник и сумму от 1 000 000');return;}alert('Заявка отправлена!');closeModal('depositModal');}
+function doWithdraw(){const nick=document.getElementById('withNick').value;const amt=parseInt(document.getElementById('withAmount').value||0);if(amt<30000000){alert('Минимум 30 000 000');return;}if(amt>balance){alert('Недостаточно Вертов');return;}if(!nick){alert('Укажи ник Roblox');return;}setBalance(balance-amt);alert('✅ Заявка на вывод отправлена!');closeModal('withdrawModal');}
 
 const c=document.getElementById('snow'),x=c.getContext('2d');let fl=[];
 function rs(){c.width=innerWidth;c.height=innerHeight;fl=Array.from({length:35},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+0.8,s:Math.random()*0.6+0.25}));}
