@@ -221,7 +221,10 @@ async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){al
 function claimTask(r){alert('Награда '+r.toLocaleString('ru-RU')+' — скоро с сервером');}
 function claimBonus(){alert('Бонус — скоро с сервером');}
 function genNumber(){alert('Генератор номеров — скоро с сервером');}
-function openCase(p,min,max,name){alert('Кейс '+name+' — скоро с сервером');}
+function openCase(p,min,max,name){alert('Кейс '+name+' — скоро с сервером');}async function adminGive(){const uid=parseInt(document.getElementById('giveId').value||0);const amt=parseInt(document.getElementById('giveAmt').value||0);if(!uid||amt<=0){alert('Укажи ID и сумму');return;}const d=await api('/admin/give',{user_id:uid,amount:amt});if(d.ok)alert('Выдано');else alert(d.error);}
+async function adminPromo(){const code=document.getElementById('promoCode').value;const amt=parseInt(document.getElementById('promoAmt').value||0);const uses=parseInt(document.getElementById('promoUses').value||0);if(!code||amt<=0||uses<=0){alert('Заполни поля');return;}const d=await api('/admin/promo',{code,amount:amt,uses});if(d.ok)alert('Промокод создан');else alert(d.error);}
+async function adminCreateCase(){const name=document.getElementById('caseName').value;const price=parseInt(document.getElementById('casePrice').value||0);const min=parseInt(document.getElementById('caseMin').value||0);const max=parseInt(document.getElementById('caseMax').value||0);if(!name||price<=0||min<=0||max<=min){alert('Заполни поля');return;}const d=await api('/admin/create_case',{name,price,min,max});if(d.ok)alert('Кейс создан');else alert(d.error);}
+async function activatePromo(){const code=document.querySelector('.promo input')?.value||'';if(!code){alert('Введи код');return;}const d=await api('/promo',{code});if(d.ok){balance+=d.amount;document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');alert('+'+d.amount.toLocaleString('ru-RU'));}else alert(d.error||'Ошибка');}
 
 loadMe();
 
