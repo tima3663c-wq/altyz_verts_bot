@@ -14,8 +14,8 @@ body{background:radial-gradient(circle at 20% 0%,#3a4fd0 0%,#1b2475 30%,#0b1138 
 .header{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px}
 .logo{font-size:18px;font-weight:900;white-space:nowrap;background:linear-gradient(90deg,#7df9ff,#fff,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .controls{display:flex;align-items:center;gap:7px}
-.balance{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.05));padding:8px 12px;border-radius:22px;font-weight:900;font-size:13px;border:1px solid rgba(255,211,77,.6)}
-.plus{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffe066,#ff7b00);border:none;color:#3a1e00;font-size:22px;font-weight:900;cursor:pointer}
+.balance{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.05));padding:8px 12px;border-radius:22px;font-weight:900;font-size:13px;border:1px solid rgba(255,211,77,.6);transition:transform .15s,filter .15s}
+.plus{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffe066,#ff7b00);border:none;color:#3a1e00;font-size:22px;font-weight:900;cursor:pointer;transition:transform .15s,filter .15s}
 .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7df9ff,#a78bfa,#ff6ec7);padding:2px;cursor:pointer}
 .avatar-inner{width:100%;height:100%;border-radius:50%;background:#121845;display:flex;align-items:center;justify-content:center}
 .tab-content{display:none;padding:8px 0;animation:fade .3s ease}
@@ -24,7 +24,8 @@ body{background:radial-gradient(circle at 20% 0%,#3a4fd0 0%,#1b2475 30%,#0b1138 
 .sec-title{font-size:21px;font-weight:900;margin:8px 0 14px;background:linear-gradient(90deg,#fff,#ffd34d,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .snow-card{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#313aa0 0%,#1a2060 55%,#0e1240 100%);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.game-card{min-height:150px;display:flex;flex-direction:column;cursor:pointer;border-radius:22px;padding:14px}
+.game-card{min-height:150px;display:flex;flex-direction:column;cursor:pointer;border-radius:22px;padding:14px;transition:transform .15s,filter .15s}
+.game-card:active{transform:scale(.94);filter:brightness(1.3)}
 .game-body h3{font-size:15px;font-weight:900;margin-bottom:4px}
 .game-body p{font-size:10px;color:#c3ccff}
 .case-card{margin-bottom:13px}
@@ -34,12 +35,14 @@ body{background:radial-gradient(circle at 20% 0%,#3a4fd0 0%,#1b2475 30%,#0b1138 
 .case-info{flex:1}
 .case-name{font-size:18px;font-weight:900}
 .case-price{font-size:12px;color:#ffd34d;font-weight:800}
-.case-open{background:linear-gradient(135deg,#ffe066,#ff7b00);color:#3a1e00;border:none;padding:10px 15px;border-radius:14px;font-weight:900;font-size:13px}
-.plate{background:linear-gradient(180deg,#fff,#dfe8ff);color:#000;font-weight:900;font-size:22px;padding:9px 14px;border-radius:9px;border:3px solid #ffd34d;text-align:center;margin:12px 0}
+.case-open{background:linear-gradient(135deg,#ffe066,#ff7b00);color:#3a1e00;border:none;padding:10px 15px;border-radius:14px;font-weight:900;font-size:13px;transition:transform .15s}
+.case-open:active{transform:scale(.94)}
+.plate{background:linear-gradient(180deg,#fff,#dfe8ff);color:#000;font-weight:900;font-size:22px;padding:9px 14px;border-radius:9px;border:3px solid #ffd34d;text-align:center;margin:12px 0;transition:transform .2s}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:18px;margin-bottom:14px}
 .title{font-size:18px;font-weight:800;margin-bottom:8px}
 .sub{color:#aab4ff;font-size:13px}
-.btn{background:linear-gradient(135deg,#7df9ff,#4a7cff);color:#001533;border:none;padding:13px;border-radius:15px;font-weight:900;width:100%;margin-top:10px;font-size:15px}
+.btn{background:linear-gradient(135deg,#7df9ff,#4a7cff);color:#001533;border:none;padding:13px;border-radius:15px;font-weight:900;width:100%;margin-top:10px;font-size:15px;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.94);filter:brightness(1.3)}
 .profile-hero{border-radius:28px;padding:24px;text-align:center;margin-bottom:16px;background:linear-gradient(135deg,#3a1e9e 0%,#6b2fd0 40%,#b23ac9 70%,#ff6ec7 100%)}
 .profile-avatar{width:96px;height:96px;border-radius:50%;background:conic-gradient(from 0deg,#7df9ff,#a78bfa,#ff6ec7,#ffd34d,#7df9ff);padding:4px;margin:0 auto 12px}
 .profile-avatar-inner{width:100%;height:100%;border-radius:50%;background:#141a4a;display:flex;align-items:center;justify-content:center;font-size:44px}
@@ -50,7 +53,8 @@ body{background:radial-gradient(circle at 20% 0%,#3a4fd0 0%,#1b2475 30%,#0b1138 
 .stat b{display:block;font-size:19px;font-weight:900}
 .stat span{font-size:10px;color:#b8c2ff}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;align-items:flex-end;justify-content:space-around;padding:10px 6px 14px;background:linear-gradient(180deg,rgba(22,30,98,.96),rgba(5,8,30,1));border-top:1px solid rgba(125,249,255,.55);border-radius:26px 26px 0 0}
-.nav button{flex:1;background:none;border:none;color:#8a90c6;padding:6px 0 2px;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav button{flex:1;background:none;border:none;color:#8a90c6;padding:6px 0 2px;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .15s}
+.nav button:active{transform:scale(.94)}
 .nav-ico{width:48px;height:48px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:25px;background:linear-gradient(180deg,#2c3798,#111744);border:1px solid rgba(255,255,255,.3)}
 .nav button.active{color:#fff}
 .nav button.active .nav-ico{background:linear-gradient(135deg,#7df9ff,#6a3df0 50%,#ff6ec7);border-color:#fff;transform:translateY(-9px) scale(1.18)}
@@ -58,6 +62,9 @@ body{background:radial-gradient(circle at 20% 0%,#3a4fd0 0%,#1b2475 30%,#0b1138 
 .modal.open{display:flex}
 .modal-content{background:linear-gradient(180deg,#1a2260,#0c1240);border-radius:26px 26px 0 0;padding:20px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto}
 input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff;margin-bottom:9px}
+@keyframes pulseB{0%{transform:scale(1)}50%{transform:scale(1.15);filter:brightness(1.6)}100%{transform:scale(1)}}
+.balance.pulse{animation:pulseB .4s ease}
+.plate.pulse{animation:pulseB .5s ease}
 </style>
 </head>
 <body>
@@ -75,12 +82,12 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
   <div id="tab-games" class="tab-content active">
     <div class="sec-title">❄️ Новогодние режимы</div>
     <div class="game-grid">
-      <div class="game-card snow-card" onclick="alert('💣 Мины скоро!')"><div class="game-body"><h3>Мины</h3><p>Выбери ячейку и не взорвись!</p></div></div>
-      <div class="game-card snow-card" onclick="alert('🚀 Ракетка скоро!')"><div class="game-body"><h3>Ракетка</h3><p>Забери выигрыш, пока не улетела!</p></div></div>
-      <div class="game-card snow-card" onclick="alert('🎰 Слоты скоро!')"><div class="game-body"><h3>Слоты</h3><p>Рыбалка, Мармеладки, Собачки</p></div></div>
-      <div class="game-card snow-card" onclick="alert('🎯 Плинко скоро!')"><div class="game-body"><h3>Плинко</h3><p>Брось шарик!</p></div></div>
-      <div class="game-card snow-card" onclick="alert('⛏️ Шахта скоро!')"><div class="game-body"><h3>Шахта</h3><p>Кирка, руда, динамит</p></div></div>
-      <div class="game-card snow-card" onclick="alert('🏎️ Гонки скоро!')"><div class="game-body"><h3>Гонки дронов</h3><p>Выбери пилота</p></div></div>
+      <div class="game-card snow-card" onclick="playGame('Мины')"><div class="game-body"><h3>Мины</h3><p>Выбери ячейку и не взорвись!</p></div></div>
+      <div class="game-card snow-card" onclick="playGame('Ракетка')"><div class="game-body"><h3>Ракетка</h3><p>Забери выигрыш, пока не улетела!</p></div></div>
+      <div class="game-card snow-card" onclick="playGame('Слоты')"><div class="game-body"><h3>Слоты</h3><p>Рыбалка, Мармеладки, Собачки</p></div></div>
+      <div class="game-card snow-card" onclick="playGame('Плинко')"><div class="game-body"><h3>Плинко</h3><p>Брось шарик!</p></div></div>
+      <div class="game-card snow-card" onclick="playGame('Шахта')"><div class="game-body"><h3>Шахта</h3><p>Кирка, руда, динамит</p></div></div>
+      <div class="game-card snow-card" onclick="playGame('Гонки дронов')"><div class="game-body"><h3>Гонки дронов</h3><p>Выбери пилота</p></div></div>
     </div>
   </div>
 
@@ -124,27 +131,28 @@ input,select{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(25
 
   <div id="tab-admin" class="tab-content">
     <div class="sec-title">🛠 Админ-панель</div>
-    <div class="snow-card card"><div class="title">📥 Заявки</div><div id="adminRequests" class="sub">Загрузка...</div></div><div class="snow-card card">
-  <div class="title">🎁 Выдать Верты</div>
-  <input id="giveId" placeholder="ID пользователя">
-  <input id="giveAmt" type="number" placeholder="Сумма">
-  <button class="btn" onclick="adminGive()">Выдать</button>
-</div>
-<div class="snow-card card">
-  <div class="title">🎟 Создать промокод</div>
-  <input id="promoCode" placeholder="Код (латиница)">
-  <input id="promoAmt" type="number" placeholder="Сумма">
-  <input id="promoUses" type="number" placeholder="Кол-во активаций">
-  <button class="btn" onclick="adminPromo()">Создать</button>
-</div>
-<div class="snow-card card">
-  <div class="title">📦 Создать кейс</div>
-  <input id="caseName" placeholder="Название">
-  <input id="casePrice" type="number" placeholder="Цена">
-  <input id="caseMin" type="number" placeholder="Мин выигрыш">
-  <input id="caseMax" type="number" placeholder="Макс выигрыш">
-  <button class="btn" onclick="adminCreateCase()">Создать</button>
-</div>
+    <div class="snow-card card"><div class="title">📥 Заявки</div><div id="adminRequests" class="sub">Загрузка...</div></div>
+    <div class="snow-card card">
+      <div class="title">🎁 Выдать Верты</div>
+      <input id="giveId" placeholder="ID пользователя">
+      <input id="giveAmt" type="number" placeholder="Сумма">
+      <button class="btn" onclick="adminGive()">Выдать</button>
+    </div>
+    <div class="snow-card card">
+      <div class="title">🎟 Создать промокод</div>
+      <input id="promoCode" placeholder="Код (латиница)">
+      <input id="promoAmt" type="number" placeholder="Сумма">
+      <input id="promoUses" type="number" placeholder="Кол-во активаций">
+      <button class="btn" onclick="adminPromo()">Создать</button>
+    </div>
+    <div class="snow-card card">
+      <div class="title">📦 Создать кейс</div>
+      <input id="caseName" placeholder="Название">
+      <input id="casePrice" type="number" placeholder="Цена">
+      <input id="caseMin" type="number" placeholder="Мин выигрыш">
+      <input id="caseMax" type="number" placeholder="Макс выигрыш">
+      <button class="btn" onclick="adminCreateCase()">Создать</button>
+    </div>
   </div>
 </div>
 
@@ -170,6 +178,8 @@ async function api(path, body){
   const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,...body})});
   return await r.json();
 }
+function playAnim(el){if(!el)return;el.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:400,easing:'ease-out'});}
+function updateBalance(v){balance=v;document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');document.getElementById('pbalance').textContent=balance.toLocaleString('ru-RU');playAnim(document.getElementById('balance'));}
 async function loadMe(){
   const d=await api('/me',{});
   if(d.error){alert('Ошибка: '+d.error);return;}
@@ -218,13 +228,17 @@ async function loadAdmin(){
 }
 async function approveReq(id){const d=await api('/admin/approve',{id});if(d.ok){alert('Подтверждено');loadAdmin();}else alert(d.error);}
 async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){alert('Отклонено');loadAdmin();}else alert(d.error);}
-function claimTask(r){alert('Награда '+r.toLocaleString('ru-RU')+' — скоро с сервером');}
-function claimBonus(){alert('Бонус — скоро с сервером');}
-function genNumber(){alert('Генератор номеров — скоро с сервером');}
-function openCase(p,min,max,name){alert('Кейс '+name+' — скоро с сервером');}async function adminGive(){const uid=parseInt(document.getElementById('giveId').value||0);const amt=parseInt(document.getElementById('giveAmt').value||0);if(!uid||amt<=0){alert('Укажи ID и сумму');return;}const d=await api('/admin/give',{user_id:uid,amount:amt});if(d.ok)alert('Выдано');else alert(d.error);}
+
+async function claimTask(r){const d=await api('/task',{reward:r});if(d.ok){updateBalance(d.balance);alert('🎉 +'+d.reward.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
+async function claimBonus(){const d=await api('/bonus',{});if(d.ok){updateBalance(d.balance);alert('🎁 +'+d.reward.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
+async function genNumber(){const d=await api('/gen_number',{});if(d.ok){document.getElementById('plate').textContent=d.plate;updateBalance(d.balance);playAnim(document.getElementById('plate'));alert('🚗 '+d.plate);}else alert(d.error||'Ошибка');}
+async function openCase(p,min,max,name){const d=await api('/case',{price:p,min:min,max:max});if(d.ok){updateBalance(d.balance);alert('🎉 '+name+': +'+d.win.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
+async function playGame(name){const d=await api('/game',{name});if(d.ok){updateBalance(d.balance);alert('🎮 '+name+': +'+d.win.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
+
+async function adminGive(){const uid=parseInt(document.getElementById('giveId').value||0);const amt=parseInt(document.getElementById('giveAmt').value||0);if(!uid||amt<=0){alert('Укажи ID и сумму');return;}const d=await api('/admin/give',{user_id:uid,amount:amt});if(d.ok)alert('Выдано');else alert(d.error);}
 async function adminPromo(){const code=document.getElementById('promoCode').value;const amt=parseInt(document.getElementById('promoAmt').value||0);const uses=parseInt(document.getElementById('promoUses').value||0);if(!code||amt<=0||uses<=0){alert('Заполни поля');return;}const d=await api('/admin/promo',{code,amount:amt,uses});if(d.ok)alert('Промокод создан');else alert(d.error);}
 async function adminCreateCase(){const name=document.getElementById('caseName').value;const price=parseInt(document.getElementById('casePrice').value||0);const min=parseInt(document.getElementById('caseMin').value||0);const max=parseInt(document.getElementById('caseMax').value||0);if(!name||price<=0||min<=0||max<=min){alert('Заполни поля');return;}const d=await api('/admin/create_case',{name,price,min,max});if(d.ok)alert('Кейс создан');else alert(d.error);}
-async function activatePromo(){const code=document.querySelector('.promo input')?.value||'';if(!code){alert('Введи код');return;}const d=await api('/promo',{code});if(d.ok){balance+=d.amount;document.getElementById('balance').textContent=balance.toLocaleString('ru-RU');alert('+'+d.amount.toLocaleString('ru-RU'));}else alert(d.error||'Ошибка');}
+async function activatePromo(){const code=document.querySelector('.promo input')?.value||'';if(!code){alert('Введи код');return;}const d=await api('/promo',{code});if(d.ok){updateBalance(d.amount+balance);alert('+'+d.amount.toLocaleString('ru-RU'));}else alert(d.error||'Ошибка');}
 
 loadMe();
 
