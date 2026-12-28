@@ -90,8 +90,8 @@ input,select{width:100%;padding:12px;border-radius:13px;border:1px solid rgba(25
 .plinko-bucket{min-width:28px;padding:6px 4px;border-radius:8px;background:linear-gradient(180deg,#8a5bff,#4a2fbf);font-size:10px;font-weight:900;text-align:center}
 .float-win{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);font-size:30px;font-weight:900;color:#ffe066;text-shadow:0 0 18px #ffb300;z-index:999;pointer-events:none;animation:floatWin 1s ease forwards}
 @keyframes floatWin{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}30%{opacity:1;transform:translate(-50%,-70%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
-.case-strip{height:84px;overflow:hidden;position:relative;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);margin-bottom:12px}
-.case-strip-inner{display:flex;gap:8px;position:absolute;left:0;top:8px;padding:0 10px;transition:transform 2s cubic-bezier(.2,.8,.2,1)}
+.case-strip{height:84px;overflow:hidden;position:relative;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);margin-bottom:12px;width:100%}
+.case-strip-inner{display:flex;gap:8px;position:absolute;left:0;top:8px;padding:0 10px;transition:none}
 .case-item{width:60px;height:68px;border-radius:12px;background:linear-gradient(180deg,#2c3798,#111744);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
 .case-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffd34d;box-shadow:0 0 10px #ffd34d;transform:translateX(-50%)}
 </style>
@@ -203,22 +203,59 @@ async function claimTask(r){anim(event?.target);const d=await api('/task',{rewar
 async function claimBonus(){anim(event?.target);const d=await api('/bonus',{});if(d.ok){setBalance(d.balance);floatWin('+'+d.reward.toLocaleString('ru-RU'));alert('🎁 +'+d.reward.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
 async function genNumber(){anim(event?.target);const d=await api('/gen_number',{});if(d.ok){const plate=document.getElementById('plate');plate.textContent=d.plate;anim(plate);setBalance(d.balance);floatWin('🚗 '+d.plate);alert('🚗 '+d.plate);}else alert(d.error||'Ошибка');}
 
+/* ===== КЕЙСЫ с плавной прокруткой ===== */
 async function openCase(p,min,max,name){
   anim(event?.target);
+  if(typeof balance==='number' && balance<p){ alert('Недостаточно Вертов! Нужно '+p.toLocaleString('ru-RU')+' 🪙'); return; }
   const d=await api('/case',{price:p,min:min,max:max});
-  if(!d.ok){alert(d.error||'Ошибка');return;}
+  if(!d || !d.ok){ alert((d&&d.error)||'Ошибка'); return; }
   setBalance(d.balance);
+
   fs.classList.add('open');
-  fs.innerHTML=`<div class="fs-ui">${fsHeader(name)}<div class="fs-body"><div class="case-strip"><div class="case-strip-inner" id="strip"></div><div class="case-line"></div></div><div class="fs-mult" id="caseRes">...</div></div></div>`;
-  const icons=['🪙','💎','👑','🚗','🎁','⭐','🍒','🔔'];
-  const strip=document.getElementById('strip');
-  for(let i=0;i<20;i++){const it=document.createElement('div');it.className='case-item';it.textContent=icons[Math.floor(Math.random()*icons.length)];strip.appendChild(it);}
-  setTimeout(()=>{strip.style.transform='translateX(-'+(14*70)+'px)';},50);
-  setTimeout(()=>{
-    const res=document.getElementById('caseRes');
-    res.textContent='🎉 +'+d.win.toLocaleString('ru-RU')+' 🪙';
-    anim(res); floatWin('+'+d.win.toLocaleString('ru-RU'));
-  },2100);
+  fs.innerHTML=`
+    <div class="fs-ui">
+      ${fsHeader(name)}
+      <div class="fs-body">
+        <div class="case-strip">
+          <div class="case-strip-inner" id="caseStrip"></div>
+          <div class="case-line"></div>
+        </div>
+        <div class="fs-mult" id="caseWin">...</div>
+      </div>
+    </div>`;
+
+  const strip=document.getElementById('caseStrip');
+  const icons=['🪙','💎','👑','🚗','🎁','⭐','🍒','🔔','🏆','💍','🎰','🧨'];
+  const ITEM_W=68;
+  const ITEMS=45;
+  const centerIdx=Math.floor(ITEMS/2);
+
+  for(let i=0;i<ITEMS;i++){
+    const it=document.createElement('div');
+    it.className='case-item';
+    it.textContent=icons[Math.floor(Math.random()*icons.length)];
+    if(i===centerIdx){ it.textContent='🎁'; it.style.borderColor='#ffd34d'; it.style.boxShadow='0 0 14px #ffd34d'; }
+    strip.appendChild(it);
+  }
+
+  const field=strip.parentElement;
+  const fieldW=field.clientWidth;
+  const targetX=centerIdx*ITEM_W - (fieldW/2 - ITEM_W/2 + 14);
+
+  const start=performance.now(), dur=2600;
+  function frame(t){
+    const k=Math.min(1,(t-start)/dur);
+    const e=1-Math.pow(1-k,3);
+    strip.style.transform=`translateX(${-(targetX*e)}px)`;
+    if(k<1) requestAnimationFrame(frame);
+    else{
+      const res=document.getElementById('caseWin');
+      res.textContent='🎉 +'+d.win.toLocaleString('ru-RU')+' 🪙';
+      anim(res);
+      floatWin('+'+d.win.toLocaleString('ru-RU'));
+    }
+  }
+  requestAnimationFrame(frame);
 }
 
 async function adminGive(){const uid=parseInt(document.getElementById('giveId').value||0);const amt=parseInt(document.getElementById('giveAmt').value||0);if(!uid||amt<=0){alert('Укажи ID и сумму');return;}const d=await api('/admin/give',{user_id:uid,amount:amt});if(d.ok)alert('Выдано');else alert(d.error);}
@@ -226,7 +263,7 @@ async function adminPromo(){const code=document.getElementById('promoCode').valu
 async function adminCreateCase(){const name=document.getElementById('caseName').value;const price=parseInt(document.getElementById('casePrice').value||0);const min=parseInt(document.getElementById('caseMin').value||0);const max=parseInt(document.getElementById('caseMax').value||0);if(!name||price<=0||min<=0||max<=min){alert('Заполни поля');return;}const d=await api('/admin/create_case',{name,price,min,max});if(d.ok)alert('Кейс создан');else alert(d.error);}
 async function activatePromo(){const input=document.querySelector('.promo input');const code=input?input.value.trim():'';if(!code){alert('Введи код');return;}const d=await api('/promo',{code});if(d.ok){setBalance(balance+d.amount);floatWin('+'+d.amount.toLocaleString('ru-RU'));alert('+'+d.amount.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
 
-/* ИГРЫ */
+/* ===== ИГРЫ ===== */
 const fs=document.getElementById('fsGame');
 let stateGame='idle', bet=10;
 function closeFull(){fs.classList.remove('open');fs.innerHTML='';}
@@ -254,7 +291,6 @@ function openFull(type){
   else if(type==='mine'||type==='mines') fsMine(type==='mine'?'⛏️ Шахта':'💣 Мины');
   else if(type==='drones') fsDrones();
 }
-
 function fsRocket(){
   fs.innerHTML=`<div class="fs-ui">${fsHeader('🚀 Ракетка')}<div class="fs-body"><div class="fs-mult" id="fsMult">x1.00</div><div class="rocket-area"><div class="rocket-obj" id="fsRocketIcon">🚀</div></div></div>${fsBet(10,'Сделать ставку','rocketStart()')}</div>`;
 }
@@ -278,7 +314,6 @@ async function rocketStart(){
   requestAnimationFrame(frame);
   const btn=document.getElementById('fsAction'); if(btn) btn.textContent='Забрать выигрыш';
 }
-
 function fsSlots(){
   fs.innerHTML=`<div class="fs-ui">${fsHeader('🎰 Слоты')}<div class="fs-body"><div class="fs-mult" id="slotMult">🍒 🍋 🔔</div></div>${fsBet(10,'Крутить','slotsStart()')}</div>`;
 }
@@ -294,14 +329,9 @@ async function slotsStart(){
     if(count>15){clearInterval(timer);finishGame('Слоты').then(d=>{stateGame='idle';if(d)fsSlots();});}
   },100);
 }
-
 function fsPlinko(){
   let rows='';
-  for(let i=1;i<=10;i++){
-    let r='';
-    for(let j=0;j<i+2;j++)r+='<div class="plinko-dot"></div>';
-    rows+=`<div class="plinko-row">${r}</div>`;
-  }
+  for(let i=1;i<=10;i++){let r='';for(let j=0;j<i+2;j++)r+='<div class="plinko-dot"></div>';rows+=`<div class="plinko-row">${r}</div>`;}
   let buckets='';
   [11.6,6.91,3.77,1.87,0.89,0.53,0.48,0.53,0.89,1.87,3.77,6.91,11.6].forEach(v=>buckets+=`<div class="plinko-bucket">${v}</div>`);
   fs.innerHTML=`<div class="fs-ui">${fsHeader('🎯 Плинко')}<div class="fs-body"><div class="plinko-field">${rows}<div class="plinko-buckets">${buckets}</div></div></div>${fsBet(10,'Бросить шарик','plinkoStart()')}</div>`;
@@ -313,7 +343,6 @@ async function plinkoStart(){
   if(!d){stateGame='idle';return;}
   setTimeout(()=>{stateGame='idle';fsPlinko();},1000);
 }
-
 function fsMine(title){
   fs.innerHTML=`<div class="fs-ui">${fsHeader(title)}<div class="fs-body"><div class="fs-grid" id="fsGrid"></div></div>${fsBet(10,'Начать игру','mineStart()')}</div>`;
   const grid=document.getElementById('fsGrid');
@@ -330,7 +359,6 @@ async function mineStart(){
   const d=await finishGame('Шахта');
   if(d) setTimeout(()=>{stateGame='idle';},500); else stateGame='idle';
 }
-
 function fsDrones(){
   fs.innerHTML=`<div class="fs-ui">${fsHeader('🏎️ Гонки дронов')}<div class="fs-body"><div class="fs-mult" id="droneRace">🚁 ... 🚁</div></div>${fsBet(10,'Старт','dronesStart()')}</div>`;
 }
