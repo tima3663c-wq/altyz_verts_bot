@@ -111,6 +111,12 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
     <div class="sec-title">🛠 Админ-панель</div>
     <div class="card"><div class="title">📥 Заявки</div><div id="adminRequests" class="sub">Загрузка...</div></div>
     <div class="card">
+      <div class="title">🎁 Выдать Верты</div>
+      <input id="giveId" placeholder="ID пользователя">
+      <input id="giveAmt" type="number" placeholder="Сумма">
+      <button class="btn" onclick="adminGive()">Выдать</button>
+    </div>
+    <div class="card">
       <div class="title">🎟 Создать промокод</div>
       <input id="promoCode" placeholder="Код (латиница)">
       <input id="promoAmt" type="number" placeholder="Сумма">
@@ -187,6 +193,13 @@ async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){al
 function getBet(){return parseInt(prompt('Ставка в Вертах (мин. 1 000 000):','1000000'))||0;}
 async function claimTask(r){const d=await api('/task',{amount:r});if(d.ok){BAL+=r;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');alert('+'+r.toLocaleString('ru-RU')+' 🪙');}}
 
+async function adminGive(){
+  const uid=parseInt(document.getElementById('giveId').value||0);
+  const amt=parseInt(document.getElementById('giveAmt').value||0);
+  if(!uid||amt<=0){alert('Укажи ID и сумму');return;}
+  const d=await api('/admin/give',{user_id:uid,amount:amt});
+  if(d.ok)alert('Выдано');else alert(d.error||'Ошибка');
+}
 async function adminPromo(){
   const code=document.getElementById('promoCode').value.trim();
   const amt=parseInt(document.getElementById('promoAmt').value||0);
@@ -243,7 +256,7 @@ async function buyNumber(id){
   if(d.ok){alert('Куплено!');loadMe();loadNumbers();}else alert(d.error||'Ошибка');
 }
 
-/* РАКЕТКА (шанс взрыва 97%) */
+/* РАКЕТКА (шанс взрыва 2%) */
 window.openCrash=function(){
   const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
@@ -255,12 +268,12 @@ window.openCrash=function(){
   const W=rect.width,H=rect.height,padL=40,padR=20,padT=20,padB=24,plotW=W-padL-padR,plotH=H-padT-padB,GROWTH=0.00015;
   let mult=1,alive=true,crashed=false,elapsed=0;
   function draw(){ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,.06)';for(let i=0;i<=4;i++){const y=padT+(plotH/4)*i;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillStyle='#687386';ctx.font='10px monospace';ctx.textAlign='right';ctx.fillText((1+(4-i)*mult/4).toFixed(1)+'x',padL-6,y+3);}const maxT=Math.max(4000,elapsed*1.15),maxM=Math.max(2,mult*1.2),mapX=t=>padL+(t/maxT)*plotW,mapY=m=>padT+plotH-((m-1)/(maxM-1))*plotH;const sm=60;ctx.beginPath();for(let i=0;i<=sm;i++){const t=(elapsed*i)/sm,m=Math.exp(GROWTH*t),x=mapX(t),y=mapY(m);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle=crashed?'#ff4d4d':'#2ecc71';ctx.lineWidth=3;ctx.stroke();ctx.lineTo(mapX(elapsed),padT+plotH);ctx.lineTo(padL,padT+plotH);ctx.closePath();ctx.fillStyle=crashed?'rgba(255,77,77,.15)':'rgba(46,204,113,.15)';ctx.fill();if(!crashed){const tx=mapX(elapsed),ty=mapY(mult);ctx.font='24px serif';ctx.fillText('🚀',tx-10,ty-6);}}
-  function update(){if(!alive)return;elapsed+=110;mult=Math.exp(GROWTH*elapsed);multEl.textContent='x'+mult.toFixed(2);if(mult>=5)multEl.style.color='#ffd34d';if(Math.random()<0.97){alive=false;crashed=true;multEl.textContent='💥 x'+mult.toFixed(2);multEl.style.color='#ff4d4d';setTimeout(()=>{box.remove();alert('💥 Взрыв! Потеряно '+bet.toLocaleString('ru-RU')+' 🪙');},700);}draw();}
+  function update(){if(!alive)return;elapsed+=110;mult=Math.exp(GROWTH*elapsed);multEl.textContent='x'+mult.toFixed(2);if(mult>=5)multEl.style.color='#ffd34d';if(Math.random()<0.02){alive=false;crashed=true;multEl.textContent='💥 x'+mult.toFixed(2);multEl.style.color='#ff4d4d';setTimeout(()=>{box.remove();alert('💥 Взрыв! Потеряно '+bet.toLocaleString('ru-RU')+' 🪙');},700);}draw();}
   function cashOut(){if(!alive)return;alive=false;clearInterval(iv);const w=Math.floor(bet*mult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('🚀 +'+w.toLocaleString('ru-RU')+' 🪙');}
   const iv=setInterval(update,110);draw();btn.onclick=cashOut;
 };
 
-/* МИНЫ (шанс мины 97%) */
+/* МИНЫ */
 window.openMines=function(){
   const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   const minesCount=parseInt(prompt('Количество мин (1-20):','20'))||20;
@@ -276,7 +289,7 @@ window.openMines=function(){
   box.querySelector('#minesCash').onclick=()=>{if(!alive||opened===0){alert('Открой клетку');return;}alive=false;const w=Math.floor(bet*curMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('💎 +'+w.toLocaleString('ru-RU')+' 🪙');};
 };
 
-/* СЛОТЫ (шанс выигрыша 3%) */
+/* СЛОТЫ */
 window.openSlots=function(){
   const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
@@ -292,7 +305,7 @@ window.openSlots=function(){
   btn.onclick=()=>{btn.disabled=true;resEl.textContent='Крутим...';let spins=0;const iv=setInterval(()=>{grid=Array.from({length:5},()=>Array.from({length:3},()=>SYMS[Math.floor(Math.random()*SYMS.length)]));render();if(++spins>14){clearInterval(iv);let totalMult=0;if(Math.random()<0.03){for(let row=0;row<3;row++){let count=0,sym=grid[0][row];for(let c=0;c<5;c++){if(grid[c][row]===sym)count++;else break;}if(count>=3)totalMult+=(PAY[sym]||0)*(count===3?1:count===4?2.5:5);}}if(totalMult>0){const w=Math.floor(bet*totalMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');resEl.textContent='🎉 +'+w.toLocaleString('ru-RU')+' 🪙 (x'+totalMult.toFixed(1)+')';resEl.style.color='#ffd34d';}else{resEl.textContent='Мимо';resEl.style.color='#aaa';}btn.disabled=false;}},80);};
 };
 
-/* КЕЙСЫ (шанс дорогого 0.5%) */
+/* КЕЙСЫ */
 const CASE_DEFS={
   nomer:{name:'Номера 777',price:5000000,drops:[{l:'1M',m:1,r:'common'},{l:'3M',m:3,r:'uncommon'},{l:'5M',m:5,r:'rare'},{l:'8M',m:8,r:'epic'},{l:'10M',m:10,r:'legendary'}]},
   altar:{name:'Тёмный Алтарь',price:25000000,drops:[{l:'10M',m:1,r:'common'},{l:'15M',m:1.5,r:'uncommon'},{l:'22M',m:2.2,r:'rare'},{l:'30M',m:3,r:'epic'},{l:'38M',m:3.8,r:'legendary'}]},
