@@ -187,7 +187,6 @@ async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){al
 function getBet(){return parseInt(prompt('Ставка в Вертах (мин. 1 000 000):','1000000'))||0;}
 async function claimTask(r){const d=await api('/task',{amount:r});if(d.ok){BAL+=r;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');alert('+'+r.toLocaleString('ru-RU')+' 🪙');}}
 
-// ===== ПРОМОКОДЫ =====
 async function adminPromo(){
   const code=document.getElementById('promoCode').value.trim();
   const amt=parseInt(document.getElementById('promoAmt').value||0);
@@ -204,16 +203,14 @@ async function activatePromo(){
   else alert(d.error||'Ошибка');
 }
 
-// ===== Универсальная кнопка «Назад» =====
 function addBack(container){
   const btn=document.createElement('button');
   btn.textContent='← Назад';
-  btn.style.cssText='position:fixed;top:14px;left:14px;z-index:100001;padding:10px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.65);color:#fff;font-weight:900;font-size:14px;cursor:pointer';
-  btn.onclick=()=>{if(container&&container.parentNode)container.remove();if(btn.parentNode)btn.remove();};
-  document.body.appendChild(btn);
+  btn.style.cssText='position:absolute;top:14px;left:14px;z-index:100001;padding:10px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.65);color:#fff;font-weight:900;font-size:14px;cursor:pointer';
+  btn.onclick=()=>{if(container&&container.parentNode)container.remove();};
+  container.appendChild(btn);
 }
 
-// ===== ГЕНЕРАТОР НОМЕРОВ =====
 async function genNumber(){
   const d=await api('/gen_number',{});
   if(!d || !d.ok){alert((d&&d.error)||'Ошибка');return;}
@@ -224,7 +221,6 @@ async function genNumber(){
   loadNumbers();
 }
 
-// ===== НОМЕРА =====
 async function loadNumbers(){
   const d=await api('/numbers',{});
   const my=document.getElementById('myNumbers');
@@ -247,7 +243,7 @@ async function buyNumber(id){
   if(d.ok){alert('Куплено!');loadMe();loadNumbers();}else alert(d.error||'Ошибка');
 }
 
-// ===== CRASH =====
+/* РАКЕТКА (шанс взрыва 97%) */
 window.openCrash=function(){
   const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
@@ -264,7 +260,7 @@ window.openCrash=function(){
   const iv=setInterval(update,110);draw();btn.onclick=cashOut;
 };
 
-// ===== MINES =====
+/* МИНЫ (шанс мины 97%) */
 window.openMines=function(){
   const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   const minesCount=parseInt(prompt('Количество мин (1-20):','20'))||20;
@@ -280,7 +276,7 @@ window.openMines=function(){
   box.querySelector('#minesCash').onclick=()=>{if(!alive||opened===0){alert('Открой клетку');return;}alive=false;const w=Math.floor(bet*curMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('💎 +'+w.toLocaleString('ru-RU')+' 🪙');};
 };
 
-// ===== SLOTS =====
+/* СЛОТЫ (шанс выигрыша 3%) */
 window.openSlots=function(){
   const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
@@ -296,7 +292,7 @@ window.openSlots=function(){
   btn.onclick=()=>{btn.disabled=true;resEl.textContent='Крутим...';let spins=0;const iv=setInterval(()=>{grid=Array.from({length:5},()=>Array.from({length:3},()=>SYMS[Math.floor(Math.random()*SYMS.length)]));render();if(++spins>14){clearInterval(iv);let totalMult=0;if(Math.random()<0.03){for(let row=0;row<3;row++){let count=0,sym=grid[0][row];for(let c=0;c<5;c++){if(grid[c][row]===sym)count++;else break;}if(count>=3)totalMult+=(PAY[sym]||0)*(count===3?1:count===4?2.5:5);}}if(totalMult>0){const w=Math.floor(bet*totalMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');resEl.textContent='🎉 +'+w.toLocaleString('ru-RU')+' 🪙 (x'+totalMult.toFixed(1)+')';resEl.style.color='#ffd34d';}else{resEl.textContent='Мимо';resEl.style.color='#aaa';}btn.disabled=false;}},80);};
 };
 
-// ===== CASES =====
+/* КЕЙСЫ (шанс дорогого 0.5%) */
 const CASE_DEFS={
   nomer:{name:'Номера 777',price:5000000,drops:[{l:'1M',m:1,r:'common'},{l:'3M',m:3,r:'uncommon'},{l:'5M',m:5,r:'rare'},{l:'8M',m:8,r:'epic'},{l:'10M',m:10,r:'legendary'}]},
   altar:{name:'Тёмный Алтарь',price:25000000,drops:[{l:'10M',m:1,r:'common'},{l:'15M',m:1.5,r:'uncommon'},{l:'22M',m:2.2,r:'rare'},{l:'30M',m:3,r:'epic'},{l:'38M',m:3.8,r:'legendary'}]},
@@ -321,7 +317,7 @@ window.openCaseGame=function(type){
   const targetX=centerIdx*ITEM_W-(field.clientWidth/2-ITEM_W/2+14);
   setTimeout(()=>{inner.style.transform=`translateX(${-targetX}px)`;},50);
   let drop=def.drops[0];
-  if(Math.random()<0.03){drop=def.drops[Math.floor(Math.random()*def.drops.length)];}
+  if(Math.random()<0.005){drop=def.drops[Math.floor(Math.random()*def.drops.length)];}
   setTimeout(()=>{
     const w=Math.floor(def.price*drop.m);
     BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
