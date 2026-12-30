@@ -48,7 +48,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
     <div class="controls">
       <div class="balance">🪙 <span id="balance">...</span></div>
       <button class="plus" onclick="openDeposit()">+</button>
-      <div class="avatar" onclick="showTab('profile', document.querySelectorAll('.nav button')[4])"><div class="avatar-inner">👤</div></div>
+      <div class="avatar" onclick="showTab('profile', document.querySelectorAll('.nav button')[5])"><div class="avatar-inner">👤</div></div>
     </div>
   </div>
 
@@ -56,8 +56,8 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
     <div class="sec-title">❄️ Новогодние режимы</div>
     <div class="game-grid">
       <div class="game-card" onclick="openMines()"><h3>💣 Мины</h3><p>Выбери ячейку и не взорвись!</p></div>
-      <div class="game-card" onclick="openCrash()"><h3>🚀 Ракетка</h3><p>Забери выигрыш, пока не улетела!</p></div>
       <div class="game-card" onclick="openSlots()"><h3>🎰 Слоты</h3><p>Рыбалка, Мармеладки, Собачки</p></div>
+      <div class="game-card" onclick="alert('Ракетка скоро!')"><h3>🚀 Ракетка</h3><p>Скоро</p></div>
       <div class="game-card" onclick="alert('Скоро')"><h3>🎯 Плинко</h3><p>Скоро</p></div>
       <div class="game-card" onclick="alert('Скоро')"><h3>⛏️ Шахта</h3><p>Скоро</p></div>
       <div class="game-card" onclick="alert('Скоро')"><h3>⚛️ Реактор</h3><p>Скоро</p></div>
@@ -86,15 +86,15 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
     <div class="card"><div class="title">🔥 На продаже</div><div id="marketNumbers" class="sub">Пусто</div></div>
   </div>
 
+  <div id="tab-earn" class="tab-content">
+    <div class="sec-title">💰 Заработок</div>
+    <div class="card"><div class="title">TikTok</div><div class="sub">+10 000 000 🪙</div><button class="btn" onclick="claimTask(10000000)">Забрать</button></div>
+    <div class="card"><div class="title">Roblox</div><div class="sub">+5 000 000 🪙</div><button class="btn" onclick="claimTask(5000000)">Забрать</button></div>
+  </div>
+
   <div id="tab-bonus" class="tab-content">
     <div class="sec-title">🎄 Бонусы</div>
-    <div class="card"><div class="title">Ежедневный бонус</div><div class="sub">+1 000 000 🪙</div><button class="btn" onclick="claimTask(1000000)">Забрать</button></div>
-    <div class="card">
-      <div class="title">🎟️ Промокод</div>
-      <div class="sub">Введи код и получи бонус</div>
-      <input type="text" id="promoInput" placeholder="NEWYEAR" style="margin-top:8px">
-      <button class="btn" onclick="activatePromo()">Активировать</button>
-    </div>
+    <div class="card"><div class="title">🎟 Промокод</div><input id="promoInput" placeholder="Введи код"><button class="btn" onclick="activatePromo()">Активировать</button></div>
   </div>
 
   <div id="tab-profile" class="tab-content">
@@ -110,19 +110,9 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
   <div id="tab-admin" class="tab-content">
     <div class="sec-title">🛠 Админ-панель</div>
     <div class="card"><div class="title">📥 Заявки</div><div id="adminRequests" class="sub">Загрузка...</div></div>
-    <div class="card">
-      <div class="title">🎁 Выдать Верты</div>
-      <input id="giveId" placeholder="ID пользователя">
-      <input id="giveAmt" type="number" placeholder="Сумма">
-      <button class="btn" onclick="adminGive()">Выдать</button>
-    </div>
-    <div class="card">
-      <div class="title">🎟 Создать промокод</div>
-      <input id="promoCode" placeholder="Код (латиница)">
-      <input id="promoAmt" type="number" placeholder="Сумма">
-      <input id="promoUses" type="number" placeholder="Кол-во активаций">
-      <button class="btn" onclick="adminPromo()">Создать</button>
-    </div>
+    <div class="card"><div class="title">👥 Игроки (балансы)</div><div id="adminUsers" class="sub">Загрузка...</div></div>
+    <div class="card"><div class="title">🧹 Обнулить всех</div><button class="btn" onclick="resetAll()">Обнулить (кроме админов)</button></div>
+    <div class="card"><div class="title">🎟 Создать промокод</div><input id="prCode" placeholder="Код"><input id="prAmt" type="number" placeholder="Сумма"><input id="prUses" type="number" placeholder="Активаций"><button class="btn" onclick="adminPromo()">Создать</button></div>
   </div>
 </div>
 
@@ -130,6 +120,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
   <button class="active" onclick="showTab('games',this)"><div class="nav-ico">🎮</div>Игры</button>
   <button onclick="showTab('cases',this)"><div class="nav-ico">🎁</div>Кейсы</button>
   <button onclick="showTab('market',this)"><div class="nav-ico">🛒</div>Маркет</button>
+  <button onclick="showTab('earn',this)"><div class="nav-ico">💰</div>Заработок</button>
   <button onclick="showTab('bonus',this)"><div class="nav-ico">🎄</div>Бонусы</button>
   <button onclick="showTab('profile',this)"><div class="nav-ico">👤</div>Профиль</button>
 </div>
@@ -178,7 +169,7 @@ function addAdminTab(){
   const nav=document.querySelector('.nav');
   const b=document.createElement('button');
   b.innerHTML='<div class="nav-ico">🛠</div>Админ';
-  b.onclick=()=>{showTab('admin',b);loadAdmin();};
+  b.onclick=()=>{showTab('admin',b);loadAdmin();loadUsers();};
   nav.appendChild(b);
 }
 function showTab(n,b){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');}
@@ -190,111 +181,42 @@ async function doWithdraw(){const n=document.getElementById('withNick').value;co
 async function loadAdmin(){const d=await api('/admin/requests',{});const el=document.getElementById('adminRequests');if(!d.requests||!d.requests.length){el.textContent='Заявок нет';return;}el.innerHTML=d.requests.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${r.type==='deposit'?'📥 Пополнение':'📤 Вывод'}</b> — ${r.amount.toLocaleString('ru-RU')} 🪙<div style="font-size:10px;color:#b8c2ff">@${r.username||'user'} · ник: ${r.nick}</div></div><div style="display:flex;gap:6px"><button class="btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#2ecc71,#0f9b6c)" onclick="approveReq(${r.id})">✓</button><button class="btn" style="width:auto;padding:6px 10px;font-size:11px;background:linear-gradient(135deg,#ff4d4d,#b71c1c)" onclick="rejectReq(${r.id})">✕</button></div></div>`).join('');}
 async function approveReq(id){const d=await api('/admin/approve',{id});if(d.ok){alert('Подтверждено');loadAdmin();}else alert(d.error);}
 async function rejectReq(id){const d=await api('/admin/reject',{id});if(d.ok){alert('Отклонено');loadAdmin();}else alert(d.error);}
-function getBet(){return parseInt(prompt('Ставка в Вертах (мин. 1 000 000):','1000000'))||0;}
+async function loadUsers(){const d=await api('/admin/users',{});const el=document.getElementById('adminUsers');if(!d.users){el.textContent='Нет игроков';return;}el.innerHTML=d.users.map(u=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)"><span>@${u.username||'user'} (ID ${u.id})</span><b>${u.balance.toLocaleString('ru-RU')} 🪙</b></div>`).join('');}
+async function resetAll(){if(!confirm('Обнулить баланс всем, кроме админов?'))return;const d=await api('/admin/reset_all',{});if(d.ok){alert('Обнулено');loadUsers();}else alert(d.error);}
+async function adminPromo(){const code=document.getElementById('prCode').value;const amt=parseInt(document.getElementById('prAmt').value||0);const uses=parseInt(document.getElementById('prUses').value||0);if(!code||amt<=0||uses<=0){alert('Заполни поля');return;}const d=await api('/admin/promo',{code,amount:amt,uses});if(d.ok)alert('Промокод создан');else alert(d.error);}
+async function activatePromo(){const code=document.getElementById('promoInput').value;if(!code){alert('Введи код');return;}const d=await api('/promo',{code});if(d.ok){BAL+=d.amount;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');alert('+'+d.amount.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
 async function claimTask(r){const d=await api('/task',{amount:r});if(d.ok){BAL+=r;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');alert('+'+r.toLocaleString('ru-RU')+' 🪙');}}
 
-async function adminGive(){
-  const uid=parseInt(document.getElementById('giveId').value||0);
-  const amt=parseInt(document.getElementById('giveAmt').value||0);
-  if(!uid||amt<=0){alert('Укажи ID и сумму');return;}
-  const d=await api('/admin/give',{user_id:uid,amount:amt});
-  if(d.ok)alert('Выдано');else alert(d.error||'Ошибка');
-}
-async function adminPromo(){
-  const code=document.getElementById('promoCode').value.trim();
-  const amt=parseInt(document.getElementById('promoAmt').value||0);
-  const uses=parseInt(document.getElementById('promoUses').value||0);
-  if(!code||amt<=0||uses<=0){alert('Заполни поля');return;}
-  const d=await api('/admin/promo',{code,amount:amt,uses});
-  if(d.ok)alert('Промокод создан');else alert(d.error||'Ошибка');
-}
-async function activatePromo(){
-  const code=(document.getElementById('promoInput').value||'').trim();
-  if(!code){alert('Введи код');return;}
-  const d=await api('/promo',{code});
-  if(d.ok){BAL+=d.amount;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');alert('+'+d.amount.toLocaleString('ru-RU')+' 🪙');}
-  else alert(d.error||'Ошибка');
+// ===== НАЗАД =====
+function addBack(box){
+  const b=document.createElement('button');
+  b.textContent='← Назад';
+  b.style.cssText='position:fixed;top:14px;left:14px;z-index:100000;padding:10px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.6);color:#fff;font-weight:900;font-size:14px;cursor:pointer';
+  b.onclick=()=>{if(box&&box.parentNode)box.remove();};
+  document.body.appendChild(b);
 }
 
-function addBack(container){
-  const btn=document.createElement('button');
-  btn.textContent='← Назад';
-  btn.style.cssText='position:absolute;top:14px;left:14px;z-index:100001;padding:10px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.65);color:#fff;font-weight:900;font-size:14px;cursor:pointer';
-  btn.onclick=()=>{if(container&&container.parentNode)container.remove();};
-  container.appendChild(btn);
-}
-
-async function genNumber(){
-  const d=await api('/gen_number',{});
-  if(!d || !d.ok){alert((d&&d.error)||'Ошибка');return;}
-  BAL=d.balance;
-  document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
-  document.getElementById('plate').textContent=d.plate;
-  alert('🚗 Ваш номер: '+d.plate);
-  loadNumbers();
-}
-
-async function loadNumbers(){
-  const d=await api('/numbers',{});
-  const my=document.getElementById('myNumbers');
-  const mk=document.getElementById('marketNumbers');
-  if(d && d.my && d.my.length){
-    my.innerHTML=d.my.map(n=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0"><span>${n.plate}</span><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="sellNumber(${n.id})">Продать</button></div>`).join('');
-  } else my.textContent='Пока нет номеров';
-  if(d && d.market && d.market.length){
-    mk.innerHTML=d.market.map(n=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0"><span>${n.plate} — ${n.price.toLocaleString('ru-RU')} 🪙</span><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="buyNumber(${n.id})">Купить</button></div>`).join('');
-  } else mk.textContent='Пусто';
-}
-async function sellNumber(id){
-  const p=parseInt(prompt('Цена продажи (Верты):','1000000'))||0;
-  if(p<1000000){alert('Минимум 1 000 000');return;}
-  const d=await api('/sell_number',{id,price:p});
-  if(d.ok){alert('Номер выставлен на продажу');loadNumbers();}else alert(d.error||'Ошибка');
-}
-async function buyNumber(id){
-  const d=await api('/buy_number',{id});
-  if(d.ok){alert('Куплено!');loadMe();loadNumbers();}else alert(d.error||'Ошибка');
-}
-
-/* РАКЕТКА (шанс взрыва 2%) */
-window.openCrash=function(){
-  const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
-  BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
-  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:#0D1016;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:10px';
-  box.innerHTML='<div style="font-size:18px;font-weight:900;color:#ffd34d">🚀 Ракетка</div><canvas id="crCanvas" style="width:92%;max-width:460px;height:240px;background:radial-gradient(circle at 50% 40%,#161d29,#0e1219);border-radius:16px;border:1px solid rgba(125,249,255,.3)"></canvas><div id="crMult" style="font-size:44px;font-weight:900;color:#2ecc71">x1.00</div><button id="crBtn" style="padding:14px 44px;border-radius:14px;border:none;background:linear-gradient(135deg,#2ecc71,#0f9b6c);color:#fff;font-weight:900;font-size:17px">ЗАБРАТЬ</button>';
-  document.body.appendChild(box);addBack(box);
-  const canvas=box.querySelector('#crCanvas'),ctx=canvas.getContext('2d'),multEl=box.querySelector('#crMult'),btn=box.querySelector('#crBtn');
-  const dpr=Math.min(devicePixelRatio||1,2),rect=canvas.getBoundingClientRect();canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  const W=rect.width,H=rect.height,padL=40,padR=20,padT=20,padB=24,plotW=W-padL-padR,plotH=H-padT-padB,GROWTH=0.00015;
-  let mult=1,alive=true,crashed=false,elapsed=0;
-  function draw(){ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,.06)';for(let i=0;i<=4;i++){const y=padT+(plotH/4)*i;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillStyle='#687386';ctx.font='10px monospace';ctx.textAlign='right';ctx.fillText((1+(4-i)*mult/4).toFixed(1)+'x',padL-6,y+3);}const maxT=Math.max(4000,elapsed*1.15),maxM=Math.max(2,mult*1.2),mapX=t=>padL+(t/maxT)*plotW,mapY=m=>padT+plotH-((m-1)/(maxM-1))*plotH;const sm=60;ctx.beginPath();for(let i=0;i<=sm;i++){const t=(elapsed*i)/sm,m=Math.exp(GROWTH*t),x=mapX(t),y=mapY(m);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle=crashed?'#ff4d4d':'#2ecc71';ctx.lineWidth=3;ctx.stroke();ctx.lineTo(mapX(elapsed),padT+plotH);ctx.lineTo(padL,padT+plotH);ctx.closePath();ctx.fillStyle=crashed?'rgba(255,77,77,.15)':'rgba(46,204,113,.15)';ctx.fill();if(!crashed){const tx=mapX(elapsed),ty=mapY(mult);ctx.font='24px serif';ctx.fillText('🚀',tx-10,ty-6);}}
-  function update(){if(!alive)return;elapsed+=110;mult=Math.exp(GROWTH*elapsed);multEl.textContent='x'+mult.toFixed(2);if(mult>=5)multEl.style.color='#ffd34d';if(Math.random()<0.02){alive=false;crashed=true;multEl.textContent='💥 x'+mult.toFixed(2);multEl.style.color='#ff4d4d';setTimeout(()=>{box.remove();alert('💥 Взрыв! Потеряно '+bet.toLocaleString('ru-RU')+' 🪙');},700);}draw();}
-  function cashOut(){if(!alive)return;alive=false;clearInterval(iv);const w=Math.floor(bet*mult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('🚀 +'+w.toLocaleString('ru-RU')+' 🪙');}
-  const iv=setInterval(update,110);draw();btn.onclick=cashOut;
-};
-
-/* МИНЫ */
-window.openMines=function(){
-  const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
-  const minesCount=parseInt(prompt('Количество мин (1-20):','20'))||20;
-  BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
-  const mines=new Set();while(mines.size<minesCount)mines.add(Math.floor(Math.random()*25));
-  let opened=0,alive=true,curMult=1;
+// ===== MINES (сервер) =====
+window.openMines=async function(){
+  const bet=parseInt(prompt('Ставка (мин. 30 000 000):','30000000'))||0;
+  if(bet<30000000){alert('Минимум 30 000 000');return;}
+  const d=await api('/mines/start',{bet});
+  if(d.error){alert(d.error);return;}
   const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:#05070f;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:14px';
-  box.innerHTML=`<div style="font-size:17px;font-weight:900">💣 Мины (${minesCount} шт.)</div><div id="minesGrid" style="display:grid;grid-template-columns:repeat(5,58px);gap:8px"></div><div style="display:flex;gap:10px;align-items:center"><div style="font-size:13px;color:#aaa">Множитель: <b id="minesMult" style="color:#2ecc71">x1.00</b></div><button id="minesCash" style="padding:12px 36px;border-radius:14px;border:none;background:linear-gradient(135deg,#ffd34d,#ff7b00);color:#3a1e00;font-weight:900">ЗАБРАТЬ</button></div>`;
+  box.innerHTML='<div style="font-size:17px;font-weight:900">💣 Мины</div><div id="minesGrid" style="display:grid;grid-template-columns:repeat(5,58px);gap:8px"></div><div style="display:flex;gap:10px;align-items:center"><div style="font-size:13px;color:#aaa">Множитель: <b id="minesMult" style="color:#2ecc71">x1.00</b></div><button id="minesCash" style="padding:12px 36px;border-radius:14px;border:none;background:linear-gradient(135deg,#ffd34d,#ff7b00);color:#3a1e00;font-weight:900">ЗАБРАТЬ</button></div>';
   document.body.appendChild(box);addBack(box);
   const grid=box.querySelector('#minesGrid'),multEl=box.querySelector('#minesMult');
-  function calcMult(){return Math.max(1,(25/(25-minesCount))**opened*0.9);}
-  for(let i=0;i<25;i++){const cell=document.createElement('div');cell.style.cssText='width:58px;height:58px;background:#1b2450;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;transition:transform .15s,background .15s';cell.onclick=()=>{if(!alive||cell.dataset.o)return;cell.dataset.o='1';cell.style.transform='scale(.92)';if(mines.has(i)){alive=false;cell.textContent='💥';cell.style.background='#b71c1c';setTimeout(()=>{box.remove();alert('💥 Мина! Потеряно '+bet.toLocaleString('ru-RU')+' 🪙');},450);}else{cell.textContent='💎';cell.style.background='#0f9b6c';opened++;curMult=calcMult();multEl.textContent='x'+curMult.toFixed(2);if(opened===25-minesCount){alive=false;const w=Math.floor(bet*curMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');setTimeout(()=>{box.remove();alert('💎 Все клетки! +'+w.toLocaleString('ru-RU')+' 🪙');},450);}}};grid.appendChild(cell);}
-  box.querySelector('#minesCash').onclick=()=>{if(!alive||opened===0){alert('Открой клетку');return;}alive=false;const w=Math.floor(bet*curMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('💎 +'+w.toLocaleString('ru-RU')+' 🪙');};
+  for(let i=0;i<25;i++){const cell=document.createElement('div');cell.style.cssText='width:58px;height:58px;background:#1b2450;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer';cell.onclick=async()=>{if(cell.dataset.o)return;cell.dataset.o='1';const r=await api('/mines/reveal',{tile:i});if(r.error){alert(r.error);return;}if(r.hit){cell.textContent='💥';cell.style.background='#b71c1c';setTimeout(()=>{box.remove();alert('💥 Мина! Потеряно '+bet.toLocaleString('ru-RU'));},450);}else{cell.textContent='💎';cell.style.background='#0f9b6c';multEl.textContent='x'+r.mult.toFixed(2);}};grid.appendChild(cell);}
+  box.querySelector('#minesCash').onclick=async()=>{const r=await api('/mines/cashout',{});if(r.ok){BAL+=r.win;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('💎 +'+r.win.toLocaleString('ru-RU'));}else alert(r.error);};
 };
 
-/* СЛОТЫ */
+// ===== SLOTS (из lucky-slots) =====
 window.openSlots=function(){
-  const bet=getBet();if(bet<1000000||bet>BAL){alert('Недостаточно Вертов!');return;}
+  const bet=parseInt(prompt('Ставка (мин. 30 000 000):','30000000'))||0;
+  if(bet<30000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
   const SYMS=['🍒','💎','⭐','🔔','7️⃣','👑','♠️'];
-  const PAY={'7️⃣':30,'👑':15,'💎':8,'♠️':4,'🔔':2,'⭐':1.2,'🍒':0.8};
+  const PAY={'7️⃣':10,'👑':5,'💎':3,'♠️':2,'🔔':1,'⭐':0.6,'🍒':0.4};
   const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:#05070f;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;padding:14px';
   box.innerHTML=`<div style="font-size:18px;font-weight:900;color:#ffd34d">🎰 Слоты 5×3</div><div id="slotReels" style="display:flex;gap:8px;background:#0c1240;padding:12px;border-radius:16px;border:1px solid rgba(212,168,83,.34)"></div><div id="slotRes" style="font-size:14px;color:#aaa">Нажми «Крутить»</div><button id="slotBtn" style="padding:14px 44px;border-radius:14px;border:none;background:linear-gradient(135deg,#ffd34d,#ff7b00);color:#3a1e00;font-weight:900;font-size:17px">КРУТИТЬ</button>`;
   document.body.appendChild(box);addBack(box);
@@ -302,10 +224,10 @@ window.openSlots=function(){
   let grid=Array.from({length:5},()=>Array.from({length:3},()=>SYMS[Math.floor(Math.random()*SYMS.length)]));
   function render(){reelsEl.innerHTML=grid.map(col=>`<div style="display:flex;flex-direction:column;gap:6px">${col.map(s=>`<div style="width:56px;height:56px;border-radius:12px;background:#1b2450;display:flex;align-items:center;justify-content:center;font-size:28px">${s}</div>`).join('')}</div>`).join('');}
   render();
-  btn.onclick=()=>{btn.disabled=true;resEl.textContent='Крутим...';let spins=0;const iv=setInterval(()=>{grid=Array.from({length:5},()=>Array.from({length:3},()=>SYMS[Math.floor(Math.random()*SYMS.length)]));render();if(++spins>14){clearInterval(iv);let totalMult=0;if(Math.random()<0.03){for(let row=0;row<3;row++){let count=0,sym=grid[0][row];for(let c=0;c<5;c++){if(grid[c][row]===sym)count++;else break;}if(count>=3)totalMult+=(PAY[sym]||0)*(count===3?1:count===4?2.5:5);}}if(totalMult>0){const w=Math.floor(bet*totalMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');resEl.textContent='🎉 +'+w.toLocaleString('ru-RU')+' 🪙 (x'+totalMult.toFixed(1)+')';resEl.style.color='#ffd34d';}else{resEl.textContent='Мимо';resEl.style.color='#aaa';}btn.disabled=false;}},80);};
+  btn.onclick=()=>{btn.disabled=true;resEl.textContent='Крутим...';let spins=0;const iv=setInterval(()=>{grid=Array.from({length:5},()=>Array.from({length:3},()=>SYMS[Math.floor(Math.random()*SYMS.length)]));render();if(++spins>14){clearInterval(iv);let totalMult=0;for(let row=0;row<3;row++){let count=0,sym=grid[0][row];for(let c=0;c<5;c++){if(grid[c][row]===sym)count++;else break;}if(count>=3)totalMult+=(PAY[sym]||0)*(count===3?1:count===4?2.5:5);}if(totalMult>0){const w=Math.floor(bet*totalMult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');resEl.textContent='🎉 +'+w.toLocaleString('ru-RU')+' 🪙';resEl.style.color='#ffd34d';}else{resEl.textContent='Мимо';resEl.style.color='#aaa';}btn.disabled=false;}},80);};
 };
 
-/* КЕЙСЫ */
+// ===== CASES =====
 const CASE_DEFS={
   nomer:{name:'Номера 777',price:5000000,drops:[{l:'1M',m:1,r:'common'},{l:'3M',m:3,r:'uncommon'},{l:'5M',m:5,r:'rare'},{l:'8M',m:8,r:'epic'},{l:'10M',m:10,r:'legendary'}]},
   altar:{name:'Тёмный Алтарь',price:25000000,drops:[{l:'10M',m:1,r:'common'},{l:'15M',m:1.5,r:'uncommon'},{l:'22M',m:2.2,r:'rare'},{l:'30M',m:3,r:'epic'},{l:'38M',m:3.8,r:'legendary'}]},
@@ -313,34 +235,74 @@ const CASE_DEFS={
   don:{name:'Дон Мафии',price:75000000,drops:[{l:'50M',m:1,r:'common'},{l:'60M',m:1.2,r:'uncommon'},{l:'70M',m:1.4,r:'rare'},{l:'80M',m:1.6,r:'epic'},{l:'90M',m:1.8,r:'legendary'}]},
   allin:{name:'Олл-ин Короля',price:150000000,drops:[{l:'100M',m:1,r:'common'},{l:'125M',m:1.25,r:'uncommon'},{l:'150M',m:1.5,r:'rare'},{l:'175M',m:1.75,r:'epic'},{l:'200M',m:2,r:'legendary'}]}
 };
-const RAR_COL={common:'#64748B',uncommon:'#22C55E',rare:'#3B82F6',epic:'#A855F7',legendary:'#F59E0B'};
-
-window.openCaseGame=function(type){
-  const def=CASE_DEFS[type];if(!def)return;
-  if(BAL<def.price){alert('Недостаточно Вертов! Нужно '+def.price.toLocaleString('ru-RU')+' 🪙');return;}
+const RAR_COL={common:'#64748B',uncommon:'#38BDF8',rare:'#10B981',epic:'#C084FC',legendary:'#F5C663'};
+window.openCaseGame=function(caseKey){
+  const def=CASE_DEFS[caseKey];if(!def){alert('Кейс не найден');return;}
+  if(def.price>BAL){alert('Недостаточно Вертов!');return;}
   BAL-=def.price;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
-  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:#05070f;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:14px';
-  box.innerHTML=`<div style="font-size:18px;font-weight:900;color:#ffd34d">${def.name}</div><div id="caseStrip" style="width:94%;max-width:460px;height:90px;overflow:hidden;background:#0c1240;border-radius:16px;position:relative;border:1px solid rgba(212,168,83,.34)"><div id="caseStripInner" style="display:flex;gap:8px;position:absolute;left:0;top:10px;transition:transform 2.6s cubic-bezier(.2,.8,.2,1)"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffd34d;transform:translateX(-50%)"></div></div><div id="caseRes" style="font-size:16px;font-weight:900;color:#ffd34d">...</div>`;
+  const rnd=Math.random();let winDrop;
+  if(rnd<0.85)winDrop=def.drops[0];else if(rnd<0.97)winDrop=def.drops[1];else if(rnd<0.995)winDrop=def.drops[2];else if(rnd<0.9995)winDrop=def.drops[3];else winDrop=def.drops[4];
+  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:#05070f;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:16px';
+  box.innerHTML=`<div style="font-size:18px;font-weight:900;color:#ffd34d">${def.name}</div><div id="caseView" style="position:relative;width:92%;max-width:460px;height:140px;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#1a2260,#0c1240);border:1px solid rgba(125,249,255,.35)"><div id="caseStrip" style="display:flex;gap:8px;align-items:center;position:absolute;left:0;top:0;height:100%;transition:transform 3s cubic-bezier(.12,.85,.18,1)"></div><div style="position:absolute;top:0;left:50%;width:2px;height:100%;background:#ffd34d;box-shadow:0 0 10px #ffd34d"></div></div><div id="caseRes" style="font-size:20px;font-weight:900;color:#aaa">Крутим...</div>`;
   document.body.appendChild(box);addBack(box);
-  const inner=box.querySelector('#caseStripInner'),res=box.querySelector('#caseRes');
-  const pool=def.drops.map(d=>d.l);
-  for(let i=0;i<45;i++){const it=document.createElement('div');it.style.cssText='width:60px;height:68px;border-radius:12px;background:#1b2450;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0';it.textContent=pool[Math.floor(Math.random()*pool.length)];inner.appendChild(it);}
-  const ITEM_W=68, centerIdx=22;
-  const field=box.querySelector('#caseStrip');
-  const targetX=centerIdx*ITEM_W-(field.clientWidth/2-ITEM_W/2+14);
-  setTimeout(()=>{inner.style.transform=`translateX(${-targetX}px)`;},50);
-  let drop=def.drops[0];
-  if(Math.random()<0.005){drop=def.drops[Math.floor(Math.random()*def.drops.length)];}
-  setTimeout(()=>{
-    const w=Math.floor(def.price*drop.m);
-    BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
-    res.textContent='🎉 '+drop.l+' (+'+w.toLocaleString('ru-RU')+' 🪙)';
-    res.style.color=RAR_COL[drop.r]||'#ffd34d';
-  },2700);
+  const strip=box.querySelector('#caseStrip');const items=[];for(let i=0;i<40;i++)items.push(def.drops[Math.floor(Math.random()*def.drops.length)]);const winIdx=30;items[winIdx]=winDrop;
+  strip.innerHTML=items.map(d=>`<div style="flex:0 0 90px;height:90px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#2c3798,#111744);border:2px solid ${RAR_COL[d.r]};box-shadow:0 0 10px ${RAR_COL[d.r]}40"><div style="font-size:11px;font-weight:900;color:${RAR_COL[d.r]}">${d.l}</div><div style="font-size:9px;color:#c3ccff">x${d.m}</div></div>`).join('');
+  const view=box.querySelector('#caseView');const vw=view.clientWidth;const itemW=98;const target=winIdx*itemW+itemW/2-vw/2;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{strip.style.transform=`translateX(-${target}px)`;}));
+  setTimeout(()=>{const win=Math.floor(def.price*winDrop.m);BAL+=win;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.querySelector('#caseRes').textContent=`${winDrop.l} (x${winDrop.m}) · +${win.toLocaleString('ru-RU')} 🪙`;box.querySelector('#caseRes').style.color=RAR_COL[winDrop.r];setTimeout(()=>{box.remove();},2000);},3100);
 };
 
+// ===== ГЕНЕРАТОР НОМЕРОВ + РЫНОК =====
+let myNumbers=JSON.parse(localStorage.getItem('myNumbers')||'[]');
+let marketNumbers=JSON.parse(localStorage.getItem('marketNumbers')||'[]');
+function renderNumbers(){
+  const el=document.getElementById('myNumbers');
+  if(!myNumbers.length){el.textContent='Пока нет номеров';renderMarket();return;}
+  el.innerHTML=myNumbers.map((n,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity||'Обычный'} · ${n.price.toLocaleString('ru-RU')} 🪙</div></div><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="listNumber(${i})">Выставить</button></div>`).join('');
+  renderMarket();
+}
+function renderMarket(){
+  const el=document.getElementById('marketNumbers');
+  if(!marketNumbers.length){el.textContent='Пусто';return;}
+  el.innerHTML=marketNumbers.map((n,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity} · Продавец: ${n.seller}</div></div><div style="text-align:right"><div style="color:#ffd34d;font-weight:900;font-size:13px">${n.price.toLocaleString('ru-RU')} 🪙</div><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="buyNumber(${i})">Купить</button></div></div>`).join('');
+}
+function genNumber(){
+  if(BAL<1000000){alert('Недостаточно Вертов!');return;}
+  BAL-=1000000;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
+  const L=['А','В','Е','К','М','Н','О','Р','С','Т','У','Х'];const l=()=>L[Math.floor(Math.random()*L.length)];
+  const p=l()+Math.floor(100+Math.random()*900)+l()+l()+' '+[77,97,99,177,199][Math.floor(Math.random()*5)];
+  document.getElementById('plate').textContent=p;
+  let rarity='Обычный',price=1000000+Math.floor(Math.random()*2000000);
+  if(p.includes('777')){rarity='Легендарный';price=75000000+Math.floor(Math.random()*50000000);}
+  else if(p.split(' ')[0].length>=5){rarity='Эпический';price=20000000+Math.floor(Math.random()*20000000);}
+  else if(p.split(' ')[0].length>=4){rarity='Редкий';price=5000000+Math.floor(Math.random()*10000000);}
+  myNumbers.push({num:p,price:price,rarity:rarity});
+  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
+  renderNumbers();
+  alert('🚗 Номер: '+p+'\nРедкость: '+rarity+'\nЦена: '+price.toLocaleString('ru-RU')+' 🪙');
+}
+function listNumber(i){
+  const n=myNumbers.splice(i,1)[0];
+  marketNumbers.push({num:n.num,price:n.price,seller:'игрок',rarity:n.rarity});
+  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
+  localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));
+  renderNumbers();
+  alert('✅ Номер выставлен на продажу');
+}
+function buyNumber(i){
+  const item=marketNumbers[i];
+  if(BAL<item.price){alert('Недостаточно Вертов!');return;}
+  BAL-=item.price;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
+  marketNumbers.splice(i,1);
+  myNumbers.push({num:item.num,price:item.price,rarity:item.rarity});
+  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
+  localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));
+  renderNumbers();
+  alert('🛒 Куплен номер: '+item.num);
+}
+renderNumbers();
+
 loadMe();
-loadNumbers();
 </script>
 </body>
 </html>
