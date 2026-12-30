@@ -48,7 +48,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
     <div class="controls">
       <div class="balance">🪙 <span id="balance">...</span></div>
       <button class="plus" onclick="openDeposit()">+</button>
-      <div class="avatar" onclick="showTab('profile', document.querySelectorAll('.nav button')[5])"><div class="avatar-inner">👤</div></div>
+      <div class="avatar" onclick="showTab('profile', document.querySelectorAll('.nav button')[4])"><div class="avatar-inner">👤</div></div>
     </div>
   </div>
 
@@ -56,8 +56,8 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
     <div class="sec-title">❄️ Новогодние режимы</div>
     <div class="game-grid">
       <div class="game-card" onclick="openMines()"><h3>💣 Мины</h3><p>Выбери ячейку и не взорвись!</p></div>
+      <div class="game-card" onclick="openCrash()"><h3>🚀 Ракетка</h3><p>Забери выигрыш, пока не улетела!</p></div>
       <div class="game-card" onclick="openSlots()"><h3>🎰 Слоты</h3><p>Рыбалка, Мармеладки, Собачки</p></div>
-      <div class="game-card" onclick="alert('Ракетка скоро!')"><h3>🚀 Ракетка</h3><p>Скоро</p></div>
       <div class="game-card" onclick="alert('Скоро')"><h3>🎯 Плинко</h3><p>Скоро</p></div>
       <div class="game-card" onclick="alert('Скоро')"><h3>⛏️ Шахта</h3><p>Скоро</p></div>
       <div class="game-card" onclick="alert('Скоро')"><h3>⚛️ Реактор</h3><p>Скоро</p></div>
@@ -84,12 +84,6 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
     <div class="sec-title">🛒 Рынок номеров</div>
     <div class="card"><div class="title">🎫 Мои номера</div><div id="myNumbers" class="sub">Пока нет номеров</div></div>
     <div class="card"><div class="title">🔥 На продаже</div><div id="marketNumbers" class="sub">Пусто</div></div>
-  </div>
-
-  <div id="tab-earn" class="tab-content">
-    <div class="sec-title">💰 Заработок</div>
-    <div class="card"><div class="title">TikTok</div><div class="sub">+10 000 000 🪙</div><button class="btn" onclick="claimTask(10000000)">Забрать</button></div>
-    <div class="card"><div class="title">Roblox</div><div class="sub">+5 000 000 🪙</div><button class="btn" onclick="claimTask(5000000)">Забрать</button></div>
   </div>
 
   <div id="tab-bonus" class="tab-content">
@@ -120,7 +114,6 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
   <button class="active" onclick="showTab('games',this)"><div class="nav-ico">🎮</div>Игры</button>
   <button onclick="showTab('cases',this)"><div class="nav-ico">🎁</div>Кейсы</button>
   <button onclick="showTab('market',this)"><div class="nav-ico">🛒</div>Маркет</button>
-  <button onclick="showTab('earn',this)"><div class="nav-ico">💰</div>Заработок</button>
   <button onclick="showTab('bonus',this)"><div class="nav-ico">🎄</div>Бонусы</button>
   <button onclick="showTab('profile',this)"><div class="nav-ico">👤</div>Профиль</button>
 </div>
@@ -185,9 +178,7 @@ async function loadUsers(){const d=await api('/admin/users',{});const el=documen
 async function resetAll(){if(!confirm('Обнулить баланс всем, кроме админов?'))return;const d=await api('/admin/reset_all',{});if(d.ok){alert('Обнулено');loadUsers();}else alert(d.error);}
 async function adminPromo(){const code=document.getElementById('prCode').value;const amt=parseInt(document.getElementById('prAmt').value||0);const uses=parseInt(document.getElementById('prUses').value||0);if(!code||amt<=0||uses<=0){alert('Заполни поля');return;}const d=await api('/admin/promo',{code,amount:amt,uses});if(d.ok)alert('Промокод создан');else alert(d.error);}
 async function activatePromo(){const code=document.getElementById('promoInput').value;if(!code){alert('Введи код');return;}const d=await api('/promo',{code});if(d.ok){BAL+=d.amount;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');alert('+'+d.amount.toLocaleString('ru-RU')+' 🪙');}else alert(d.error||'Ошибка');}
-async function claimTask(r){const d=await api('/task',{amount:r});if(d.ok){BAL+=r;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');alert('+'+r.toLocaleString('ru-RU')+' 🪙');}}
 
-// ===== НАЗАД =====
 function addBack(box){
   const b=document.createElement('button');
   b.textContent='← Назад';
@@ -196,7 +187,25 @@ function addBack(box){
   document.body.appendChild(b);
 }
 
-// ===== MINES (сервер) =====
+// ===== CRASH =====
+window.openCrash=function(){
+  const bet=parseInt(prompt('Ставка (мин. 30 000 000):','30000000'))||0;
+  if(bet<30000000||bet>BAL){alert('Недостаточно Вертов!');return;}
+  BAL-=bet;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
+  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:#0D1016;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:10px';
+  box.innerHTML='<div style="font-size:18px;font-weight:900;color:#ffd34d">🚀 Ракетка</div><canvas id="crCanvas" style="width:92%;max-width:460px;height:240px;background:radial-gradient(circle at 50% 40%,#161d29,#0e1219);border-radius:16px;border:1px solid rgba(125,249,255,.3)"></canvas><div id="crMult" style="font-size:44px;font-weight:900;color:#2ecc71">x1.00</div><button id="crBtn" style="padding:14px 44px;border-radius:14px;border:none;background:linear-gradient(135deg,#2ecc71,#0f9b6c);color:#fff;font-weight:900;font-size:17px">ЗАБРАТЬ</button>';
+  document.body.appendChild(box);addBack(box);
+  const canvas=box.querySelector('#crCanvas'),ctx=canvas.getContext('2d'),multEl=box.querySelector('#crMult'),btn=box.querySelector('#crBtn');
+  const dpr=Math.min(devicePixelRatio||1,2),rect=canvas.getBoundingClientRect();canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const W=rect.width,H=rect.height,padL=40,padR=20,padT=20,padB=24,plotW=W-padL-padR,plotH=H-padT-padB,GROWTH=0.00015;
+  let mult=1,alive=true,crashed=false,elapsed=0;
+  function draw(){ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,.06)';for(let i=0;i<=4;i++){const y=padT+(plotH/4)*i;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillStyle='#687386';ctx.font='10px monospace';ctx.textAlign='right';ctx.fillText((1+(4-i)*mult/4).toFixed(1)+'x',padL-6,y+3);}const maxT=Math.max(4000,elapsed*1.15),maxM=Math.max(2,mult*1.2),mapX=t=>padL+(t/maxT)*plotW,mapY=m=>padT+plotH-((m-1)/(maxM-1))*plotH;const sm=60;ctx.beginPath();for(let i=0;i<=sm;i++){const t=(elapsed*i)/sm,m=Math.exp(GROWTH*t),x=mapX(t),y=mapY(m);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle=crashed?'#ff4d4d':'#2ecc71';ctx.lineWidth=3;ctx.stroke();ctx.lineTo(mapX(elapsed),padT+plotH);ctx.lineTo(padL,padT+plotH);ctx.closePath();ctx.fillStyle=crashed?'rgba(255,77,77,.15)':'rgba(46,204,113,.15)';ctx.fill();if(!crashed){const tx=mapX(elapsed),ty=mapY(mult);ctx.font='24px serif';ctx.fillText('🚀',tx-10,ty-6);}}
+  function update(){if(!alive)return;elapsed+=110;mult=Math.exp(GROWTH*elapsed);multEl.textContent='x'+mult.toFixed(2);if(mult>=5)multEl.style.color='#ffd34d';if(Math.random()<0.35){alive=false;crashed=true;multEl.textContent='💥 x'+mult.toFixed(2);multEl.style.color='#ff4d4d';setTimeout(()=>{box.remove();alert('💥 Взрыв! Потеряно '+bet.toLocaleString('ru-RU')+' 🪙');},700);}draw();}
+  function cashOut(){if(!alive)return;alive=false;clearInterval(iv);const w=Math.floor(bet*mult);BAL+=w;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('🚀 +'+w.toLocaleString('ru-RU')+' 🪙');}
+  const iv=setInterval(update,110);draw();btn.onclick=cashOut;
+};
+
+// ===== MINES =====
 window.openMines=async function(){
   const bet=parseInt(prompt('Ставка (мин. 30 000 000):','30000000'))||0;
   if(bet<30000000){alert('Минимум 30 000 000');return;}
@@ -210,7 +219,7 @@ window.openMines=async function(){
   box.querySelector('#minesCash').onclick=async()=>{const r=await api('/mines/cashout',{});if(r.ok){BAL+=r.win;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.remove();alert('💎 +'+r.win.toLocaleString('ru-RU'));}else alert(r.error);};
 };
 
-// ===== SLOTS (из lucky-slots) =====
+// ===== SLOTS =====
 window.openSlots=function(){
   const bet=parseInt(prompt('Ставка (мин. 30 000 000):','30000000'))||0;
   if(bet<30000000||bet>BAL){alert('Недостаточно Вертов!');return;}
@@ -252,54 +261,14 @@ window.openCaseGame=function(caseKey){
   setTimeout(()=>{const win=Math.floor(def.price*winDrop.m);BAL+=win;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');box.querySelector('#caseRes').textContent=`${winDrop.l} (x${winDrop.m}) · +${win.toLocaleString('ru-RU')} 🪙`;box.querySelector('#caseRes').style.color=RAR_COL[winDrop.r];setTimeout(()=>{box.remove();},2000);},3100);
 };
 
-// ===== ГЕНЕРАТОР НОМЕРОВ + РЫНОК =====
+// ===== ГЕНЕРАТОР + РЫНОК =====
 let myNumbers=JSON.parse(localStorage.getItem('myNumbers')||'[]');
 let marketNumbers=JSON.parse(localStorage.getItem('marketNumbers')||'[]');
-function renderNumbers(){
-  const el=document.getElementById('myNumbers');
-  if(!myNumbers.length){el.textContent='Пока нет номеров';renderMarket();return;}
-  el.innerHTML=myNumbers.map((n,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity||'Обычный'} · ${n.price.toLocaleString('ru-RU')} 🪙</div></div><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="listNumber(${i})">Выставить</button></div>`).join('');
-  renderMarket();
-}
-function renderMarket(){
-  const el=document.getElementById('marketNumbers');
-  if(!marketNumbers.length){el.textContent='Пусто';return;}
-  el.innerHTML=marketNumbers.map((n,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity} · Продавец: ${n.seller}</div></div><div style="text-align:right"><div style="color:#ffd34d;font-weight:900;font-size:13px">${n.price.toLocaleString('ru-RU')} 🪙</div><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="buyNumber(${i})">Купить</button></div></div>`).join('');
-}
-function genNumber(){
-  if(BAL<1000000){alert('Недостаточно Вертов!');return;}
-  BAL-=1000000;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
-  const L=['А','В','Е','К','М','Н','О','Р','С','Т','У','Х'];const l=()=>L[Math.floor(Math.random()*L.length)];
-  const p=l()+Math.floor(100+Math.random()*900)+l()+l()+' '+[77,97,99,177,199][Math.floor(Math.random()*5)];
-  document.getElementById('plate').textContent=p;
-  let rarity='Обычный',price=1000000+Math.floor(Math.random()*2000000);
-  if(p.includes('777')){rarity='Легендарный';price=75000000+Math.floor(Math.random()*50000000);}
-  else if(p.split(' ')[0].length>=5){rarity='Эпический';price=20000000+Math.floor(Math.random()*20000000);}
-  else if(p.split(' ')[0].length>=4){rarity='Редкий';price=5000000+Math.floor(Math.random()*10000000);}
-  myNumbers.push({num:p,price:price,rarity:rarity});
-  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
-  renderNumbers();
-  alert('🚗 Номер: '+p+'\nРедкость: '+rarity+'\nЦена: '+price.toLocaleString('ru-RU')+' 🪙');
-}
-function listNumber(i){
-  const n=myNumbers.splice(i,1)[0];
-  marketNumbers.push({num:n.num,price:n.price,seller:'игрок',rarity:n.rarity});
-  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
-  localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));
-  renderNumbers();
-  alert('✅ Номер выставлен на продажу');
-}
-function buyNumber(i){
-  const item=marketNumbers[i];
-  if(BAL<item.price){alert('Недостаточно Вертов!');return;}
-  BAL-=item.price;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
-  marketNumbers.splice(i,1);
-  myNumbers.push({num:item.num,price:item.price,rarity:item.rarity});
-  localStorage.setItem('myNumbers',JSON.stringify(myNumbers));
-  localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));
-  renderNumbers();
-  alert('🛒 Куплен номер: '+item.num);
-}
+function renderNumbers(){const el=document.getElementById('myNumbers');if(!myNumbers.length){el.textContent='Пока нет номеров';renderMarket();return;}el.innerHTML=myNumbers.map((n,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity||'Обычный'} · ${n.price.toLocaleString('ru-RU')} 🪙</div></div><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="listNumber(${i})">Выставить</button></div>`).join('');renderMarket();}
+function renderMarket(){const el=document.getElementById('marketNumbers');if(!marketNumbers.length){el.textContent='Пусто';return;}el.innerHTML=marketNumbers.map((n,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><b>${n.num}</b><div style="font-size:10px;color:#b8c2ff">${n.rarity} · Продавец: ${n.seller}</div></div><div style="text-align:right"><div style="color:#ffd34d;font-weight:900;font-size:13px">${n.price.toLocaleString('ru-RU')} 🪙</div><button class="btn" style="width:auto;padding:6px 10px;font-size:11px" onclick="buyNumber(${i})">Купить</button></div></div>`).join('');}
+function genNumber(){if(BAL<1000000){alert('Недостаточно Вертов!');return;}BAL-=1000000;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');const L=['А','В','Е','К','М','Н','О','Р','С','Т','У','Х'];const l=()=>L[Math.floor(Math.random()*L.length)];const p=l()+Math.floor(100+Math.random()*900)+l()+l()+' '+[77,97,99,177,199][Math.floor(Math.random()*5)];document.getElementById('plate').textContent=p;let rarity='Обычный',price=1000000+Math.floor(Math.random()*2000000);if(p.includes('777')){rarity='Легендарный';price=75000000+Math.floor(Math.random()*50000000);}else if(p.split(' ')[0].length>=5){rarity='Эпический';price=20000000+Math.floor(Math.random()*20000000);}else if(p.split(' ')[0].length>=4){rarity='Редкий';price=5000000+Math.floor(Math.random()*10000000);}myNumbers.push({num:p,price:price,rarity:rarity});localStorage.setItem('myNumbers',JSON.stringify(myNumbers));renderNumbers();alert('🚗 Номер: '+p+'\nРедкость: '+rarity+'\nЦена: '+price.toLocaleString('ru-RU')+' 🪙');}
+function listNumber(i){const n=myNumbers.splice(i,1)[0];marketNumbers.push({num:n.num,price:n.price,seller:'игрок',rarity:n.rarity});localStorage.setItem('myNumbers',JSON.stringify(myNumbers));localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));renderNumbers();alert('✅ Выставлен на продажу');}
+function buyNumber(i){const item=marketNumbers[i];if(BAL<item.price){alert('Недостаточно Вертов!');return;}BAL-=item.price;document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');marketNumbers.splice(i,1);myNumbers.push({num:item.num,price:item.price,rarity:item.rarity});localStorage.setItem('myNumbers',JSON.stringify(myNumbers));localStorage.setItem('marketNumbers',JSON.stringify(marketNumbers));renderNumbers();alert('🛒 Куплен номер: '+item.num);}
 renderNumbers();
 
 loadMe();
