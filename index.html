@@ -1,67 +1,872 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090516"><title>VΛRTEX • ROCKET</title>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>VΛRTEX Casino</title>
 <style>
-:root{--bg:#080512;--panel:#120923;--purple:#a000ff;--pink:#ef3cff;--cyan:#59f6ff;--gold:#ffd45b;--muted:#b7a5d7}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}body{overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#36105f 0,#110720 40%,#07040e 78%)}button,input{font:inherit}button{border:0;cursor:pointer;color:#fff;font-weight:900;touch-action:manipulation}.app{width:min(100%,520px);margin:auto;min-height:100dvh;padding:14px 14px 22px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:9px}.crown{font-size:30px;filter:drop-shadow(0 0 12px #ffb82e)}.brand small{display:block;color:#b9a2d8;font-size:10px;letter-spacing:3px;font-weight:800}.brand strong{display:block;font-size:22px;letter-spacing:1px;font-style:italic;text-shadow:0 0 15px #b000ff}.balance{border:1px solid #6f21b3;background:#140925;border-radius:13px;padding:9px 11px;text-align:right;box-shadow:0 0 18px #9c00ff20;min-width:135px}.balance span{display:block;color:#bba8d5;font-size:10px}.balance b{color:var(--gold);font-size:14px;white-space:nowrap}.back{display:inline-flex;align-items:center;gap:7px;background:#1a0c2a;border:1px solid #5d2388;border-radius:11px;padding:9px 12px;color:#e8d7ff;margin-bottom:14px}.heading{text-align:center;margin:0 0 12px}.heading h1{margin:0;font-size:29px;font-weight:1000;font-style:italic;letter-spacing:2px;color:#fff;text-shadow:0 0 10px #d000ff,0 0 28px #8b00ff}.heading p{margin:5px 0 0;color:#b9a7d2;font-size:12px}.game{position:relative;border:1px solid #8b25c6;border-radius:23px;overflow:hidden;background:linear-gradient(180deg,#10051e,#090512 75%);box-shadow:0 0 0 1px #e04cff24 inset,0 0 28px #9e00ff25}.stage{height:310px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 68% 32%,#32115b 0,transparent 35%),linear-gradient(180deg,#10051f,#090716 70%,#10051d)}.stage:after{content:"";position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(180deg,transparent,#170626 70%,#0d0716);pointer-events:none}.aurora{position:absolute;width:130%;height:130px;left:-15%;top:30px;background:linear-gradient(100deg,transparent,#6e1cff26,#00f0ff15,transparent);filter:blur(20px);transform:rotate(-12deg);animation:aurora 6s ease-in-out infinite alternate}.mountains{position:absolute;bottom:0;left:0;width:100%;height:105px;background:linear-gradient(145deg,transparent 0 25%,#24113d 25.5% 37%,transparent 37.5%),linear-gradient(35deg,transparent 0 27%,#321650 27.5% 46%,transparent 46.5%),linear-gradient(150deg,transparent 0 44%,#1b1031 44.5% 64%,transparent 64.5%);opacity:.85}.mountains:after{content:"";position:absolute;inset:30px 0 0;background:linear-gradient(180deg,transparent,#090512)}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}.hud{position:absolute;z-index:4;left:0;right:0;top:15px;text-align:center;pointer-events:none}.mult{font-size:52px;font-weight:1000;letter-spacing:-2px;color:#fff;text-shadow:0 0 9px #fff,0 0 25px #c000ff,0 0 45px #9a00ff;line-height:1}.mult small{font-size:20px;color:#d9b5ff}.status{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:30px;border:1px solid #9c4cce;background:#150a2cc9;color:#d9c6ef;font-size:10px;letter-spacing:1.6px;font-weight:900}.status.live{border-color:#59f6ff;color:#7dfaff;box-shadow:0 0 15px #00eaff35}.status.boom{border-color:#ff4d7d;color:#ff8baa}.startline{position:absolute;z-index:5;left:14px;right:14px;bottom:15px;text-align:center;color:#c5b2de;font-size:11px;text-shadow:0 2px 6px #000}.controls{padding:14px;background:linear-gradient(180deg,#140a22,#0d0717)}.betlabel{display:flex;justify-content:space-between;align-items:center;color:#b9a6d2;font-size:12px;margin:0 1px 8px}.betlabel b{color:var(--gold)}.betrow{display:flex;gap:8px}.betbox{display:flex;flex:1;align-items:center;border:1px solid #57217c;border-radius:13px;background:#090511;overflow:hidden;min-width:0}.betbox button{width:42px;height:48px;background:#211033;color:#dcbaff;font-size:21px}.betbox input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#fff;text-align:center;font-size:17px;font-weight:900}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0 13px}.quick button{background:#1b0c2a;border:1px solid #4d1c70;color:#cdb4e9;border-radius:9px;padding:8px 0;font-size:11px}.quick button:active{transform:scale(.97)}.mainbtn{width:100%;height:57px;border-radius:15px;background:linear-gradient(100deg,#9b00ff,#d100ff 55%,#7b20ff);box-shadow:0 5px 0 #51008e,0 0 24px #a000ff55;letter-spacing:.8px;font-size:16px;transition:transform .15s,filter .15s}.mainbtn:active{transform:translateY(2px);box-shadow:0 3px 0 #51008e}.mainbtn.cash{background:linear-gradient(100deg,#00a9c5,#00e3c2);box-shadow:0 5px 0 #006a83,0 0 25px #00e9ff35;color:#04131b}.mainbtn:disabled{opacity:.55;filter:grayscale(.4)}.btnsub{font-size:11px;font-weight:700;opacity:.85;margin-top:3px;letter-spacing:0}.hint{display:flex;gap:8px;align-items:flex-start;color:#9685ae;font-size:10px;line-height:1.45;margin:12px 3px 0}.hint b{color:#d8b7ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{border:1px solid #38204d;background:#10091b;border-radius:12px;padding:10px 7px;text-align:center}.stat span{display:block;font-size:9px;color:#9c8aaf;margin-bottom:5px}.stat b{font-size:12px;color:#eee}.history{margin-top:13px;padding:12px;border:1px solid #38204d;background:#10091b;border-radius:14px}.histhead{display:flex;justify-content:space-between;color:#c8b3e4;font-size:11px;font-weight:900;margin-bottom:9px}.chips{display:flex;gap:7px;overflow:hidden}.chip{padding:6px 9px;border-radius:8px;background:#15251f;border:1px solid #21634f;color:#5ef0ba;font-size:11px;font-weight:900;white-space:nowrap}.chip.low{background:#29111e;border-color:#67203c;color:#ff7198}.toast{position:fixed;z-index:20;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:#211031;border:1px solid #9d32ce;box-shadow:0 0 25px #a000ff45;border-radius:13px;padding:12px 16px;width:max-content;max-width:90%;font-size:12px;font-weight:800;text-align:center;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.stage.shake{animation:screenShake .42s ease-out}@keyframes screenShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}.flare{position:absolute;z-index:3;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #bf4dff;animation:twinkle var(--dur) infinite alternate}.foot{text-align:center;color:#665477;font-size:9px;margin:14px 0 0}.foot b{color:#9e80bd}@keyframes aurora{from{transform:translateX(-4%) rotate(-12deg);opacity:.45}to{transform:translateX(5%) rotate(-6deg);opacity:.9}}@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.6)}}@media(min-height:850px){.stage{height:360px}.mult{font-size:58px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body><main class="app">
-<header class="top"><div class="brand"><div class="crown">♛</div><div><small>WINTER EDITION</small><strong>VΛRTEX <span style="color:#ce38ff">ROCKET</span></strong></div></div><div class="balance"><span>ТВОЙ БАЛАНС</span><b>🪙 <i id="balance">500 000 000</i></b></div></header>
-<button class="back" id="backBtn">← В меню демо</button>
-<div class="heading"><h1>🚀 РАКЕТКА</h1><p>Поймай момент — забери множитель</p></div>
-<section class="game"><div class="stage" id="stage"><div class="aurora"></div><div class="mountains"></div><canvas id="scene"></canvas><div class="hud"><div class="mult" id="mult">x1.00</div><div class="status" id="status">ГОТОВ К ЗАПУСКУ</div></div><div class="startline" id="startline">Ставка от 30 000 000 вертов · успей забрать выигрыш</div></div>
-<div class="controls"><div class="betlabel"><span>💰 СУММА СТАВКИ</span><b>МИН. 30 000 000</b></div><div class="betrow"><div class="betbox"><button id="minus" aria-label="Уменьшить ставку">−</button><input id="bet" type="number" inputmode="numeric" value="30000000" min="30000000" step="1000000" aria-label="Ставка в вертах"><button id="plus" aria-label="Увеличить ставку">+</button></div></div><div class="quick"><button data-bet="30000000">30M</button><button data-bet="50000000">50M</button><button data-bet="100000000">100M</button><button data-bet="max">MAX</button></div><button class="mainbtn" id="action">🚀 ЗАПУСТИТЬ РАКЕТУ<div class="btnsub">ставка спишется при старте</div></button><div class="hint"><span>✦</span><span>После запуска множитель растёт. Нажми <b>ЗАБРАТЬ</b> до того, как ракета улетит. Это локальная демоверсия: баланс не связан с сервером.</span></div></div></section>
-<div class="stats"><div class="stat"><span>ПОСЛЕДНИЙ РЕЗУЛЬТАТ</span><b id="last">—</b></div><div class="stat"><span>РАУНДОВ</span><b id="rounds">0</b></div><div class="stat"><span>ПРОФИТ ДЕМО</span><b id="profit">0</b></div></div>
-<section class="history"><div class="histhead"><span>📡 ИСТОРИЯ ПОЛЁТОВ</span><span id="roundLabel">РАУНД #0</span></div><div class="chips" id="chips"><span class="chip">Ждём запуск</span></div></section><div class="foot">VΛRTEX ROCKET · <b>DEMO MODE</b> · результат случайный</div></main><div class="toast" id="toast"></div>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#090713;
+  --panel:#151125;
+  --panel2:#1d1732;
+  --cyan:#7df9ff;
+  --purple:#9d67ff;
+  --pink:#ff63c8;
+  --green:#51ffa8;
+  --red:#ff5477;
+  --text:#f7f2ff;
+  --muted:#a59abf;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% -10%,#35205c 0,transparent 48%),
+    var(--bg);
+  font-family:Montserrat,Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input,select {font:inherit}
+button {cursor:pointer; -webkit-tap-highlight-color:transparent}
+.app {width:100%;max-width:500px;margin:auto;padding:16px 14px 100px}
+.header {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:18px;
+}
+.logo {font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span {color:var(--cyan)}
+.balance {
+  background:linear-gradient(135deg,#211b37,#151125);
+  border:1px solid #423260;border-radius:14px;
+  padding:10px 12px;font-size:12px;font-weight:800;
+  box-shadow:0 0 20px #9d67ff12;
+}
+.balance strong {color:var(--cyan);display:block;margin-top:3px;font-size:14px}
+.hero {
+  border:1px solid #34274e;border-radius:20px;padding:17px;
+  background:linear-gradient(140deg,#201735,#100d1c);
+  margin-bottom:16px;
+}
+.hero-title {font-size:22px;font-weight:900;margin-bottom:7px}
+.hero p {font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.tabs {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
+.tab {
+  border:1px solid #34274e;background:#151125;color:#b9adcf;
+  border-radius:14px;padding:13px;font-size:14px;font-weight:800;
+}
+.tab.active {
+  color:white;border-color:var(--cyan);
+  background:linear-gradient(135deg,#25334b,#211633);
+  box-shadow:0 0 18px #7df9ff15;
+}
+.card {
+  border:1px solid #302544;background:linear-gradient(145deg,#191329,#110e1c);
+  border-radius:20px;padding:15px;margin-bottom:14px;
+  box-shadow:0 10px 30px #00000020;
+}
+.card-title {font-size:17px;font-weight:900;margin-bottom:6px}
+.subtitle {font-size:11px;color:var(--muted);line-height:1.5}
+.arena {
+  height:250px;position:relative;overflow:hidden;border-radius:16px;
+  margin:14px 0;background:
+    radial-gradient(ellipse at 50% 100%,#3a1c60 0,transparent 55%),
+    linear-gradient(#100d22,#090914);
+  border:1px solid #352650;
+}
+#rocketCanvas {width:100%;height:100%;display:block}
+.mult-label {
+  position:absolute;top:15px;left:0;right:0;text-align:center;
+  font-size:36px;font-weight:900;text-shadow:0 0 22px #9d67ff;
+  pointer-events:none;
+}
+.mult-label small {display:block;font-size:10px;color:var(--muted);letter-spacing:2px}
+.crash-label {
+  position:absolute;left:0;right:0;top:45%;text-align:center;
+  font-size:23px;font-weight:900;color:var(--red);display:none;
+  text-shadow:0 0 20px #ff5477;
+}
+.field-label {font-size:11px;color:var(--muted);margin:12px 0 7px}
+.input {
+  width:100%;background:#0d0a17;color:white;
+  border:1px solid #382a50;border-radius:12px;padding:13px;
+  outline:none;font-size:14px;
+}
+.input:focus {border-color:var(--cyan)}
+.bet-row {display:grid;grid-template-columns:1fr auto;gap:8px}
+.small-btn {
+  background:#28203c;color:#ddd2f2;border:1px solid #46345f;
+  border-radius:11px;padding:0 12px;font-size:12px;font-weight:800;
+}
+.quick-bets {display:flex;gap:7px;margin-top:8px}
+.quick-bets button {
+  flex:1;background:#211a32;border:1px solid #382a50;color:#cfc2e6;
+  padding:8px 4px;border-radius:9px;font-size:10px;font-weight:800;
+}
+.main-btn {
+  width:100%;border:0;border-radius:13px;padding:15px;
+  color:#090713;font-weight:900;font-size:14px;
+  background:linear-gradient(100deg,var(--cyan),#76baff);
+  box-shadow:0 6px 22px #7df9ff20;transition:transform .15s,filter .15s;
+}
+.main-btn:active {transform:scale(.98)}
+.main-btn:disabled {opacity:.45;cursor:not-allowed}
+.cash-btn {
+  background:linear-gradient(100deg,#51ffa8,#7df9ff);
+}
+.status {
+  text-align:center;font-size:12px;color:var(--muted);
+  min-height:18px;margin:12px 0 0;line-height:1.5;
+}
+.mines-info {display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+.info-box {
+  flex:1;background:#100d1c;border:1px solid #302544;
+  padding:11px 8px;border-radius:12px;text-align:center;
+}
+.info-box span {font-size:10px;color:var(--muted);display:block;margin-bottom:5px}
+.info-box strong {font-size:15px;color:var(--cyan)}
+.mine-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:15px 0}
+.cell {
+  aspect-ratio:1;border:1px solid #44305f;border-radius:11px;
+  color:#e7d8ff;font-size:23px;font-weight:900;
+  background:linear-gradient(145deg,#32204b,#211630);
+  box-shadow:inset 0 1px 0 #ffffff0b;
+  transition:transform .15s,background .15s;
+}
+.cell:not(:disabled):active {transform:scale(.94)}
+.cell:disabled {cursor:default}
+.cell.safe {
+  background:linear-gradient(145deg,#15543f,#15372f);
+  border-color:#51ffa8;color:#51ffa8;
+  animation:pop .25s ease;
+}
+.cell.bomb {background:linear-gradient(145deg,#69203b,#371326);border-color:#ff5477}
+.cell.reveal {background:#191326}
+@keyframes pop {from{transform:scale(.7)}to{transform:scale(1)}}
+.mine-select {display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+.mine-select button {
+  padding:11px 3px;border-radius:10px;
+  border:1px solid #382a50;background:#171125;color:#c9bbdf;
+  font-size:12px;font-weight:900;
+}
+.mine-select button.active {
+  background:#2b2043;border-color:var(--pink);color:#fff;
+  box-shadow:0 0 14px #ff63c820;
+}
+.history {margin-top:16px}
+.history-title {font-size:12px;font-weight:900;margin-bottom:9px}
+.history-item {
+  display:flex;justify-content:space-between;gap:8px;
+  padding:10px 0;border-bottom:1px solid #ffffff0c;
+  font-size:11px;color:#c5b9d8;
+}
+.win {color:var(--green)} .loss {color:var(--red)}
+.footer-note {font-size:10px;line-height:1.6;color:#827695;text-align:center;margin-top:18px}
+.hidden {display:none!important}
+.toast {
+  position:fixed;left:50%;bottom:85px;transform:translateX(-50%);
+  background:#241b36;border:1px solid #584174;color:white;
+  padding:12px 17px;border-radius:12px;font-size:12px;font-weight:700;
+  box-shadow:0 8px 30px #0008;z-index:100;max-width:90%;text-align:center;
+}
+@media(max-width:370px) {
+  .app{padding-left:10px;padding-right:10px}
+  .arena{height:220px}
+  .mine-grid{gap:5px}
+  .cell{border-radius:8px;font-size:20px}
+  .logo{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="logo">VΛR<span>TEX</span></div>
+    <div class="balance">🪙 ТВОЙ БАЛАНС<strong id="balance">500 000 000</strong></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-title">⚡ VΛRTEX CASINO</div>
+    <p>Две игры. Один баланс. Испытай удачу: взлетай на ракете или ищи алмазы среди мин.</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" id="rocketTab" onclick="switchGame('rocket')">🚀 Ракета</button>
+    <button class="tab" id="minesTab" onclick="switchGame('mines')">💣 Мины</button>
+  </div>
+
+  <!-- РАКЕТА -->
+  <section id="rocketGame">
+    <div class="card">
+      <div class="card-title">🚀 ROCKET</div>
+      <div class="subtitle">Забери выигрыш до того, как ракета улетит!</div>
+
+      <div class="arena" id="rocketArena">
+        <canvas id="rocketCanvas"></canvas>
+        <div class="mult-label" id="rocketMult">x1.00<small>МНОЖИТЕЛЬ</small></div>
+        <div class="crash-label" id="crashLabel">💥 УЛЕТЕЛА!</div>
+      </div>
+
+      <div class="mines-info">
+        <div class="info-box"><span>ТЕКУЩАЯ СТАВКА</span><strong id="rocketBetInfo">0</strong></div>
+        <div class="info-box"><span>ВОЗМОЖНЫЙ ВЫИГРЫШ</span><strong id="rocketWinInfo">0</strong></div>
+      </div>
+
+      <div class="field-label">Размер ставки (верты)</div>
+      <div class="bet-row">
+        <input class="input" id="rocketBet" type="number" inputmode="numeric" value="30000000" min="30000000" step="1000000">
+        <button class="small-btn" onclick="setHalf('rocketBet')">½</button>
+      </div>
+      <div class="quick-bets">
+        <button onclick="setBet('rocketBet',30000000)">30M</button>
+        <button onclick="setBet('rocketBet',50000000)">50M</button>
+        <button onclick="setBet('rocketBet',100000000)">100M</button>
+        <button onclick="setMax('rocketBet')">MAX</button>
+      </div>
+
+      <button class="main-btn" id="rocketAction" style="margin-top:13px" onclick="rocketStart()">🚀 НАЧАТЬ ПОЛЁТ</button>
+      <div class="status" id="rocketStatus">Выбери ставку и запускай ракету.</div>
+    </div>
+  </section>
+
+  <!-- МИНЫ -->
+  <section id="minesGame" class="hidden">
+    <div class="card">
+      <div class="card-title">💣 MINES</div>
+      <div class="subtitle">Открывай безопасные клетки, повышай множитель и забирай выигрыш вовремя.</div>
+
+      <div class="field-label">Количество мин</div>
+      <div class="mine-select">
+        <button class="active" data-mines="1" onclick="selectMines(1)">1 💣</button>
+        <button data-mines="3" onclick="selectMines(3)">3 💣</button>
+        <button data-mines="5" onclick="selectMines(5)">5 💣</button>
+        <button data-mines="7" onclick="selectMines(7)">7 💣</button>
+        <button data-mines="10" onclick="selectMines(10)">10 💣</button>
+      </div>
+
+      <div class="mines-info">
+        <div class="info-box"><span>МНОЖИТЕЛЬ</span><strong id="mineMult">x1.00</strong></div>
+        <div class="info-box"><span>ВЫИГРЫШ</span><strong id="mineWin">0</strong></div>
+        <div class="info-box"><span>ОТКРЫТО</span><strong id="mineOpened">0</strong></div>
+      </div>
+
+      <div class="mine-grid" id="mineGrid"></div>
+
+      <div class="field-label">Размер ставки (верты)</div>
+      <div class="bet-row">
+        <input class="input" id="mineBet" type="number" inputmode="numeric" value="30000000" min="30000000" step="1000000">
+        <button class="small-btn" onclick="setHalf('mineBet')">½</button>
+      </div>
+      <div class="quick-bets">
+        <button onclick="setBet('mineBet',30000000)">30M</button>
+        <button onclick="setBet('mineBet',50000000)">50M</button>
+        <button onclick="setBet('mineBet',100000000)">100M</button>
+        <button onclick="setMax('mineBet')">MAX</button>
+      </div>
+
+      <button class="main-btn" id="mineAction" style="margin-top:13px" onclick="mineStart()">💣 НАЧАТЬ ИГРУ</button>
+      <div class="status" id="mineStatus">Выбери количество мин и начни игру.</div>
+    </div>
+  </section>
+
+  <section class="card history">
+    <div class="history-title">📜 ИСТОРИЯ ИГР</div>
+    <div id="historyList"><div class="history-item"><span>Добро пожаловать в VΛRTEX</span><span>🎮</span></div></div>
+  </section>
+
+  <div class="footer-note">VΛRTEX • Демоверсия игрового интерфейса.<br>Баланс хранится только в текущей открытой странице.</div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id);const fmt=n=>Math.floor(n).toLocaleString('ru-RU');let balance=500000000,round=0,active=false,cashed=false,betAmount=30000000,mult=1,crashAt=0,startAt=0,raf=0,profit=0,lastTick=0,toastTimer;
-const canvas=$('scene'),ctx=canvas.getContext('2d');let W=0,H=0,dpr=1,stars=[],particles=[],rocket={x:90,y:230,angle:-.55};
-let flightMs=5000, flightPath={x0:0,y0:0,cx:0,cy:0,x1:0,y1:0}, trail=[];
-function resize(){const r=$('stage').getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,s:.4+Math.random()*1.7,a:.2+Math.random()*.7,v:.2+Math.random()*.8}));if(!active){rocket={x:W*.18,y:H*.73,angle:-.55}}drawScene(0)}window.addEventListener('resize',resize);
-function path(points,fill){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
-function drawRocket(x,y,ang,scale=1){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.scale(scale,scale);ctx.shadowBlur=22;ctx.shadowColor='#b52dff';// flame
-let flick=12+Math.random()*12;let g=ctx.createLinearGradient(-34,0,-66,0);g.addColorStop(0,'#fff6a5');g.addColorStop(.3,'#ffb22e');g.addColorStop(.68,'#ff3eae');g.addColorStop(1,'#792cff');path([[-29,-8],[-43,-3],[-34,0],[-45,5],[-28,8]],g);path([[-29,-4],[-34,0],[-34,4]],'#fff4b1');ctx.shadowBlur=12;ctx.shadowColor='#b4faff';// body
-let body=ctx.createLinearGradient(-26,-13,25,13);body.addColorStop(0,'#6b24e8');body.addColorStop(.35,'#f4edff');body.addColorStop(.65,'#a9baff');body.addColorStop(1,'#6720c4');ctx.beginPath();ctx.moveTo(31,0);ctx.quadraticCurveTo(8,-16,-20,-11);ctx.lineTo(-27,0);ctx.lineTo(-20,11);ctx.quadraticCurveTo(8,16,31,0);ctx.fillStyle=body;ctx.fill();ctx.strokeStyle='#e6d9ff';ctx.lineWidth=1.1;ctx.stroke();path([[-14,-9],[-24,-20],[-22,-6]],'#b22cff');path([[-14,9],[-24,20],[-22,6]],'#8b31ff');ctx.beginPath();ctx.ellipse(4,0,7,7,0,0,Math.PI*2);let glass=ctx.createRadialGradient(2,-2,1,4,0,9);glass.addColorStop(0,'#baffff');glass.addColorStop(.35,'#35d9ff');glass.addColorStop(1,'#24105c');ctx.fillStyle=glass;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.stroke();ctx.restore()}
-function drawScene(dt){if(!W||!H)return;ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'rgba(28,5,57,.2)');sky.addColorStop(1,'rgba(5,3,14,.2)');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);stars.forEach(s=>{s.x-=s.v*(active?2.3:0.35)*dt/16;if(s.x<0)s.x=W;ctx.globalAlpha=s.a*(.6+.4*Math.sin(performance.now()/500+s.y));ctx.fillStyle='#e5cfff';ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
-// diagonal speed trails during flight
-if(active){for(let i=0;i<9;i++){let xx=(rocket.x-i*35+W*3)%W, yy=rocket.y+i*18;ctx.strokeStyle=`rgba(146,65,255,${.22-i*.018})`;ctx.lineWidth=1+(9-i)*.12;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+30,yy+7);ctx.stroke()}}
-// glowing flight path
-ctx.save();ctx.strokeStyle=active?'rgba(75,245,255,.55)':'rgba(172,62,255,.4)';ctx.lineWidth=2;ctx.shadowBlur=12;ctx.shadowColor=active?'#00eaff':'#ae35ff';ctx.beginPath();if(active){ctx.moveTo(flightPath.x0,flightPath.y0);ctx.quadraticCurveTo(flightPath.cx,flightPath.cy,flightPath.x1,flightPath.y1)}else{ctx.moveTo(20,H-37);ctx.quadraticCurveTo(W*.24,H*.77,W*.66,H*.36)}ctx.stroke();ctx.restore();
-particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;p.life-=dt/16;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
-if(active){
- const t=Math.max(0,Math.min(1,(performance.now()-startAt)/flightMs)),u=1-t;
- const px=u*u*flightPath.x0+2*u*t*flightPath.cx+t*t*flightPath.x1;
- const py=u*u*flightPath.y0+2*u*t*flightPath.cy+t*t*flightPath.y1;
- const eps=.012,tt=Math.min(1,t+eps),uu=1-tt;
- const nx=uu*uu*flightPath.x0+2*uu*tt*flightPath.cx+tt*tt*flightPath.x1;
- const ny=uu*uu*flightPath.y0+2*uu*tt*flightPath.cy+tt*tt*flightPath.y1;
- rocket.x=px;rocket.y=py;rocket.angle=Math.atan2(ny-py,nx-px);
- trail.push({x:px,y:py,life:1});if(trail.length>18)trail.shift();
- trail.forEach((p,i)=>{p.life-=dt/900;ctx.globalAlpha=Math.max(0,p.life)*(i/trail.length)*.65;ctx.fillStyle=i%2?'#b44dff':'#59f6ff';ctx.shadowBlur=10;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,1.5+(i/trail.length)*3,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;ctx.shadowBlur=0;
- drawRocket(rocket.x,rocket.y,rocket.angle,1.05);
- if(Math.random()<.95)particles.push({x:rocket.x- Math.cos(rocket.angle)*28,y:rocket.y-Math.sin(rocket.angle)*28,vx:-Math.cos(rocket.angle)*2+(Math.random()-.5)*2,vy:-Math.sin(rocket.angle)*2+(Math.random()-.5)*2,life:12+Math.random()*22,max:28,r:1+Math.random()*2.5,color:['#b84dff','#55f7ff','#ff8bd7','#ffd45b'][Math.floor(Math.random()*4)]});
- }else{let bob=Math.sin(performance.now()/420)*4;drawRocket(rocket.x,rocket.y+bob,rocket.angle,1.05)}
-if(active){ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle='#a94dff';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(rocket.x,rocket.y,25+i*11+Math.sin(performance.now()/90+i)*3,0,Math.PI*2);ctx.stroke()}ctx.restore()}}
-let lastFrame=performance.now();function render(now){const dt=Math.min(40,now-lastFrame);lastFrame=now;drawScene(dt);if(active){const elapsed=(now-startAt)/1000;mult=Math.exp(elapsed*.24);$('mult').textContent='x'+mult.toFixed(2);if(now-lastTick>100){$('action').innerHTML='💸 ЗАБРАТЬ '+fmt(betAmount*mult)+'<div class=\"btnsub\">вертов с учётом ставки</div>';lastTick=now}if(now>=crashAt){crashRound();}}raf=requestAnimationFrame(render)}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function readBet(){let n=Math.floor(Number($('bet').value));if(!Number.isFinite(n))n=30000000;n=Math.max(30000000,Math.floor(n/1000000)*1000000);n=Math.min(n,balance);$('bet').value=n;return n}
-$('minus').onclick=()=>{$('bet').value=Math.max(30000000,readBet()-10000000)};$('plus').onclick=()=>{$('bet').value=Math.min(balance,readBet()+10000000)};document.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>{$('bet').value=b.dataset.bet==='max'?balance:Number(b.dataset.bet)*1});
-function setStatus(text,cls=''){$('status').textContent=text;$('status').className='status '+cls}
-function startRound(){if(active){cashout();return}const n=readBet();if(n<30000000){toast('Минимальная ставка — 30 000 000 вертов');return}if(n>balance){toast('Недостаточно вертов для ставки');return}betAmount=n;balance-=n;round++;active=true;cashed=false;mult=1;startAt=performance.now();// Demo-only distribution: 70% of rounds crash at a lower multiplier, 30% get a longer flight.
-const r=Math.random();const target=r<.70?1.12+Math.random()*.68:1.80+Math.random()*4.70;
-flightMs=Math.max(500,(Math.log(target)/.24)*1000);crashAt=startAt+flightMs;
- // New curved trajectory for EVERY round; reset the rocket so it never continues the previous path.
- const side=Math.random()<.5?-1:1;
- flightPath={x0:W*.13,y0:H*(.70+Math.random()*.07),cx:W*(.28+Math.random()*.27),cy:H*(.18+Math.random()*.48),x1:W*(.70+Math.random()*.16),y1:H*(.10+Math.random()*.22)};
- // Occasionally bend the arc more dramatically, while keeping the rocket inside the playfield.
- if(Math.random()<.5) flightPath.cy=H*(.58+Math.random()*.15);
- rocket={x:flightPath.x0,y:flightPath.y0,angle:-.55};trail=[];$('balance').textContent=fmt(balance);$('rounds').textContent=round;$('roundLabel').textContent='РАУНД #'+round;$('mult').textContent='x1.00';$('mult').style.color='#fff';setStatus('РАКЕТА В ПОЛЁТЕ','live');$('startline').textContent='Множитель растёт — забирай вовремя!';$('action').classList.add('cash');$('action').innerHTML='💸 ЗАБРАТЬ '+fmt(betAmount*mult)+'<div class="btnsub">вертов с учётом ставки</div>';$('bet').disabled=true;$('minus').disabled=true;$('plus').disabled=true;document.querySelectorAll('[data-bet]').forEach(b=>b.disabled=true);toast('Ставка '+fmt(betAmount)+' вертов принята');}
-function cashout(){if(!active||cashed)return;const payout=Math.floor(betAmount*mult);balance+=payout;profit+=payout-betAmount;cashed=true;active=false;$('balance').textContent=fmt(balance);$('last').textContent='x'+mult.toFixed(2);$('profit').textContent=(profit>=0?'+':'')+fmt(profit);$('mult').style.color='#72fff0';setStatus('ВЫ ЗАБРАЛИ ВЫИГРЫШ','');$('startline').textContent='Зачислено '+fmt(payout)+' вертов · прибыль '+fmt(payout-betAmount);$('action').classList.remove('cash');$('action').innerHTML='🚀 СЛЕДУЮЩИЙ РАУНД<div class="btnsub">выбери ставку и запускай</div>';$('bet').disabled=false;$('minus').disabled=false;$('plus').disabled=false;document.querySelectorAll('[data-bet]').forEach(b=>b.disabled=false);addChip(mult,true);toast('Выигрыш: '+fmt(payout)+' вертов');updateBtn();}
-function crashRound(){if(!active)return;active=false;$('stage').classList.remove('shake');void $('stage').offsetWidth;$('stage').classList.add('shake');setTimeout(()=>$('stage').classList.remove('shake'),500);const finalMult=mult;cashed=false;profit-=betAmount;$('last').textContent='x'+finalMult.toFixed(2)+' 💥';$('profit').textContent=(profit>=0?'+':'')+fmt(profit);$('mult').textContent='💥 x'+finalMult.toFixed(2);$('mult').style.color='#ff5a9a';setStatus('РАКЕТА ВЗОРВАЛАСЬ','boom');$('startline').textContent='Не успел забрать — ставка сгорела';$('action').classList.remove('cash');$('action').innerHTML='🚀 ПОПРОБОВАТЬ ЕЩЁ<div class="btnsub">следующий полёт уже ждёт</div>';$('bet').disabled=false;$('minus').disabled=false;$('plus').disabled=false;document.querySelectorAll('[data-bet]').forEach(b=>b.disabled=false);for(let i=0;i<55;i++)particles.push({x:rocket.x+(Math.random()-.5)*35,y:rocket.y+(Math.random()-.5)*35,vx:(Math.random()-.5)*7,vy:(Math.random()-.5)*7,life:15+Math.random()*35,max:50,r:1+Math.random()*3,color:['#ff4e9b','#ffc857','#b34dff','#66f7ff'][Math.floor(Math.random()*4)]});addChip(finalMult,false);toast('Бум! Раунд завершён');updateBtn();}
-function addChip(v,win){const el=document.createElement('span');el.className='chip'+(win?'':' low');el.textContent='x'+v.toFixed(2);$('chips').prepend(el);while($('chips').children.length>7)$('chips').lastElementChild.remove()}
-function updateBtn(){if(balance<30000000){$('action').disabled=true;$('action').innerHTML='БАЛАНС МЕНЬШЕ 30M<div class="btnsub">демо-баланс закончился</div>'}else $('action').disabled=false}
-function resetDemo(){if(active){toast('Сначала забери выигрыш или дождись конца раунда');return}balance=500000000;profit=0;round=0;trail=[];particles=[];rocket={x:W*.18,y:H*.73,angle:-.55};$('balance').textContent=fmt(balance);$('rounds').textContent='0';$('roundLabel').textContent='РАУНД #0';$('profit').textContent='0';$('last').textContent='—';$('chips').innerHTML='<span class="chip">Ждём запуск</span>';$('bet').value=30000000;$('mult').textContent='x1.00';$('mult').style.color='#fff';setStatus('ГОТОВ К ЗАПУСКУ');$('startline').textContent='Ставка от 30 000 000 вертов · успей забрать выигрыш';$('action').disabled=false;$('action').classList.remove('cash');$('action').innerHTML='🚀 ЗАПУСТИТЬ РАКЕТУ<div class="btnsub">ставка спишется при старте</div>';toast('Демо-баланс восстановлен')}
-// Bind controls inside this script scope (inline onclick cannot see functions inside the IIFE).
-$('action').addEventListener('click',()=>{ if(active) cashout(); else startRound(); });
-$('backBtn').addEventListener('click',resetDemo);
-resize();requestAnimationFrame(render);
+(() => {
+  "use strict";
+
+  // Общий демобаланс для обеих игр.
+  let balance = 500000000;
+  const MIN_BET = 30000000;
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.floor(n).toLocaleString('ru-RU');
+  const money = n => fmt(n) + ' 🪙';
+
+  function updateBalance() {
+    $('balance').textContent = fmt(balance);
+    updateRocketPreview();
+    updateMinePreview();
+  }
+
+  let toastTimer;
+  function toast(message) {
+    $('toast').textContent = message;
+    $('toast').classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 2400);
+  }
+
+  function addHistory(name, amount, won) {
+    const row = document.createElement('div');
+    row.className = 'history-item';
+
+    const left = document.createElement('span');
+    left.textContent = name;
+
+    const right = document.createElement('strong');
+    right.className = won ? 'win' : 'loss';
+    right.textContent = (won ? '+' : '') + fmt(amount);
+
+    row.append(left, right);
+    $('historyList').prepend(row);
+
+    while ($('historyList').children.length > 8) {
+      $('historyList').lastElementChild.remove();
+    }
+  }
+
+  window.switchGame = function(game) {
+    if (rocket.active || mines.active) {
+      toast('Сначала закончи текущую игру!');
+      return;
+    }
+    const rocket = game === 'rocket';
+    $('rocketGame').classList.toggle('hidden', !rocket);
+    $('minesGame').classList.toggle('hidden', rocket);
+    $('rocketTab').classList.toggle('active', rocket);
+    $('minesTab').classList.toggle('active', !rocket);
+    if (!rocket) drawGrid();
+    resizeCanvas();
+  };
+
+  window.setBet = function(id, amount) {
+    $(id).value = Math.min(amount, balance);
+    updateRocketPreview();
+    updateMinePreview();
+  };
+
+  window.setMax = function(id) {
+    $(id).value = balance;
+    updateRocketPreview();
+    updateMinePreview();
+  };
+
+  window.setHalf = function(id) {
+    $(id).value = Math.floor(balance / 2);
+    updateRocketPreview();
+    updateMinePreview();
+  };
+
+  function validBet(id) {
+    const amount = Math.floor(Number($(id).value));
+    if (!Number.isFinite(amount) || amount < MIN_BET) {
+      toast('Минимальная ставка — 30 000 000!');
+      return 0;
+    }
+    if (amount > balance) {
+      toast('Недостаточно вертов!');
+      return 0;
+    }
+    return amount;
+  }
+
+  // ---------------- РАКЕТА ----------------
+
+  const rocket = {
+    active:false,
+    bet:0,
+    mult:1,
+    crashAt:2,
+    startTime:0,
+    raf:0,
+    trail:[],
+    stars:[],
+    particles:[],
+    angle:0,
+    lastTime:0
+  };
+
+  const canvas = $('rocketCanvas');
+  const ctx = canvas.getContext('2d');
+  let cw = 300, ch = 250, dpr = 1;
+
+  function resizeCanvas() {
+    const rect = $('rocketArena').getBoundingClientRect();
+    cw = Math.max(1, rect.width);
+    ch = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+    canvas.style.width = cw + 'px';
+    canvas.style.height = ch + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    makeStars();
+    drawScene();
+  }
+
+  function makeStars() {
+    rocket.stars = Array.from({length:65}, () => ({
+      x:Math.random()*cw,
+      y:Math.random()*ch,
+      size:Math.random()*1.7+.3,
+      speed:Math.random()*20+8,
+      alpha:Math.random()*.7+.2
+    }));
+  }
+
+  function drawRocket(x,y,angle) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+
+    // Огненный след
+    const flame = ctx.createLinearGradient(-34,0,0,0);
+    flame.addColorStop(0,'rgba(255,73,125,0)');
+    flame.addColorStop(.55,'rgba(255,125,58,.8)');
+    flame.addColorStop(1,'rgba(255,230,120,.95)');
+    ctx.fillStyle = flame;
+    ctx.beginPath();
+    ctx.moveTo(-33,0);
+    ctx.lineTo(-8,-7);
+    ctx.lineTo(-10,0);
+    ctx.lineTo(-8,7);
+    ctx.closePath();
+    ctx.fill();
+
+    // Корпус
+    const body = ctx.createLinearGradient(-18,-8,18,8);
+    body.addColorStop(0,'#a8a0ff');
+    body.addColorStop(.45,'#ffffff');
+    body.addColorStop(1,'#8bdfff');
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.moveTo(24,0);
+    ctx.quadraticCurveTo(10,-10,-12,-7);
+    ctx.lineTo(-18,0);
+    ctx.lineTo(-12,7);
+    ctx.quadraticCurveTo(10,10,24,0);
+    ctx.fill();
+
+    // Нос и окно
+    ctx.fillStyle='#ff65c8';
+    ctx.beginPath();
+    ctx.moveTo(24,0);
+    ctx.lineTo(12,-5);
+    ctx.lineTo(12,5);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle='#28204b';
+    ctx.beginPath();
+    ctx.arc(1,0,4,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle='#7df9ff';
+    ctx.beginPath();
+    ctx.arc(2,-1,2,0,Math.PI*2);
+    ctx.fill();
+
+    // Крылья
+    ctx.fillStyle='#9d67ff';
+    ctx.beginPath();
+    ctx.moveTo(-9,-5);
+    ctx.lineTo(-16,-13);
+    ctx.lineTo(-2,-7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-9,5);
+    ctx.lineTo(-16,13);
+    ctx.lineTo(-2,7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawScene() {
+    if (!ctx) return;
+    ctx.clearRect(0,0,cw,ch);
+
+    // Звёздное небо
+    for (const s of rocket.stars) {
+      ctx.globalAlpha=s.alpha;
+      ctx.fillStyle='#ffffff';
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+
+    // Линия горизонта
+    ctx.strokeStyle='rgba(125,249,255,.13)';
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(0,ch-25);
+    ctx.lineTo(cw,ch-25);
+    ctx.stroke();
+
+    // Свечение внизу
+    const glow=ctx.createRadialGradient(cw*.5,ch-22,2,cw*.5,ch-22,cw*.55);
+    glow.addColorStop(0,'rgba(157,103,255,.18)');
+    glow.addColorStop(1,'rgba(157,103,255,0)');
+    ctx.fillStyle=glow;
+    ctx.fillRect(0,ch-100,cw,100);
+
+    // Линия пути
+    if (rocket.trail.length>1) {
+      for (let i=1;i<rocket.trail.length;i++) {
+        const a=rocket.trail[i-1], b=rocket.trail[i];
+        ctx.strokeStyle='rgba(125,249,255,'+(i/rocket.trail.length*.45)+')';
+        ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+
+    for (const p of rocket.particles) {
+      ctx.globalAlpha=Math.max(0,p.life);
+      ctx.fillStyle=p.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+
+    if (rocket.active || rocket.trail.length) {
+      const t=rocket.active ? Math.max(0,(performance.now()-rocket.startTime)/1000) : 1;
+      const progress=Math.min(1,t/7);
+      const x=34+progress*(cw*.68)+Math.sin(t*2.1)*12;
+      const y=ch-50-progress*(ch*.66)-Math.sin(t*1.7)*8;
+      drawRocket(x,y,rocket.active ? -.27+Math.sin(t*1.6)*.1 : -.2);
+    } else {
+      drawRocket(cw*.32,ch*.68,-.18);
+    }
+  }
+
+  function updateRocketPreview() {
+    const bet=Math.max(0,Math.floor(Number($('rocketBet').value)||0));
+    $('rocketBetInfo').textContent=fmt(rocket.active?rocket.bet:bet);
+    $('rocketWinInfo').textContent=fmt(rocket.active?rocket.bet*rocket.mult:bet);
+  }
+
+  function rocketFrame(now) {
+    if (!rocket.active) return;
+
+    const elapsed=(now-rocket.startTime)/1000;
+
+    // Множитель растёт плавно.
+    rocket.mult=Math.exp(elapsed*.19);
+    $('rocketMult').innerHTML='x'+rocket.mult.toFixed(2)+'<small>МНОЖИТЕЛЬ</small>';
+    $('rocketWinInfo').textContent=fmt(rocket.bet*rocket.mult);
+    $('rocketStatus').textContent='Полёт продолжается… успей забрать!';
+
+    // Путь с несколькими изгибами, чтобы ракета не летела всё время прямо.
+    const progress=Math.min(1,elapsed/7);
+    const x=34+progress*(cw*.68)+Math.sin(elapsed*2.1)*12;
+    const y=ch-50-progress*(ch*.66)-Math.sin(elapsed*1.7)*8;
+
+    if (Math.random()<.85) {
+      rocket.trail.push({x:x-10,y:y+2});
+      if (rocket.trail.length>45) rocket.trail.shift();
+      rocket.particles.push({
+        x:x-18,y:y+(Math.random()-.5)*8,
+        vx:-Math.random()*1.8-0.4,
+        vy:(Math.random()-.5)*1.5,
+        life:1,size:Math.random()*3+1,
+        color:Math.random()>.5?'#7df9ff':'#ff63c8'
+      });
+    }
+
+    rocket.particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.life-=.025;
+    });
+    rocket.particles=rocket.particles.filter(p=>p.life>0);
+
+    if (Math.random()<.22) {
+      const s=rocket.stars[Math.floor(Math.random()*rocket.stars.length)];
+      if (s) {s.y+=4;if(s.y>ch)s.y=0;}
+    }
+
+    drawScene();
+
+    if (rocket.mult>=rocket.crashAt) {
+      rocketCrash();
+      return;
+    }
+    rocket.raf=requestAnimationFrame(rocketFrame);
+  }
+
+  function updateRocketButton() {
+    $('rocketAction').textContent=rocket.active
+      ? '💰 ЗАБРАТЬ x'+rocket.mult.toFixed(2)
+      : '🚀 НАЧАТЬ ПОЛЁТ';
+    $('rocketAction').classList.toggle('cash-btn',rocket.active);
+  }
+
+  function rocketStart() {
+    if (rocket.active) {
+      rocketCashout();
+      return;
+    }
+    const bet=validBet('rocketBet');
+    if (!bet) return;
+
+    balance-=bet;
+    rocket.bet=bet;
+    rocket.mult=1;
+    rocket.active=true;
+    rocket.startTime=performance.now();
+    rocket.trail=[];
+    rocket.particles=[];
+    rocket.crashAt=makeCrashPoint();
+    $('crashLabel').style.display='none';
+    $('rocketMult').innerHTML='x1.00<small>МНОЖИТЕЛЬ</small>';
+    $('rocketStatus').textContent='Ракета стартовала!';
+    updateBalance();
+    updateRocketButton();
+    rocket.raf=requestAnimationFrame(rocketFrame);
+  }
+
+  function makeCrashPoint() {
+    // Демовероятность: большая часть раундов заканчивается на небольшом множителе.
+    const r=Math.random();
+    if (r<.06) return 1.00;
+    return Math.max(1.01,Math.min(12,0.96/(1-r)));
+  }
+
+  function rocketCashout() {
+    if (!rocket.active) return;
+    const won=Math.floor(rocket.bet*rocket.mult);
+    rocket.active=false;
+    cancelAnimationFrame(rocket.raf);
+    balance+=won;
+    $('rocketStatus').textContent='✅ Забрал '+money(won)+' на x'+rocket.mult.toFixed(2);
+    $('rocketMult').innerHTML='x'+rocket.mult.toFixed(2)+'<small>ЗАБРАНО</small>';
+    addHistory('🚀 Ракета x'+rocket.mult.toFixed(2),won,true);
+    updateBalance();
+    updateRocketButton();
+    drawScene();
+  }
+
+  function rocketCrash() {
+    if (!rocket.active) return;
+    rocket.active=false;
+    cancelAnimationFrame(rocket.raf);
+    $('crashLabel').style.display='block';
+    $('rocketStatus').textContent='💥 Ракета улетела! Потеряно '+money(rocket.bet);
+    $('rocketMult').innerHTML='x'+rocket.mult.toFixed(2)+'<small>КРАШ</small>';
+    addHistory('🚀 Ракета — краш',-rocket.bet,false);
+    updateBalance();
+    updateRocketButton();
+    drawScene();
+    setTimeout(()=>{
+      if (!rocket.active) {
+        rocket.trail=[];
+        rocket.particles=[];
+        $('crashLabel').style.display='none';
+        $('rocketMult').innerHTML='x1.00<small>МНОЖИТЕЛЬ</small>';
+        drawScene();
+      }
+    },1200);
+  }
+
+  // ---------------- МИНЫ ----------------
+
+  const mines = {
+    active:false,
+    bet:0,
+    count:1,
+    bombs:new Set(),
+    opened:new Set(),
+    mult:1,
+    ended:false
+  };
+
+  function calcMineMultiplier(opened,count) {
+    let probability=1;
+    for (let i=0;i<opened;i++) {
+      probability *= (25-count-i)/(25-i);
+    }
+    if (probability<=0) return 0;
+    return .97/probability;
+  }
+
+  window.selectMines = function(count) {
+    if (mines.active) {
+      toast('Нельзя менять мины во время игры!');
+      return;
+    }
+    mines.count=count;
+    document.querySelectorAll('[data-mines]').forEach(btn=>{
+      btn.classList.toggle('active',Number(btn.dataset.mines)===count);
+    });
+    resetMineBoard();
+    updateMinePreview();
+  };
+
+  function resetMineBoard() {
+    mines.bombs.clear();
+    mines.opened.clear();
+    mines.mult=1;
+    mines.ended=false;
+    $('mineMult').textContent='x1.00';
+    $('mineWin').textContent='0';
+    $('mineOpened').textContent='0';
+    $('mineStatus').textContent='Выбери ставку и начни игру.';
+    drawGrid();
+  }
+
+  function drawGrid() {
+    const grid=$('mineGrid');
+    grid.innerHTML='';
+    for (let i=0;i<25;i++) {
+      const b=document.createElement('button');
+      b.className='cell';
+      b.type='button';
+      b.textContent=mines.opened.has(i)?'💎':'?';
+      b.disabled=!mines.active || mines.opened.has(i);
+      if (mines.opened.has(i)) b.classList.add('safe');
+      b.addEventListener('click',()=>openMineCell(i));
+      grid.appendChild(b);
+    }
+  }
+
+  function updateMinePreview() {
+    const bet=Math.max(0,Math.floor(Number($('mineBet').value)||0));
+    $('mineWin').textContent=fmt(mines.active?mines.bet*mines.mult:bet);
+  }
+
+  function updateMineButton() {
+    $('mineAction').textContent=mines.active
+      ? '💰 ЗАБРАТЬ '+money(mines.bet*mines.mult)
+      : '💣 НАЧАТЬ ИГРУ';
+    $('mineAction').classList.toggle('cash-btn',mines.active);
+  }
+
+  function mineStart() {
+    if (mines.active) {
+      mineCashout();
+      return;
+    }
+    const bet=validBet('mineBet');
+    if (!bet) return;
+
+    balance-=bet;
+    mines.bet=bet;
+    mines.active=true;
+    mines.ended=false;
+    mines.mult=1;
+    mines.opened.clear();
+    mines.bombs.clear();
+
+    while (mines.bombs.size<mines.count) {
+      mines.bombs.add(Math.floor(Math.random()*25));
+    }
+
+    $('mineMult').textContent='x1.00';
+    $('mineOpened').textContent='0';
+    $('mineWin').textContent=fmt(bet);
+    $('mineStatus').textContent='Открывай клетки. Не попадись на мину!';
+    updateBalance();
+    drawGrid();
+    updateMineButton();
+  }
+
+  function openMineCell(index) {
+    if (!mines.active || mines.opened.has(index)) return;
+
+    if (mines.bombs.has(index)) {
+      mines.active=false;
+      mines.ended=true;
+
+      const cells=$('mineGrid').children;
+      for (let i=0;i<25;i++) {
+        cells[i].disabled=true;
+        if (mines.bombs.has(i)) {
+          cells[i].textContent='💣';
+          cells[i].classList.add('bomb');
+        } else if (mines.opened.has(i)) {
+          cells[i].textContent='💎';
+          cells[i].classList.add('safe');
+        } else {
+          cells[i].textContent='·';
+          cells[i].classList.add('reveal');
+        }
+      }
+
+      $('mineStatus').textContent='💥 Бомба! Ставка потеряна.';
+      addHistory('💣 Мины — взрыв ('+mines.count+' мин)',-mines.bet,false);
+      updateMineButton();
+      updateBalance();
+      return;
+    }
+
+    mines.opened.add(index);
+    mines.mult=calcMineMultiplier(mines.opened.size,mines.count);
+    $('mineMult').textContent='x'+mines.mult.toFixed(2);
+    $('mineWin').textContent=fmt(mines.bet*mines.mult);
+    $('mineOpened').textContent=String(mines.opened.size);
+    $('mineStatus').textContent='💎 Безопасно! Можешь продолжить или забрать выигрыш.';
+    drawGrid();
+    updateMineButton();
+  }
+
+  function mineCashout() {
+    if (!mines.active) return;
+    if (mines.opened.size===0) {
+      toast('Сначала открой хотя бы одну клетку!');
+      return;
+    }
+
+    const won=Math.floor(mines.bet*mines.mult);
+    mines.active=false;
+    mines.ended=true;
+    balance+=won;
+    $('mineStatus').textContent='✅ Забрал '+money(won)+' на x'+mines.mult.toFixed(2);
+    addHistory('💣 Мины x'+mines.mult.toFixed(2),won,true);
+    updateBalance();
+    updateMineButton();
+    drawGrid();
+  }
+
+  // Обновление предпросмотра при вводе ставки.
+  $('rocketBet').addEventListener('input',updateRocketPreview);
+  $('mineBet').addEventListener('input',updateMinePreview);
+
+  // Переключение основной кнопки ракеты.
+  $('rocketAction').addEventListener('click',()=>{});
+  // Основные обработчики вызываются через onclick.
+
+  // Перенаправляем на cashout, если раунд уже запущен.
+  window.rocketStart = rocketStart;
+  window.mineStart = mineStart;
+
+  // Инициализация
+  window.addEventListener('resize',resizeCanvas);
+  resizeCanvas();
+  makeStars();
+  drawScene();
+  updateBalance();
+  drawGrid();
+
+  // Экспорт функций для HTML-кнопок.
+  window.rocketCashout = rocketCashout;
+  window.mineCashout = mineCashout;
+
+  // Общая кнопка меняет действие: старт или забрать.
+  $('rocketAction').onclick=()=> {
+    if (rocket.active) rocketCashout();
+    else rocketStart();
+  };
+  $('mineAction').onclick=()=> {
+    if (mines.active) mineCashout();
+    else mineStart();
+  };
+
 })();
-</script></body></html>
+</script>
+</body>
+</html>
