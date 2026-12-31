@@ -45,8 +45,8 @@ function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');
 function readBet(){let n=Math.floor(Number($('bet').value));if(!Number.isFinite(n))n=30000000;n=Math.max(30000000,Math.floor(n/1000000)*1000000);n=Math.min(n,balance);$('bet').value=n;return n}
 $('minus').onclick=()=>{$('bet').value=Math.max(30000000,readBet()-10000000)};$('plus').onclick=()=>{$('bet').value=Math.min(balance,readBet()+10000000)};document.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>{$('bet').value=b.dataset.bet==='max'?balance:Number(b.dataset.bet)*1});
 function setStatus(text,cls=''){$('status').textContent=text;$('status').className='status '+cls}
-function startRound(){if(active){cashout();return}const n=readBet();if(n<30000000){toast('Минимальная ставка — 30 000 000 вертов');return}if(n>balance){toast('Недостаточно вертов для ставки');return}betAmount=n;balance-=n;round++;active=true;cashed=false;mult=1;startAt=performance.now();// demo crash distribution: usually low multipliers, occasional longer flights
-const r=Math.random();const target=r<.28?1.12+Math.random()*.5:r<.68?1.65+Math.random()*1.7:3.3+Math.random()*5.2;
+function startRound(){if(active){cashout();return}const n=readBet();if(n<30000000){toast('Минимальная ставка — 30 000 000 вертов');return}if(n>balance){toast('Недостаточно вертов для ставки');return}betAmount=n;balance-=n;round++;active=true;cashed=false;mult=1;startAt=performance.now();// Demo-only distribution: 70% of rounds crash at a lower multiplier, 30% get a longer flight.
+const r=Math.random();const target=r<.70?1.12+Math.random()*.68:1.80+Math.random()*4.70;
 flightMs=Math.max(500,(Math.log(target)/.24)*1000);crashAt=startAt+flightMs;
  // New curved trajectory for EVERY round; reset the rocket so it never continues the previous path.
  const side=Math.random()<.5?-1:1;
