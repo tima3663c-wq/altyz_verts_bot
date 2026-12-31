@@ -4,393 +4,395 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>VΛRTEX ROCKET</title>
+<title>VΛRTEX CASINO</title>
 <style>
-:root {
-  --bg:#090914; --panel:#121326; --cyan:#63f5ff;
-  --purple:#8b5cf6; --pink:#ff58bd; --green:#49ffad;
-  --text:#f7f7ff; --muted:#8588a8;
+:root{
+ --bg:#090914;--panel:#14152a;--cyan:#63f5ff;--purple:#8b5cf6;
+ --pink:#ff58bd;--green:#49ffad;--red:#ff5478;
+ --text:#f7f7ff;--muted:#8588a8;--gold:#ffdc68
 }
-* { box-sizing:border-box; }
-body {
-  margin:0; min-height:100vh; color:var(--text);
-  background:radial-gradient(ellipse at 50% -10%,#30205c 0%,#111124 42%,#080810 80%);
-  font-family:system-ui,-apple-system,Arial,sans-serif;
-}
-button,input { font:inherit; }
-button { cursor:pointer; }
-.app { max-width:480px; margin:auto; padding:18px 14px 35px; }
-.top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-.brand { font-size:23px; font-weight:1000; letter-spacing:1px; }
-.brand span { color:var(--cyan); }
-.tag { color:var(--green); font-size:10px; letter-spacing:2px; margin-top:3px; }
-.wallet {
-  background:#191a31; border:1px solid #333653; border-radius:14px;
-  padding:10px 12px; text-align:right;
-}
-.wallet small { display:block; color:var(--muted); font-size:10px; }
-.wallet strong { color:#ffdc68; font-size:15px; }
-.panel {
-  background:linear-gradient(145deg,#17182d,#10101e);
-  border:1px solid #292b49; border-radius:23px; padding:15px;
-  box-shadow:0 12px 40px #0004;
-}
-.gamehead { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-.gamehead h2 { font-size:17px; margin:0; }
-.live { font-size:10px; color:var(--green); letter-spacing:1px; }
-.arena {
-  height:280px; position:relative; overflow:hidden; border-radius:18px;
-  background:linear-gradient(180deg,#121b38,#0d1023 60%,#15132b);
-  border:1px solid #303458;
-}
-.arena:before {
-  content:""; position:absolute; inset:0;
-  background-image:linear-gradient(#6c7dff12 1px,transparent 1px),
-  linear-gradient(90deg,#6c7dff12 1px,transparent 1px);
-  background-size:28px 28px;
-  transform:perspective(220px) rotateX(12deg) scale(1.25);
-  transform-origin:bottom;
-}
-.stars { position:absolute; inset:0; pointer-events:none; }
-.star { position:absolute; width:3px; height:3px; border-radius:50%; background:#d4e5ff; opacity:.65; }
-.mult {
-  position:absolute; z-index:2; top:35px; left:0; right:0; text-align:center;
-  font-size:48px; font-weight:1000; letter-spacing:-2px;
-  text-shadow:0 0 25px #67eaff66;
-}
-.mult.livecolor { color:var(--cyan); }
-.mult.crashed { color:#ff577b; text-shadow:0 0 22px #ff577b66; }
-.mult.paid { color:var(--green); text-shadow:0 0 22px #49ffad66; }
-.status { position:absolute; z-index:2; top:94px; left:0; right:0; text-align:center; font-size:12px; color:#b5badb; }
-.rocket {
-  position:absolute; z-index:3; left:12%; bottom:22px; font-size:43px;
-  transform:rotate(-25deg); filter:drop-shadow(0 0 12px #63f5ff);
-  transition:filter .15s;
-}
-.trail {
-  position:absolute; left:0; bottom:0; height:3px; width:0%;
-  background:linear-gradient(90deg,transparent,var(--purple),var(--cyan));
-  box-shadow:0 0 12px var(--cyan); border-radius:5px;
-}
-.arena.running .rocket { animation:float .25s infinite alternate; }
-@keyframes float { from{margin-bottom:0} to{margin-bottom:4px} }
-.arena.explode .rocket { filter:grayscale(1); }
-.info { display:flex; justify-content:space-between; margin:12px 2px 17px; gap:8px; }
-.stat { flex:1; background:#0b0c19; border:1px solid #262844; border-radius:12px; padding:10px; }
-.stat small { display:block; color:var(--muted); font-size:10px; margin-bottom:4px; }
-.stat b { font-size:14px; }
-.label { color:#b6b8d2; font-size:12px; display:block; margin-bottom:7px; }
-.betbox {
-  display:flex; align-items:center; background:#0a0b17; border:1px solid #343652;
-  border-radius:13px; overflow:hidden; height:49px;
-}
-.betbox button { background:#20213b; color:white; border:0; height:100%; width:45px; font-size:20px; }
-.betbox input { width:100%; min-width:0; background:transparent; color:white; border:0; outline:0; text-align:center; font-weight:800; }
-.presets { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:9px; }
-.preset { border:1px solid #30314f; background:#1b1c32; color:#c9cbe5; border-radius:9px; padding:8px 0; font-size:11px; }
-.preset:active { border-color:var(--cyan); }
-.mainbtn {
-  width:100%; margin-top:14px; border:0; border-radius:14px; min-height:53px;
-  color:#07131a; font-weight:1000; font-size:16px; letter-spacing:.4px;
-  background:linear-gradient(100deg,#67f6ff,#55d8ed);
-  box-shadow:0 5px 22px #46e9ff25;
-}
-.mainbtn.cash { background:linear-gradient(100deg,#55ffb1,#b7ff69); }
-.mainbtn:disabled { opacity:.4; cursor:not-allowed; box-shadow:none; }
-.note { text-align:center; color:var(--muted); font-size:10px; margin-top:11px; line-height:1.6; }
-.historyhead { margin:20px 2px 10px; font-weight:850; font-size:15px; }
-.history { display:flex; flex-direction:column; gap:7px; }
-.round {
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  padding:12px; background:#121326; border:1px solid #252642; border-radius:12px;
-}
-.round small { color:var(--muted); font-size:11px; }
-.round b { font-size:13px; }
-.win { color:var(--green); }
-.loss { color:#ff6786; }
-.empty { color:var(--muted); font-size:12px; text-align:center; padding:20px; }
-.footer { text-align:center; font-size:10px; color:#555875; margin-top:22px; }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#30205c,#111124 45%,#080810 85%);color:var(--text);font-family:system-ui,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:480px;margin:auto;padding:17px 13px 35px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:8px}
+.brand{font-size:24px;font-weight:1000;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.tag{font-size:9px;color:var(--green);letter-spacing:2px;margin-top:3px}
+.wallet{background:#191a31;border:1px solid #333653;border-radius:13px;padding:9px 10px;text-align:right}
+.wallet small{display:block;color:var(--muted);font-size:9px}
+.wallet strong{color:var(--gold);font-size:13px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+.nav button{border:1px solid #30314f;border-radius:12px;padding:12px 5px;background:#15162a;color:#aaaed0;font-weight:850}
+.nav button.active{border-color:var(--cyan);background:linear-gradient(120deg,#153747,#242047);color:white;box-shadow:0 0 18px #63f5ff14}
+.panel{background:linear-gradient(145deg,#17182d,#10101e);border:1px solid #292b49;border-radius:22px;padding:13px;box-shadow:0 12px 40px #0004}
+.gamehead{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+.gamehead h2{font-size:17px;margin:0}
+.live{font-size:9px;color:var(--green);letter-spacing:1px}
+.arena{height:275px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(180deg,#121b38,#0d1023 60%,#15132b);border:1px solid #303458}
+.arena:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#6c7dff12 1px,transparent 1px),linear-gradient(90deg,#6c7dff12 1px,transparent 1px);background-size:28px 28px;transform:perspective(220px) rotateX(12deg) scale(1.25);transform-origin:bottom}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#d4e5ff;opacity:.65}
+.mult{position:absolute;z-index:2;top:35px;left:0;right:0;text-align:center;font-size:47px;font-weight:1000;letter-spacing:-2px;text-shadow:0 0 25px #67eaff66}
+.livecolor{color:var(--cyan)}.crashed{color:var(--red)}.paid{color:var(--green)}
+.status{position:absolute;z-index:2;top:94px;left:0;right:0;text-align:center;font-size:12px;color:#b5badb;padding:0 8px}
+.rocket{position:absolute;z-index:3;left:12%;bottom:22px;font-size:43px;transform:rotate(-25deg);filter:drop-shadow(0 0 12px var(--cyan))}
+.trail{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,transparent,var(--purple),var(--cyan));box-shadow:0 0 12px var(--cyan);border-radius:5px}
+.arena.running .rocket{animation:float .25s infinite alternate}
+@keyframes float{to{margin-bottom:4px}}
+.arena.explode .rocket{filter:grayscale(1)}
+.info{display:flex;gap:8px;margin:11px 1px 15px}
+.stat{flex:1;min-width:0;background:#0b0c19;border:1px solid #262844;border-radius:11px;padding:9px}
+.stat small{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}
+.stat b{font-size:13px;overflow-wrap:anywhere}
+.label{display:block;color:#b6b8d2;font-size:11px;margin:12px 0 7px}
+.betbox{display:flex;align-items:center;background:#0a0b17;border:1px solid #343652;border-radius:12px;overflow:hidden;height:47px}
+.betbox button{background:#20213b;color:white;border:0;height:100%;width:43px;font-size:20px}
+.betbox input{width:100%;min-width:0;background:transparent;color:white;border:0;outline:0;text-align:center;font-weight:800}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.preset{border:1px solid #30314f;background:#1b1c32;color:#c9cbe5;border-radius:9px;padding:8px 0;font-size:10px}
+.preset:active{border-color:var(--cyan)}
+.mainbtn{width:100%;margin-top:13px;border:0;border-radius:13px;min-height:51px;color:#07131a;font-weight:1000;font-size:14px;background:linear-gradient(100deg,#67f6ff,#55d8ed);box-shadow:0 5px 22px #46e9ff25}
+.mainbtn.cash{background:linear-gradient(100deg,#55ffb1,#b7ff69)}
+.note{text-align:center;color:var(--muted);font-size:10px;margin-top:10px;line-height:1.6}
+.historyhead{margin:17px 2px 9px;font-weight:850;font-size:14px}
+.history{display:flex;flex-direction:column;gap:7px}
+.round{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;background:#121326;border:1px solid #252642;border-radius:11px}
+.round small{color:var(--muted);font-size:10px}
+.round b{font-size:12px}.win{color:var(--green)}.loss{color:var(--red)}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:17px}
+.hidden{display:none!important}
+.mineintro{background:linear-gradient(130deg,#171c3a,#17283a);border:1px solid #303b63;border-radius:14px;padding:12px;margin-bottom:12px;text-align:center}
+.mineintro strong{font-size:13px;color:var(--cyan)}
+.mineintro p{font-size:10px;color:#a6acc9;margin:5px 0 0}
+.minegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:13px 0}
+.cell{aspect-ratio:1;border:1px solid #344263;border-radius:10px;background:linear-gradient(145deg,#242d4b,#171c32);color:#eafaff;font-size:25px;box-shadow:inset 0 1px #ffffff08;transition:transform .12s,border .12s}
+.cell:not(:disabled):active{transform:scale(.94);border-color:var(--cyan)}
+.cell.safe{background:linear-gradient(145deg,#104e4b,#153a40);border-color:#49ffad;color:#49ffad}
+.cell.bomb{background:linear-gradient(145deg,#641f42,#34172e);border-color:#ff5478}
+.cell.reveal{opacity:.8}
+.mineoptions{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.minechoice{padding:9px 0;border-radius:9px;background:#1b1c32;border:1px solid #30314f;color:#c9cbe5;font-size:11px;font-weight:800}
+.minechoice.active{border-color:var(--cyan);color:var(--cyan);background:#173040}
+.sectiontitle{font-size:12px;color:#b6b8d2;margin:13px 0 8px}
+.footer{text-align:center;font-size:9px;color:#555875;margin-top:20px}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top">
-    <div>
-      <div class="brand">VΛR<span>TEX</span></div>
-      <div class="tag">◆ ROCKET ARCADE ◆</div>
-    </div>
-    <div class="wallet">
-      <small>ТВОЙ БАЛАНС</small>
-      <strong>🪙 <span id="balance">500 000 000</span></strong>
-    </div>
-  </header>
+ <header class="top">
+  <div><div class="brand">VΛR<span>TEX</span></div><div class="tag">◆ CASINO ARCADE ◆</div></div>
+  <div class="wallet"><small>ТВОЙ БАЛАНС</small><strong>🪙 <span id="balance">500 000 000</span></strong></div>
+ </header>
 
-  <section class="panel">
-    <div class="gamehead">
-      <h2>🚀 Ракетка</h2>
-      <div class="live" id="liveLabel">● DEMO MODE</div>
-    </div>
+ <nav class="nav">
+  <button id="navRocket" class="active" onclick="switchGame('rocket')">🚀 Ракетка</button>
+  <button id="navMines" onclick="switchGame('mines')">💣 Мины</button>
+ </nav>
 
-    <div class="arena" id="arena">
-      <div class="stars" id="stars"></div>
-      <div class="mult livecolor" id="mult">x1.00</div>
-      <div class="status" id="status">Готов к запуску?</div>
-      <div class="trail" id="trail"></div>
-      <div class="rocket" id="rocket">🚀</div>
-    </div>
-
-    <div class="info">
-      <div class="stat"><small>ТЕКУЩИЙ КОЭФФИЦИЕНТ</small><b id="currentMult">x1.00</b></div>
-      <div class="stat"><small>ВОЗМОЖНЫЙ ВЫИГРЫШ</small><b id="potential">0</b></div>
-    </div>
-
-    <label class="label" for="bet">ТВОЯ СТАВКА (МИН. 30 МЛН)</label>
-    <div class="betbox">
-      <button id="minus" aria-label="Уменьшить ставку">−</button>
-      <input id="bet" type="number" inputmode="numeric" value="30000000" min="30000000" step="1000000">
-      <button id="plus" aria-label="Увеличить ставку">+</button>
-    </div>
-    <div class="presets">
-      <button class="preset" data-bet="30000000">30 млн</button>
-      <button class="preset" data-bet="50000000">50 млн</button>
-      <button class="preset" data-bet="100000000">100 млн</button>
-      <button class="preset" data-bet="all">Всё</button>
-    </div>
-    <button class="mainbtn" id="action">🚀 ЗАПУСТИТЬ РАКЕТУ</button>
-    <div class="note">Тестовый режим · Только виртуальные Верты<br>Множитель растёт, пока ракета не взорвалась.</div>
-  </section>
-
-  <div class="historyhead">📊 История раундов</div>
-  <div class="history" id="history">
-    <div class="empty">Твои раунды появятся здесь</div>
+ <section id="rocketGame" class="panel">
+  <div class="gamehead"><h2>🚀 Ракетка</h2><div class="live" id="rocketLive">● DEMO MODE</div></div>
+  <div class="arena" id="arena">
+   <div class="stars" id="stars"></div>
+   <div class="mult livecolor" id="mult">x1.00</div>
+   <div class="status" id="rocketStatus">Готов к запуску?</div>
+   <div class="trail" id="trail"></div>
+   <div class="rocket" id="rocket">🚀</div>
   </div>
-  <div class="footer">VΛRTEX ROCKET · БРАУЗЕРНЫЙ ПРОТОТИП</div>
+  <div class="info">
+   <div class="stat"><small>МНОЖИТЕЛЬ</small><b id="currentMult">x1.00</b></div>
+   <div class="stat"><small>ВОЗМОЖНЫЙ ВЫИГРЫШ</small><b id="potential">0</b></div>
+  </div>
+  <label class="label" for="rocketBet">СТАВКА (МИН. 30 МЛН)</label>
+  <div class="betbox"><button id="rocketMinus">−</button><input id="rocketBet" type="number" inputmode="numeric" value="30000000" min="30000000" step="1000000"><button id="rocketPlus">+</button></div>
+  <div class="presets">
+   <button class="preset" data-rbet="30000000">30 млн</button>
+   <button class="preset" data-rbet="50000000">50 млн</button>
+   <button class="preset" data-rbet="100000000">100 млн</button>
+   <button class="preset" data-rbet="all">Всё</button>
+  </div>
+  <button class="mainbtn" id="rocketAction">🚀 ЗАПУСТИТЬ РАКЕТУ</button>
+  <div class="note">Забери выигрыш до того, как ракета взорвётся.<br>Только виртуальные Верты.</div>
+ </section>
+
+ <section id="minesGame" class="panel hidden">
+  <div class="gamehead"><h2>💣 Мины</h2><div class="live" id="mineLive">● ГОТОВ К ИГРЕ</div></div>
+  <div class="mineintro"><strong>💎 НАЙДИ АЛМАЗЫ</strong><p>Открывай клетки и забирай выигрыш до мины!</p></div>
+  <div class="info">
+   <div class="stat"><small>МНОЖИТЕЛЬ</small><b id="mineMult">x1.00</b></div>
+   <div class="stat"><small>ВОЗМОЖНЫЙ ВЫИГРЫШ</small><b id="minePotential">0</b></div>
+  </div>
+  <label class="label" for="mineBet">СТАВКА (МИН. 30 МЛН)</label>
+  <div class="betbox"><button id="mineMinus">−</button><input id="mineBet" type="number" inputmode="numeric" value="30000000" min="30000000" step="1000000"><button id="minePlus">+</button></div>
+  <div class="presets">
+   <button class="preset" data-mbet="30000000">30 млн</button>
+   <button class="preset" data-mbet="50000000">50 млн</button>
+   <button class="preset" data-mbet="100000000">100 млн</button>
+   <button class="preset" data-mbet="all">Всё</button>
+  </div>
+  <div class="sectiontitle">Количество мин</div>
+  <div class="mineoptions" id="mineOptions">
+   <button class="minechoice" data-mines="1">1 💣</button>
+   <button class="minechoice active" data-mines="3">3 💣</button>
+   <button class="minechoice" data-mines="5">5 💣</button>
+   <button class="minechoice" data-mines="7">7 💣</button>
+   <button class="minechoice" data-mines="10">10 💣</button>
+  </div>
+  <div class="minegrid" id="mineGrid"></div>
+  <button class="mainbtn" id="mineAction">💣 НАЧАТЬ ИГРУ</button>
+  <div class="note" id="mineNote">Выбери количество мин и начни раунд.<br>Чем больше мин, тем выше риск и потенциальный множитель.</div>
+ </section>
+
+ <div class="historyhead">📊 История раундов</div>
+ <div class="history" id="history"><div class="empty">Твои раунды появятся здесь</div></div>
+ <div class="footer">VΛRTEX CASINO · DEMO · ВИРТУАЛЬНЫЕ ВЕРТЫ</div>
 </div>
 
 <script>
 (() => {
-  const MIN_BET = 30000000;
-  let balance = 500000000;
-  let state = "idle";
-  let bet = 0;
-  let multiplier = 1;
-  let crashPoint = 1;
-  let startedAt = 0;
-  let timer = null;
-  let roundNumber = 0;
-  let history = [];
+ "use strict";
+ const MIN_BET = 30000000;
+ const START_BALANCE = 500000000;
+ const $ = id => document.getElementById(id);
+ const fmt = n => Math.floor(n).toLocaleString("ru-RU");
+ let balance = START_BALANCE;
+ let game = "rocket";
+ let history = [];
+ let roundId = 0;
 
-  const $ = id => document.getElementById(id);
-  const fmt = n => Math.floor(n).toLocaleString("ru-RU");
-  const arena = $("arena");
-  const action = $("action");
+ // Rocket state
+ let rState = "idle", rBet = 0, rMult = 1, crashPoint = 1;
+ let rStart = 0, rTimer = null;
 
-  // Decorative stars
-  for (let i = 0; i < 38; i++) {
-    const s = document.createElement("i");
-    s.className = "star";
-    s.style.left = Math.random() * 100 + "%";
-    s.style.top = Math.random() * 100 + "%";
-    s.style.opacity = (0.2 + Math.random() * 0.7).toFixed(2);
-    $("stars").appendChild(s);
+ // Mines state
+ let mState = "idle", mBet = 0, mineCount = 3, mineMult = 1;
+ let mines = new Set(), opened = new Set();
+
+ function updateBalance() { $("balance").textContent = fmt(balance); }
+
+ function switchGame(name) {
+  if (rState === "running" || mState === "playing") {
+   alert("Сначала закончи текущий раунд, брат!");
+   return;
   }
+  game = name;
+  $("rocketGame").classList.toggle("hidden", name !== "rocket");
+  $("minesGame").classList.toggle("hidden", name !== "mines");
+  $("navRocket").classList.toggle("active", name === "rocket");
+  $("navMines").classList.toggle("active", name === "mines");
+ }
+ window.switchGame = switchGame;
 
-  function renderBalance() {
-    $("balance").textContent = fmt(balance);
-    $("potential").textContent = state === "running" ? fmt(bet * multiplier) : "0";
-    $("currentMult").textContent = "x" + multiplier.toFixed(2);
-  }
-
-  function setBet(value) {
-    if (state !== "idle") return;
-    let n = Number(value);
-    if (!Number.isFinite(n)) n = MIN_BET;
-    n = Math.floor(n);
-    n = Math.max(MIN_BET, Math.min(n, balance));
-    $("bet").value = n;
-  }
-
-  $("bet").addEventListener("change", () => setBet($("bet").value));
-  $("bet").addEventListener("input", () => {
-    if (state === "idle") {
-      const n = Number($("bet").value);
-      $("potential").textContent = n > 0 ? fmt(n) : "0";
-    }
+ function setupBet(inputId, amount) {
+  if (Number(amount) < MIN_BET) amount = MIN_BET;
+  amount = Math.min(Math.floor(Number(amount) || MIN_BET), balance);
+  $(inputId).value = amount;
+ }
+ function bindBet(inputId, minusId, plusId, presetAttr, isBusy) {
+  $(inputId).addEventListener("change", () => {
+   if (isBusy()) return;
+   setupBet(inputId, $(inputId).value);
   });
-
-  $("minus").onclick = () => setBet(Number($("bet").value) - 10000000);
-  $("plus").onclick = () => setBet(Number($("bet").value) + 10000000);
-  document.querySelectorAll(".preset").forEach(btn => {
-    btn.onclick = () => setBet(btn.dataset.bet === "all" ? balance : Number(btn.dataset.bet));
-  });
-
-  function prepareArena() {
-    arena.classList.remove("explode", "running");
-    $("rocket").style.left = "12%";
-    $("rocket").style.bottom = "22px";
-    $("trail").style.width = "0%";
-    $("mult").className = "mult livecolor";
-    $("mult").textContent = "x1.00";
-    $("status").textContent = "Ракета готова к старту";
-    $("liveLabel").textContent = "● DEMO MODE";
-  }
-
-  function startRound() {
-    if (state !== "idle") return;
-    const amount = Math.floor(Number($("bet").value));
-
-    if (!Number.isSafeInteger(amount) || amount < MIN_BET) {
-      alert("Минимальная ставка — 30 000 000 Вертов");
-      return;
-    }
-    if (amount > balance) {
-      alert("Недостаточно Вертов!");
-      return;
-    }
-
-    bet = amount;
-    balance -= bet;
-    multiplier = 1;
-    startedAt = performance.now();
-
-    // Random crash point for this demo round.
-    // The browser prototype is not a real-money casino.
-    const r = Math.random();
-    crashPoint = Math.min(50, Math.max(1, 0.97 / (1 - r)));
-    crashPoint = Math.max(1, crashPoint);
-
-    state = "running";
-    roundNumber++;
-    arena.classList.add("running");
-    $("liveLabel").textContent = "● РАКЕТА В ПОЛЁТЕ";
-    $("status").textContent = "Забери выигрыш до взрыва!";
-    action.textContent = "💸 ЗАБРАТЬ ВЫИГРЫШ";
-    action.className = "mainbtn cash";
-    $("bet").disabled = true;
-    $("minus").disabled = true;
-    $("plus").disabled = true;
-    document.querySelectorAll(".preset").forEach(b => b.disabled = true);
-    renderBalance();
-
-    timer = setInterval(tick, 35);
-  }
-
-  function tick() {
-    if (state !== "running") return;
-    const elapsed = (performance.now() - startedAt) / 1000;
-    multiplier = Math.exp(elapsed * 0.24);
-
-    if (multiplier >= crashPoint) {
-      multiplier = crashPoint;
-      renderMultiplier();
-      crash();
-      return;
-    }
-
-    renderMultiplier();
-  }
-
-  function renderMultiplier() {
-    $("mult").textContent = "x" + multiplier.toFixed(2);
-    $("currentMult").textContent = "x" + multiplier.toFixed(2);
-    $("potential").textContent = fmt(bet * multiplier);
-
-    const progress = Math.min(1, Math.log(multiplier + 1) / Math.log(51));
-    $("rocket").style.left = (12 + progress * 73) + "%";
-    $("rocket").style.bottom = (22 + progress * 130) + "px";
-    $("trail").style.width = (progress * 92) + "%";
-  }
-
-  function cashout() {
-    if (state !== "running") return;
-    // Resolve the round first to avoid cashing out after the crash.
-    const elapsed = (performance.now() - startedAt) / 1000;
-    const nowMult = Math.exp(elapsed * 0.24);
-    if (nowMult >= crashPoint) {
-      multiplier = crashPoint;
-      renderMultiplier();
-      crash();
-      return;
-    }
-
-    multiplier = nowMult;
-    clearInterval(timer);
-    timer = null;
-    const payout = Math.floor(bet * multiplier);
-    balance += payout;
-    state = "idle";
-    arena.classList.remove("running");
-    $("mult").className = "mult paid";
-    $("mult").textContent = "x" + multiplier.toFixed(2);
-    $("status").textContent = "Ты забрал " + fmt(payout) + " Вертов!";
-    $("liveLabel").textContent = "● ВЫИГРЫШ ЗАБРАН";
-    action.textContent = "🚀 СЛЕДУЮЩИЙ РАУНД";
-    action.className = "mainbtn";
-    unlockControls();
-    addHistory("win", multiplier, payout);
-    renderBalance();
-  }
-
-  function crash() {
-    clearInterval(timer);
-    timer = null;
-    state = "idle";
-    arena.classList.remove("running");
-    arena.classList.add("explode");
-    $("mult").className = "mult crashed";
-    $("mult").textContent = "💥 x" + multiplier.toFixed(2);
-    $("status").textContent = "Ракета взорвалась — ставка потеряна";
-    $("liveLabel").textContent = "● ВЗРЫВ";
-    action.textContent = "🔄 ЕЩЁ РАЗ";
-    action.className = "mainbtn";
-    unlockControls();
-    addHistory("loss", multiplier, 0);
-    renderBalance();
-  }
-
-  function unlockControls() {
-    $("bet").disabled = false;
-    $("minus").disabled = false;
-    $("plus").disabled = false;
-    document.querySelectorAll(".preset").forEach(b => b.disabled = false);
-    setBet(Math.min(Math.max(MIN_BET, Number($("bet").value) || MIN_BET), balance));
-  }
-
-  function addHistory(result, mult, payout) {
-    history.unshift({
-      id: roundNumber,
-      result,
-      mult,
-      payout,
-      bet
-    });
-    history = history.slice(0, 8);
-    $("history").innerHTML = history.map(h => `
-      <div class="round">
-        <div>
-          <b>Раунд #${h.id}</b><br>
-          <small>Ставка: ${fmt(h.bet)} Вертов</small>
-        </div>
-        <div style="text-align:right">
-          <b class="${h.result === "win" ? "win" : "loss"}">
-            ${h.result === "win" ? "+" + fmt(h.payout) : "−" + fmt(h.bet)}
-          </b><br>
-          <small>${h.result === "win" ? "Забрано x" + h.mult.toFixed(2) : "Взрыв x" + h.mult.toFixed(2)}</small>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  action.onclick = () => {
-    if (state === "running") cashout();
-    else {
-      prepareArena();
-      startRound();
-    }
+  $(minusId).onclick = () => {
+   if (!isBusy()) setupBet(inputId, Number($(inputId).value) - 10000000);
   };
+  $(plusId).onclick = () => {
+   if (!isBusy()) setupBet(inputId, Number($(inputId).value) + 10000000);
+  };
+  document.querySelectorAll("[" + presetAttr + "]").forEach(btn => {
+   btn.onclick = () => {
+    if (isBusy()) return;
+    const value = btn.getAttribute(presetAttr);
+    setupBet(inputId, value === "all" ? balance : Number(value));
+   };
+  });
+ }
+ bindBet("rocketBet","rocketMinus","rocketPlus","data-rbet",() => rState === "running");
+ bindBet("mineBet","mineMinus","minePlus","data-mbet",() => mState === "playing");
 
-  renderBalance();
-  setBet(MIN_BET);
+ // Shared history
+ function addHistory(name, bet, result, mult, payout) {
+  history.unshift({id:++roundId,name,bet,result,mult,payout});
+  history = history.slice(0,8);
+  $("history").innerHTML = history.map(h => `
+   <div class="round">
+    <div><b>#${h.id} · ${h.name}</b><br><small>Ставка: ${fmt(h.bet)} Вертов</small></div>
+    <div style="text-align:right"><b class="${h.result==='win'?'win':'loss'}">${h.result==='win'?'+'+fmt(h.payout):'−'+fmt(h.bet)}</b><br><small>${h.result==='win'?'Забрано':'Проигрыш'} · x${h.mult.toFixed(2)}</small></div>
+   </div>`).join("");
+ }
+
+ // Rocket game
+ for (let i=0;i<38;i++) {
+  const s=document.createElement("i");
+  s.className="star";s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";s.style.opacity=(.2+Math.random()*.7).toFixed(2);
+  $("stars").appendChild(s);
+ }
+ const arena=$("arena");
+ function renderRocket() {
+  $("mult").textContent="x"+rMult.toFixed(2);
+  $("currentMult").textContent="x"+rMult.toFixed(2);
+  $("potential").textContent=rState==="running"?fmt(rBet*rMult):"0";
+  const progress=Math.min(1,Math.log(rMult+1)/Math.log(31));
+  $("rocket").style.left=(12+progress*73)+"%";
+  $("rocket").style.bottom=(22+progress*130)+"px";
+  $("trail").style.width=(progress*92)+"%";
+ }
+ function resetRocketArena() {
+  arena.classList.remove("explode","running");
+  $("rocket").style.left="12%";$("rocket").style.bottom="22px";
+  $("trail").style.width="0%";
+  $("mult").className="mult livecolor";$("mult").textContent="x1.00";
+  $("rocketStatus").textContent="Ракета готова к старту";
+  $("rocketLive").textContent="● DEMO MODE";
+ }
+ function lockRocket(locked) {
+  ["rocketBet","rocketMinus","rocketPlus"].forEach(id=>$(id).disabled=locked);
+  document.querySelectorAll("[data-rbet]").forEach(b=>b.disabled=locked);
+ }
+ function startRocket() {
+  if(rState!=="idle") return;
+  const amount=Math.floor(Number($("rocketBet").value));
+  if(!Number.isSafeInteger(amount)||amount<MIN_BET){alert("Минимальная ставка — 30 000 000 Вертов");return}
+  if(amount>balance){alert("Недостаточно Вертов!");return}
+  rBet=amount;balance-=rBet;rMult=1;rStart=performance.now();
+  // Demo probability: most crashes are low; high multipliers are rarer.
+  const r=Math.random();
+  crashPoint=Math.min(30,Math.max(1,.90/(1-r)));
+  rState="running";updateBalance();lockRocket(true);
+  arena.classList.add("running");
+  $("rocketLive").textContent="● РАКЕТА В ПОЛЁТЕ";
+  $("rocketStatus").textContent="Забери выигрыш до взрыва!";
+  $("rocketAction").textContent="💸 ЗАБРАТЬ ВЫИГРЫШ";
+  $("rocketAction").className="mainbtn cash";
+  rTimer=setInterval(tickRocket,30);
+ }
+ function tickRocket() {
+  if(rState!=="running")return;
+  rMult=Math.exp((performance.now()-rStart)/1000*.32);
+  if(rMult>=crashPoint){rMult=crashPoint;renderRocket();loseRocket();return}
+  renderRocket();
+ }
+ function cashoutRocket() {
+  if(rState!=="running")return;
+  const actual=Math.exp((performance.now()-rStart)/1000*.32);
+  if(actual>=crashPoint){rMult=crashPoint;renderRocket();loseRocket();return}
+  rMult=actual;clearInterval(rTimer);rTimer=null;
+  const payout=Math.floor(rBet*rMult);balance+=payout;rState="idle";
+  arena.classList.remove("running");
+  $("mult").className="mult paid";
+  $("rocketStatus").textContent="Ты забрал "+fmt(payout)+" Вертов!";
+  $("rocketLive").textContent="● ВЫИГРЫШ ЗАБРАН";
+  $("rocketAction").textContent="🚀 СЛЕДУЮЩИЙ РАУНД";
+  $("rocketAction").className="mainbtn";
+  lockRocket(false);setupBet("rocketBet",Math.min(Number($("rocketBet").value)||MIN_BET,balance));
+  addHistory("🚀 Ракетка",rBet,"win",rMult,payout);updateBalance();
+ }
+ function loseRocket() {
+  clearInterval(rTimer);rTimer=null;rState="idle";
+  arena.classList.remove("running");arena.classList.add("explode");
+  $("mult").className="mult crashed";
+  $("mult").textContent="💥 x"+rMult.toFixed(2);
+  $("rocketStatus").textContent="Ракета взорвалась — ставка потеряна";
+  $("rocketLive").textContent="● ВЗРЫВ";
+  $("rocketAction").textContent="🔄 ЕЩЁ РАЗ";
+  $("rocketAction").className="mainbtn";
+  lockRocket(false);setupBet("rocketBet",Math.min(Number($("rocketBet").value)||MIN_BET,balance));
+  addHistory("🚀 Ракетка",rBet,"loss",rMult,0);updateBalance();
+ }
+ $("rocketAction").onclick=()=>rState==="running"?cashoutRocket():(resetRocketArena(),startRocket());
+
+ // Mines game
+ function chooseMineCount(n) {
+  if(mState==="playing")return;
+  mineCount=n;
+  document.querySelectorAll(".minechoice").forEach(b=>b.classList.toggle("active",Number(b.dataset.mines)===n));
+  drawMineGrid();
+ }
+ document.querySelectorAll(".minechoice").forEach(b=>b.onclick=()=>chooseMineCount(Number(b.dataset.mines)));
+
+ function drawMineGrid(revealAll=false) {
+  const grid=$("mineGrid");grid.innerHTML="";
+  for(let i=0;i<25;i++){
+   const btn=document.createElement("button");
+   btn.className="cell";btn.type="button";btn.setAttribute("aria-label","Клетка "+(i+1));
+   const wasOpened=opened.has(i);
+   const isMine=mines.has(i);
+   if(wasOpened){btn.textContent=isMine?"💣":"💎";btn.classList.add(isMine?"bomb":"safe");btn.disabled=true}
+   else if(revealAll){btn.textContent=isMine?"💣":"💎";btn.classList.add("reveal",isMine?"bomb":"safe");btn.disabled=true}
+   else{btn.textContent="";btn.disabled=mState!=="playing";btn.onclick=()=>pickMineCell(i)}
+   grid.appendChild(btn);
+  }
+ }
+ function updateMineInfo() {
+  $("mineMult").textContent="x"+mineMult.toFixed(2);
+  $("minePotential").textContent=mState==="playing"?fmt(mBet*mineMult):"0";
+ }
+ function lockMines(locked) {
+  ["mineBet","mineMinus","minePlus"].forEach(id=>$(id).disabled=locked);
+  document.querySelectorAll("[data-mbet],.minechoice").forEach(b=>b.disabled=locked);
+ }
+ function startMines() {
+  if(mState!=="idle")return;
+  const amount=Math.floor(Number($("mineBet").value));
+  if(!Number.isSafeInteger(amount)||amount<MIN_BET){alert("Минимальная ставка — 30 000 000 Вертов");return}
+  if(amount>balance){alert("Недостаточно Вертов!");return}
+  mBet=amount;balance-=mBet;mineMult=1;mines=new Set();opened=new Set();
+  while(mines.size<mineCount)mines.add(Math.floor(Math.random()*25));
+  mState="playing";lockMines(true);updateBalance();updateMineInfo();
+  $("mineLive").textContent="● ИГРА ИДЁТ";
+  $("mineAction").textContent="💰 ЗАБРАТЬ ВЫИГРЫШ";
+  $("mineAction").className="mainbtn cash";
+  $("mineNote").textContent="Открыто алмазов: 0. Забери выигрыш в любой момент.";
+  drawMineGrid();
+ }
+ function pickMineCell(i) {
+  if(mState!=="playing"||opened.has(i))return;
+  opened.add(i);
+  if(mines.has(i)){
+   mState="idle";mineMult=0;
+   drawMineGrid(true);updateMineInfo();updateBalance();
+   $("mineLive").textContent="● ПОПАЛ НА МИНУ";
+   $("mineAction").textContent="🔄 ИГРАТЬ ЕЩЁ";
+   $("mineAction").className="mainbtn";
+   $("mineNote").textContent="💥 Мина! Ставка потеряна. Попробуй ещё раз.";
+   lockMines(false);addHistory("💣 Мины",mBet,"loss",1,0);
+   setupBet("mineBet",Math.min(Number($("mineBet").value)||MIN_BET,balance));
+   return;
+  }
+  // Exact probability of reaching this many safe cells, with no replacement.
+  const safeOpened=opened.size;
+  let survival=1;
+  for(let k=0;k<safeOpened;k++) survival *= (25-mineCount-k)/(25-k);
+  mineMult=survival>0?0.97/survival:1;
+  drawMineGrid();updateMineInfo();
+  $("mineNote").textContent="💎 Алмаз найден! Открыто: "+safeOpened+". Можешь продолжить или забрать выигрыш.";
+  if(opened.size===25-mineCount) cashoutMines();
+ }
+ function cashoutMines() {
+  if(mState!=="playing")return;
+  const payout=Math.floor(mBet*mineMult);balance+=payout;mState="idle";
+  drawMineGrid(true);updateMineInfo();updateBalance();lockMines(false);
+  $("mineLive").textContent="● ВЫИГРЫШ ЗАБРАН";
+  $("mineAction").textContent="💣 НОВЫЙ РАУНД";
+  $("mineAction").className="mainbtn";
+  $("mineNote").textContent="Ты забрал "+fmt(payout)+" Вертов!";
+  addHistory("💣 Мины",mBet,"win",mineMult,payout);
+  setupBet("mineBet",Math.min(Number($("mineBet").value)||MIN_BET,balance));
+ }
+ $("mineAction").onclick=()=>mState==="playing"?cashoutMines():startMines();
+
+ // Initial setup
+ resetRocketArena();
+ renderRocket();
+ chooseMineCount(3);
+ drawMineGrid();
+ updateMineInfo();
+ updateBalance();
+ setupBet("rocketBet",MIN_BET);
+ setupBet("mineBet",MIN_BET);
 })();
 </script>
 </body>
