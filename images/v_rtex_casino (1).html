@@ -106,11 +106,11 @@ tailwind.config = {
         <span onclick="showView('cases')" class="text-[11px] text-tertiary">Все кейсы →</span>
       </div>
       <div class="grid grid-cols-5 gap-1.5">
-        <button onclick="showView('cases')" class="rounded-xl bg-gradient-to-b from-[#3a1a7a] to-[#120826] border border-neon-purple/70 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🎁</span><span class="text-[8px] text-on-surface text-center leading-tight">Номера 777</span><span class="text-[8px] font-mono text-tertiary">5M</span></button>
-        <button onclick="showView('cases')" class="rounded-xl bg-gradient-to-b from-[#4a2c0a] to-[#120826] border border-tertiary/60 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🔥</span><span class="text-[8px] text-on-surface text-center leading-tight">Тёмный Алтарь</span><span class="text-[8px] font-mono text-tertiary">25M</span></button>
-        <button onclick="showView('cases')" class="rounded-xl bg-gradient-to-b from-[#0a2a4a] to-[#120826] border border-neon-cyan/50 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🏆</span><span class="text-[8px] text-on-surface text-center leading-tight">Кубик Удачи</span><span class="text-[8px] font-mono text-tertiary">50M</span></button>
-        <button onclick="showView('cases')" class="rounded-xl bg-gradient-to-b from-[#4a0a0a] to-[#120826] border border-error/60 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🕴️</span><span class="text-[8px] text-on-surface text-center leading-tight">Дон Мафии</span><span class="text-[8px] font-mono text-tertiary">75M</span></button>
-        <button onclick="showView('cases')" class="rounded-xl bg-gradient-to-b from-[#4a3200] to-[#120826] border border-tertiary/70 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">👑</span><span class="text-[8px] text-on-surface text-center leading-tight">Олл-ин Король</span><span class="text-[8px] font-mono text-tertiary">150M</span></button>
+        <button onclick="openCase('numbers777')" class="rounded-xl bg-gradient-to-b from-[#3a1a7a] to-[#120826] border border-neon-purple/70 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🎁</span><span class="text-[8px] text-on-surface text-center leading-tight">Номера 777</span><span class="text-[8px] font-mono text-tertiary">5M</span></button>
+        <button onclick="openCase('darkAltar')" class="rounded-xl bg-gradient-to-b from-[#4a2c0a] to-[#120826] border border-tertiary/60 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🔥</span><span class="text-[8px] text-on-surface text-center leading-tight">Тёмный Алтарь</span><span class="text-[8px] font-mono text-tertiary">25M</span></button>
+        <button onclick="openCase('cupsLuck')" class="rounded-xl bg-gradient-to-b from-[#0a2a4a] to-[#120826] border border-neon-cyan/50 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🏆</span><span class="text-[8px] text-on-surface text-center leading-tight">Кубик Удачи</span><span class="text-[8px] font-mono text-tertiary">50M</span></button>
+        <button onclick="openCase('donMafia')" class="rounded-xl bg-gradient-to-b from-[#4a0a0a] to-[#120826] border border-error/60 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">🕴️</span><span class="text-[8px] text-on-surface text-center leading-tight">Дон Мафии</span><span class="text-[8px] font-mono text-tertiary">75M</span></button>
+        <button onclick="openCase('allInKing')" class="rounded-xl bg-gradient-to-b from-[#4a3200] to-[#120826] border border-tertiary/70 p-1.5 flex flex-col items-center gap-1"><span class="text-2xl">👑</span><span class="text-[8px] text-on-surface text-center leading-tight">Олл-ин Король</span><span class="text-[8px] font-mono text-tertiary">150M</span></button>
       </div>
     </section>
 
@@ -175,7 +175,13 @@ tailwind.config = {
       <button onclick="showView('games')" class="text-xs text-on-surface-variant">← Назад</button>
       <h2 class="font-headline font-bold text-base">🎰 Слоты</h2><span class="w-6"></span>
     </div>
-    <div class="rounded-2xl bg-surface-container border border-outline-variant p-6 text-center text-on-surface-variant text-sm">Слоты подключаются позже.</div>
+    <section class="rounded-2xl bg-surface-container-lowest border border-outline-variant p-3">
+      <div id="slotReels" class="flex gap-2 justify-center"></div>
+    </section>
+    <div class="flex items-center justify-between rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2">
+      <span id="slotRes" class="text-xs text-on-surface-variant">Нажми «Крутить»</span>
+      <button id="slotBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-tertiary to-[#f59e0b] text-[#2B1B00] font-bold text-xs">КРУТИТЬ</button>
+    </div>
   </main>
 
   <!-- ===== CASES ===== -->
@@ -184,7 +190,7 @@ tailwind.config = {
       <button onclick="showView('games')" class="text-xs text-on-surface-variant">← Назад</button>
       <h2 class="font-headline font-bold text-base">🎁 Кейсы</h2><span class="w-6"></span>
     </div>
-    <div class="rounded-2xl bg-surface-container border border-outline-variant p-6 text-center text-on-surface-variant text-sm">Кейсы подключаются позже (или используем твой HTML-макет).</div>
+    <div id="casesList" class="flex flex-col gap-3"></div>
   </main>
 
   <!-- ===== MARKET ===== -->
@@ -340,7 +346,7 @@ function redeemPromo(){
   } else alert('Неверный промокод');
 }
 
-// ===== РАКЕТКА =====
+// ===== РАКЕТКА (низкий шанс = высокий шанс взрыва) =====
 let crashRunning=false, crashCanvas, crashCtx, crashMult=1, crashAlive=false, crashElapsed=0, crashBet=30000000;
 function initCrash(){
   crashCanvas=document.getElementById('crCanvas');
@@ -384,7 +390,8 @@ function startCrashRound(){
     crashElapsed+=110;
     crashMult=Math.exp(0.00015*crashElapsed);
     document.getElementById('multiplier-text').textContent=crashMult.toFixed(2).replace('.',',')+'×';
-    if(Math.random()<0.35){
+    // маленький шанс успеть забрать: взрыв с вероятностью 55% каждые 110мс
+    if(Math.random()<0.55){
       crashAlive=false; crashRunning=false;
       document.getElementById('multiplier-text').textContent='💥 '+crashMult.toFixed(2).replace('.',',')+'×';
       setTimeout(()=>{
@@ -414,7 +421,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
 });
 
-// ===== МИНЫ =====
+// ===== МИНЫ (низкий шанс: 6 мин из 25) =====
 let minesActive=false, minesSet=new Set(), minesRevealed=0, minesBet=30000000;
 function initMines(){
   const grid=document.getElementById('minesGrid');
@@ -429,7 +436,7 @@ function initMines(){
   }
 }
 function revealMine(idx,cell){
-  if(!minesActive){alert('Нажми «Начать игру» (пока ставка через prompt)');return;}
+  if(!minesActive){alert('Нажми дважды по полю, чтобы начать (ставка через prompt)');return;}
   if(cell.dataset.o) return; cell.dataset.o='1';
   if(minesSet.has(idx)){
     cell.textContent='💥'; cell.style.background='#b71c1c';
@@ -437,29 +444,144 @@ function revealMine(idx,cell){
   } else {
     cell.textContent='💎'; cell.style.background='#0f9b6c';
     minesRevealed++;
-    document.getElementById('minesMult').textContent='x'+(1+minesRevealed*0.24).toFixed(2);
+    document.getElementById('minesMult').textContent='x'+(1+minesRevealed*0.18).toFixed(2);
   }
 }
 document.getElementById('minesCash')?.addEventListener('click',()=>{
   if(!minesActive) return;
   minesActive=false;
-  const win=Math.floor(minesBet*(1+minesRevealed*0.24));
+  const win=Math.floor(minesBet*(1+minesRevealed*0.18));
   BAL+=win; document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
   alert('💎 +'+win.toLocaleString('ru-RU'));
 });
-document.getElementById('rocket-cta-btn')?.addEventListener('dblclick',()=>{});
-
-// Запуск мин по кнопке (через двойной клик на поле или отдельно)
 document.getElementById('view-mines')?.addEventListener('dblclick',()=>{
   const bet=parseInt(prompt('Ставка (мин. 30 000 000):','30000000'))||0;
   if(bet<30000000||bet>BAL){alert('Недостаточно Вертов!');return;}
   minesBet=bet; minesActive=true; minesSet.clear(); minesRevealed=0;
-  while(minesSet.size<3) minesSet.add(Math.floor(Math.random()*25));
+  while(minesSet.size<6) minesSet.add(Math.floor(Math.random()*25));
   initMines();
   document.getElementById('minesMult').textContent='x1.00';
 });
 
+// ===== СЛОТЫ (низкий шанс выигрыша) =====
+const SLOT_SYMS=['🍒','💎','⭐','🔔','7️⃣','👑','♠️'];
+const SLOT_PAY={'7️⃣':8,'👑':4,'💎':2.5,'♠️':1.5,'🔔':0.8,'⭐':0.5,'🍒':0.3};
+let slotBet=30000000;
+function initSlots(){
+  const reels=document.getElementById('slotReels');
+  if(!reels) return;
+  const rand=()=>SLOT_SYMS[Math.floor(Math.random()*SLOT_SYMS.length)];
+  reels.innerHTML='';
+  for(let c=0;c<5;c++){
+    const col=document.createElement('div'); col.className='flex flex-col gap-1';
+    for(let r=0;r<3;r++){
+      const el=document.createElement('div');
+      el.className='w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-2xl';
+      el.textContent=rand();
+      col.appendChild(el);
+    }
+    reels.appendChild(col);
+  }
+}
+document.getElementById('slotBtn')?.addEventListener('click',()=>{
+  const bet=parseInt(prompt('Ставка (мин. 30 000 000):','30000000'))||0;
+  if(bet<30000000||bet>BAL){alert('Недостаточно Вертов!');return;}
+  BAL-=bet; document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
+  slotBet=bet;
+  const reels=document.getElementById('slotReels');
+  const res=document.getElementById('slotRes');
+  res.textContent='Крутим...';
+  const rand=()=>SLOT_SYMS[Math.floor(Math.random()*SLOT_SYMS.length)];
+  let spins=0;
+  const iv=setInterval(()=>{
+    for(const col of reels.children){
+      for(const cell of col.children) cell.textContent=rand();
+    }
+    if(++spins>14){
+      clearInterval(iv);
+      let mult=0;
+      for(let r=0;r<3;r++){
+        const sym=reels.children[0].children[r].textContent;
+        let count=1;
+        for(let c=1;c<5;c++){if(reels.children[c].children[r].textContent===sym)count++;else break;}
+        if(count>=3) mult+=(SLOT_PAY[sym]||0)*(count===3?1:count===4?2:4);
+      }
+      // маленький шанс: если случайно < 0.35 — выигрыш, иначе мимо
+      if(mult>0 && Math.random()<0.35){
+        const win=Math.floor(bet*mult);
+        BAL+=win; document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
+        res.textContent='🎉 +'+win.toLocaleString('ru-RU')+' 🪙';
+        res.className='text-xs text-tertiary font-bold';
+      } else {
+        res.textContent='Мимо';
+        res.className='text-xs text-on-surface-variant';
+      }
+    }
+  },80);
+});
+
+// ===== КЕЙСЫ (низкие шансы, шанс проигрыша = 0) =====
+const CASES=[
+  { id:'numbers777', name:'Номера 777', price:5000000, emoji:'🎁', color:'#7C3AED', items:[
+    {name:'5M', value:5000000, chance:20},{name:'10M', value:10000000, chance:12},
+    {name:'25M', value:25000000, chance:8},{name:'50M', value:50000000, chance:5},
+    {name:'100M', value:100000000, chance:3},{name:'777M', value:777000000, chance:1}
+  ]},
+  { id:'darkAltar', name:'Тёмный Алтарь', price:25000000, emoji:'🔥', color:'#F59E0B', items:[
+    {name:'10M', value:10000000, chance:18},{name:'25M', value:25000000, chance:12},
+    {name:'50M', value:50000000, chance:8},{name:'100M', value:100000000, chance:5},
+    {name:'250M', value:250000000, chance:3},{name:'500M', value:500000000, chance:1}
+  ]},
+  { id:'cupsLuck', name:'Кубик Удачи', price:50000000, emoji:'🏆', color:'#00F0FF', items:[
+    {name:'25M', value:25000000, chance:18},{name:'50M', value:50000000, chance:12},
+    {name:'100M', value:100000000, chance:8},{name:'250M', value:250000000, chance:5},
+    {name:'500M', value:500000000, chance:3},{name:'1B', value:1000000000, chance:1}
+  ]},
+  { id:'donMafia', name:'Дон Мафии', price:75000000, emoji:'🕴️', color:'#EF4444', items:[
+    {name:'50M', value:50000000, chance:18},{name:'100M', value:100000000, chance:12},
+    {name:'250M', value:250000000, chance:8},{name:'500M', value:500000000, chance:5},
+    {name:'1B', value:1000000000, chance:3},{name:'2B', value:2000000000, chance:1}
+  ]},
+  { id:'allInKing', name:'Олл-ин Король', price:150000000, emoji:'👑', color:'#F5C451', items:[
+    {name:'100M', value:100000000, chance:18},{name:'250M', value:250000000, chance:12},
+    {name:'500M', value:500000000, chance:8},{name:'1B', value:1000000000, chance:5},
+    {name:'2B', value:2000000000, chance:3},{name:'5B', value:5000000000, chance:1}
+  ]}
+];
+function renderCases(){
+  const el=document.getElementById('casesList');
+  if(!el) return;
+  el.innerHTML=CASES.map(c=>`
+    <button onclick="openCase('${c.id}')" class="rounded-xl bg-surface-container border border-outline-variant p-3 flex items-center gap-3 text-left">
+      <div class="w-16 h-16 rounded-lg flex items-center justify-center text-3xl" style="background:linear-gradient(135deg,${c.color}33,transparent)">${c.emoji}</div>
+      <div class="flex flex-col">
+        <span class="font-bold text-sm">${c.name}</span>
+        <span class="font-mono text-xs text-tertiary">${c.price.toLocaleString('ru-RU')} 🪙</span>
+      </div>
+    </button>
+  `).join('');
+}
+function openCase(id){
+  const c=CASES.find(x=>x.id===id); if(!c) return;
+  if(BAL<c.price){alert('Недостаточно Вертов!');return;}
+  BAL-=c.price; document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
+  // Низкий шанс выигрыша: 65% — пусто (проигрыш)
+  setTimeout(()=>{
+    if(Math.random()<0.65){
+      alert('💀 Пусто! Кейс не принёс выигрыша.');
+      return;
+    }
+    const r=Math.random()*100;
+    let acc=0, prize=c.items[0];
+    for(const it of c.items){ acc+=it.chance; if(r<=acc){prize=it;break;} }
+    BAL+=prize.value; document.getElementById('balance').textContent=BAL.toLocaleString('ru-RU');
+    alert('🎉 Выигрыш: '+prize.value.toLocaleString('ru-RU')+' 🪙');
+  },500);
+}
+
 initMines();
+initSlots();
+renderCases();
 loadMe();
 </script>
 </body>
